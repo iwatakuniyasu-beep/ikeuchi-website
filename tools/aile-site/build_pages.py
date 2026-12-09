@@ -281,7 +281,7 @@ BASE_CSS = """
   /* transparent and full-bleed: the iron wire runs to both screen edges; narrow screens crop the sides */
   .ai-top{overflow-x:clip;}
   .ai-ttl{display:block; width:100vw; margin-left:calc(50% - 50vw);}
-  .ai-ttl svg.ttl{display:block; width:100%; height:max(150px, 12.5vw); overflow:hidden;}
+  .ai-ttl svg.ttl{display:block; width:100%; height:max(84px, 12.5vw); overflow:hidden;}   /* スマホでは低く（84px） */
   .ai-vh{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
   .ai-sub{margin:12px 0 0; color:var(--ai-dim); font-size:15.5px;}
   @media (min-width:1180px){ .ai-sub{white-space:nowrap;} }  /* one line on wide screens */
@@ -402,14 +402,14 @@ BASE_CSS = """
   @media (max-width:700px){ .ai-wgrid{grid-template-columns:minmax(0,1fr);} .ai-wcard{grid-template-columns:96px 1fr;} .ai-wthumb{width:96px; height:96px;} }
 
   /* request order */
-  .ai-order{max-width:1240px; margin:0 auto; padding:30px 28px 100px;}
-  .ai-order-head{background:var(--ai-fg); color:var(--ai-bg); border-radius:var(--ai-radius,16px); padding:clamp(24px,4vw,48px);}
+  .ai-order{max-width:1240px; margin:0 auto; padding:24px 28px 70px;}
+  .ai-order-head{background:var(--ai-fg); color:var(--ai-bg); border-radius:var(--ai-radius,16px); padding:clamp(18px,2.6vw,32px) clamp(18px,3vw,36px);}
   .ai-order-kick{margin:0 0 6px; font-size:12.5px; font-weight:700; letter-spacing:.2em; color:var(--ai-acc2, #FFB27A);}
-  .ai-order-head h2{font-family:var(--ai-font); font-weight:700; font-size:clamp(28px,4vw,46px); line-height:1.3; margin:0 0 12px;}
+  .ai-order-head h2{font-family:var(--ai-font); font-weight:700; font-size:clamp(22px,2.8vw,34px); line-height:1.3; margin:0 0 8px;}
   .ai-order-head h2 small{display:block; font-size:.48em; font-weight:500; opacity:.85; margin-top:6px;}
-  .ai-order-head p{margin:0; max-width:46em; opacity:.9; font-size:15.5px;}
+  .ai-order-head p{margin:0; max-width:52em; opacity:.9; font-size:14.5px;}
   .ai-order-points{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px;}
-  .ai-order-points div{background:var(--ai-card); border:1px solid var(--ai-line); border-radius:var(--ai-radius,16px); padding:20px;}
+  .ai-order-points div{background:var(--ai-card); border:1px solid var(--ai-line); border-radius:var(--ai-radius,16px); padding:14px 16px;}
   .ai-order-points h4{margin:0 0 6px; font-family:var(--ai-font); font-size:18px;}
   .ai-order-points p{margin:0; font-size:14px; color:var(--ai-dim);}
   .ai-order-cases{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px;}
@@ -419,13 +419,13 @@ BASE_CSS = """
   .ai-pair img{aspect-ratio:2/3;}
   .ai-order-cases figcaption{padding:12px 16px 14px; font-weight:700; font-family:var(--ai-font);}
   .ai-order-cases figcaption small{display:block; font-family:inherit; font-weight:500; font-size:12.5px; color:var(--ai-dim);}
-  .ai-order-sub{font-family:var(--ai-font); font-size:22px; margin:44px 0 14px;}
+  .ai-order-sub{font-family:var(--ai-font); font-size:20px; margin:30px 0 10px;}
   .ai-steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
-  .ai-steps li{background:var(--ai-card); border:1px solid var(--ai-line); border-radius:var(--ai-radius,16px); padding:20px; position:relative;}
+  .ai-steps li{background:var(--ai-card); border:1px solid var(--ai-line); border-radius:var(--ai-radius,16px); padding:14px 16px; position:relative;}
   .ai-steps b{display:inline-grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--ai-acc); color:#fff; font-size:15px;}
   .ai-steps h4{margin:10px 0 4px; font-family:var(--ai-font); font-size:18px;}
   .ai-steps p{margin:0; font-size:14px; color:var(--ai-dim);}
-  .ai-order-ideas{margin-top:28px; background:var(--ai-card); border:2px dashed var(--ai-line); border-radius:var(--ai-radius,16px); padding:20px 24px;}
+  .ai-order-ideas{margin-top:20px; background:var(--ai-card); border:2px dashed var(--ai-line); border-radius:var(--ai-radius,16px); padding:20px 24px;}
   .ai-order-ideas h4{margin:0 0 8px; font-family:var(--ai-font); font-size:17px;}
   .ai-order-ideas ul{margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px;}
   .ai-order-ideas li{background:var(--ai-bg); border-radius:30px; padding:5px 14px; font-size:14px;}
@@ -577,7 +577,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261209">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
@@ -815,7 +815,7 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261209">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -960,7 +960,7 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261209">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1181,7 +1181,7 @@ SW_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261209">
 </head>
 <body>
 <header class="sw-bar">
@@ -1385,7 +1385,7 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261209">
 </head>
 <body>
 <header class="sw-bar">
@@ -1748,7 +1748,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261209">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>

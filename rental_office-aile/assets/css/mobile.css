@@ -10,6 +10,47 @@
   section.wrap, section.why, section.nw, section.contact{padding-block:48px;}
   h2{font-size:clamp(22px,6.4vw,28px) !important; line-height:1.4;}
 
+  /* ---- タイトルロゴ：スマホでは低く ---- */
+  .ai-head{padding:22px 16px 14px !important;}
+  .ai-sub{margin-top:6px; font-size:13.5px !important; line-height:1.7;}
+
+  /* ---- リクエストオーダーの説明：コンパクトに ---- */
+  .ai-order{padding:10px 16px 50px !important;}
+  .ai-order-head{padding:16px 16px 18px !important;}
+  .ai-order-kick{font-size:11px; margin-bottom:2px;}
+  .ai-order-head h2{font-size:21px !important; margin-bottom:6px;}
+  .ai-order-head h2 small{font-size:12.5px; margin-top:2px;}
+  .ai-order-head p{font-size:13px; line-height:1.7;}
+  .ai-order-sub{font-size:17px; margin:24px 0 4px;}
+  .ai-order-ideas{padding:12px 14px; margin-top:16px;}
+  .ai-order-ideas li{font-size:12.5px; padding:3px 10px;}
+  .ai-order-fee div{padding:10px 14px;}
+  .ai-order-fee span{font-size:15px;}
+  .vote{padding:20px 16px !important; border-radius:22px !important;}
+
+  /* ==== 番号つきの説明（流れ・アイデア・効果・ポイントなど）は、すべて同じ「シンプルな一覧」に ====
+     カードの枠と大きな余白をなくし、左に小さな番号、右に見出しと説明を1行ずつ並べます。 */
+  .ai-order-points, .ai-steps, .flow, .ideas, .effects, .steps, .sw-points, .sw-specs, .sw-steps{
+    display:block !important; margin-top:10px !important; border-top:1px solid rgba(0,0,0,.12);}
+  .ai-order-points > div, .ai-steps > li, .flow > div, .idea, .eff, .st, .sw-point, .sw-spec, .sw-steps > li{
+    display:grid !important; grid-template-columns:30px 1fr; column-gap:10px; row-gap:0 !important; align-items:baseline;
+    background:none !important; border:0 !important; border-bottom:1px solid rgba(0,0,0,.12) !important;
+    border-radius:0 !important; box-shadow:none !important; padding:10px 0 !important; margin:0 !important;}
+  .ai-steps > li > b, .flow > div > b, .idea > .n, .eff > .ic, .st > b, .sw-point > b, .sw-steps > li > b{
+    grid-row:1 / span 3; width:auto !important; height:auto !important; background:none !important; border-radius:0 !important;
+    display:block !important; margin:0 !important; font-size:15px !important; line-height:1.5; text-align:left !important; color:var(--ai-acc, var(--or, var(--coral, #C9A45C)));}
+  .ai-order-points > div, .sw-spec{grid-template-columns:1fr;}
+  .ai-order-points h4, .ai-steps h4, .flow h3, .idea h3, .eff h3, .st h3, .sw-point h3, .sw-spec h3, .sw-steps h3{
+    grid-column:auto; font-size:14.5px !important; line-height:1.5; margin:0 !important;}
+  .idea > div{display:contents;}
+  .ai-order-points p, .ai-steps p, .flow p, .idea p, .eff p, .st p, .sw-point p, .sw-spec p, .sw-steps p{
+    grid-column:2; font-size:12.5px !important; line-height:1.6; margin:2px 0 0 !important;}
+  .ai-order-points p, .sw-spec p{grid-column:1;}
+  .sw-points, .sw-specs, .sw-steps{border-top-color:rgba(255,255,255,.14);}
+  .sw-point, .sw-steps > li{border-bottom-color:rgba(255,255,255,.14) !important;}
+  .sw-band .sw-specs{border-top-color:rgba(0,0,0,.12);} .sw-band .sw-spec{border-bottom-color:rgba(0,0,0,.12) !important;}
+  .sw-point br, .flow br{display:none;}
+
   /* ---- 案A・B 上部：四季の作品（流れる写真）を小さく ---- */
   .ai-tile{width:40vw !important; border-radius:16px !important;}
   .ai-cap b{font-size:14px;} .ai-cap small{font-size:10.5px;}
@@ -26,16 +67,10 @@
   .ai-awards{margin-bottom:32px;}
   .ai-awards li{padding:8px 0; font-size:13px;}
 
-  /* ---- リクエストオーダー：事例写真を3つ横並び、流れを2列に ---- */
+  /* ---- リクエストオーダー：事例写真を3つ横並び ---- */
   .ai-order-cases{grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px;}
   .ai-order-cases figcaption{padding:6px 6px 8px; font-size:11px; line-height:1.4;}
   .ai-order-cases figcaption small{font-size:10px;}
-  .ai-steps{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px;}
-  .ai-steps li{padding:12px;}
-  .ai-steps b{width:30px; height:30px; font-size:12px;}
-  .ai-steps h4{font-size:14.5px; margin-top:6px;}
-  .ai-steps p{font-size:12px;}
-  .ai-order-points div{padding:14px;}
 
   /* ---- 案A：来訪者の動線・作品例・導入の流れ・USE ---- */
   .stop{gap:0;}
@@ -43,8 +78,6 @@
   .wgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px;}
   .wk div{padding:10px 12px 12px;}
   .wk h3{font-size:15px;} .wk p{font-size:12px;}
-  .flow{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px;}
-  .flow div{padding:12px;}
   .uses{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px;}
   .use{padding:14px;}
   .use h3{font-size:15px;} .use p{font-size:12px;}
@@ -52,7 +85,6 @@
   .sw-promo-img{aspect-ratio:16/9;}
 
   /* ---- 案B：効果・投票・置く場所 ---- */
-  .effects{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px;}
   .places{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px;}
 
   /* ---- 新着の作品：映像は小さめで横にスワイプ、写真は横長で低く ---- */
@@ -89,15 +121,9 @@
 
   /* ---- USE 01〜04 のページ ---- */
   .sw-hero{min-height:58vh !important;}
-  .sw-points{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px;}
-  .sw-point{padding:14px;}
-  .sw-point b{font-size:20px;} .sw-point h3{font-size:14.5px;} .sw-point p{font-size:12px;}
   .sw-gallery, .sw-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px;}
   .sw-card figcaption{padding:8px 10px 10px;}
   .sw-card figcaption b{font-size:14.5px;} .sw-card figcaption span{font-size:11.5px; line-height:1.5;}
-  .sw-specs{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px;}
-  .sw-spec{padding:12px;} .sw-spec h3{font-size:14px;} .sw-spec p{font-size:12px;}
-  .sw-steps li{padding:12px;}
   .sw-order img{max-height:260px; width:100%; object-fit:cover;}
 
   /* ---- 上のバー（作品・スポット・作家ページ）：ロゴを1行に ---- */
