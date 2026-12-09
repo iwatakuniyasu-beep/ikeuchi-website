@@ -41,7 +41,7 @@ Ikeuchi/
 │       ├─ scene/               　　イベント会場・ショールームの合成画像　★自動生成
 │       ├─ video/               　　動画（artist-loop.mp4 は作家の15秒動画・いまは仮）
 │       ├─ poster/              　　映像のポスター画像
-│       ├─ css/                 　　new-works.css（新着の作品の欄）、use-pages.css（USE 01〜04 共通・★自動生成）
+│       ├─ css/                 　　new-works.css（新着の作品の欄）、mobile.css（スマホ表示の調整・手で編集）、use-pages.css（USE 01〜04 共通・★自動生成）
 │       └─ js/                  　　lightbox.js（写真の拡大表示）、back.js（戻ると元の場所へ・★自動生成）
 │
 ├─ rental_hotel-2designs/        レンタル提案：ホテル・旅館向け（2案）
@@ -101,6 +101,7 @@ Ikeuchi/
 | USE 04 ショーウィンドウのページ | `tools/aile-site/build_pages.py` の `SW_PAGE`・`SW_SEASONS` | build_pages.py |
 | 合成画像の部屋・ウィンドウ・会場の雰囲気 | `tools/composite-images/2〜4_*.py` の `SPECS`／`SCENES` | その番号のプログラム → build_pages.py |
 | タイトルロゴ | `tools/title-logo/make_title_logo.py` | 実行 → build_pages.py |
+| スマホでの見え方（写真の大きさ・並び方） | `rental_office-aile/assets/css/mobile.css` を直接（画面幅600px以下だけに効く） | なし |
 
 ※ 案A・Bのページは、`<!-- AILE-TOP:START -->`〜`<!-- AILE-TOP:END -->`（タイトル〜作品と受賞歴）と `<!-- AILE-ORDER:START -->`〜`<!-- AILE-ORDER:END -->`（リクエストオーダー）の間だけプログラムが上書きします。それ以外は手で直してかまいません。
 
