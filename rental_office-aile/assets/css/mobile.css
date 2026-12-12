@@ -78,9 +78,26 @@
   .wgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px;}
   .wk div{padding:10px 12px 12px;}
   .wk h3{font-size:15px;} .wk p{font-size:12px;}
-  .uses{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px;}
-  .use{padding:14px;}
-  .use h3{font-size:15px;} .use p{font-size:12px;}
+  /* USE 01〜04：細い1行のカードを縦に4つ（大きな番号・見出し・矢印） */
+  .uses{display:block !important; margin-top:22px !important;}
+  .use{display:grid !important; grid-template-columns:44px 1fr 22px; grid-template-rows:auto auto; column-gap:12px; align-items:center;
+       padding:12px 14px !important; border-radius:14px !important; margin-bottom:8px; min-height:0 !important;
+       background:linear-gradient(100deg, var(--navy, #0F1B33) 60%, #1d2d52) !important;}
+  .use b{grid-row:1 / span 2; font-size:0 !important; letter-spacing:0; line-height:1;}
+  .use b::after{font-size:24px; font-weight:900; color:var(--or, #FF5A1F);}
+  .use:nth-child(1) b::after{content:"01";} .use:nth-child(2) b::after{content:"02";}
+  .use:nth-child(3) b::after{content:"03";} .use:nth-child(4) b::after{content:"04";}
+  .use h3{grid-column:2; margin:0 !important; font-size:15.5px !important; line-height:1.4; letter-spacing:.04em;}
+  .use p{grid-column:2; margin:2px 0 0 !important; font-size:12px !important; line-height:1.5; color:#B9C1D3;}
+  .use .more{grid-column:3; grid-row:1 / span 2; padding:0 !important; margin:0 !important; font-size:0 !important; text-align:right;}
+  .use .more::after{content:"→"; font-size:20px; font-weight:700; color:var(--or, #FF5A1F);}
+
+  /* レンタルと購入の比べ表：スマホの幅に収める（横にはみ出さない） */
+  .cmp-wrap{overflow:visible !important;}
+  .cmp{min-width:0 !important; margin-top:18px !important; font-size:12.5px !important; table-layout:fixed;}
+  .cmp th, .cmp td{padding:10px 6px !important; line-height:1.5;}
+  .cmp tbody th{width:26% !important; font-size:12px;}
+  .cmp thead th{font-size:12px !important;}
   .sw-promo-in{padding:40px 16px !important;}
   .sw-promo-img{aspect-ratio:16/9;}
 
