@@ -205,15 +205,47 @@
   .ct-btns a{flex:1; font-size:11.5px !important; padding:7px 4px !important; text-align:center;}
 
   /* ---- パブリックアートスポットのページ ---- */
-  .sp-hero{min-height:44vh;}
-  .sp-hero p.sp-lead{font-size:13.5px;}
-  .sp-works{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px;}
-  .sp-work span{padding:8px 10px 10px;}
-  .sp-work b{font-size:15px;} .sp-work small{font-size:11px;} .sp-work em{font-size:12px;}
-  .sp-map iframe{height:240px;}
-  .sp-card .sp-map iframe{height:160px;}
-  .sp-info{padding:14px 16px;}
-  .sp-info dl{font-size:13.5px;}
+  /* 上の大きな写真：低くして、文字が読めるように下側を濃く */
+  .sp-hero{min-height:38vh !important;}
+  .sp-hero::after{background:linear-gradient(180deg, rgba(30,34,48,.15) 0%, rgba(30,34,48,.55) 40%, rgba(30,34,48,.94) 100%) !important;}
+  .sp-hero-in{padding:0 16px 18px !important;}
+  .sp-hero .wk-kick{font-size:11px !important; letter-spacing:.06em;}
+  .sp-hero h1{font-size:28px !important; margin:2px 0 0 !important;}
+  .sp-kana{font-size:12px !important;}
+  .sp-hero p.sp-lead{font-size:13px !important; line-height:1.75; margin-top:8px !important;}
+  .sp-wrap{padding:24px 14px 4px !important;}
+  .sp-wrap h2{font-size:19px !important; margin-bottom:10px !important; gap:8px !important;}
+  .sp-wrap h2::before{width:16px !important;}
+  /* ここで見られる作品：写真を左に小さく、右に作品名・説明（細い1行のカード） */
+  .sp-works{display:block !important;}
+  .sp-work{display:grid !important; grid-template-columns:88px 1fr; align-items:center; min-height:84px; border-radius:14px !important; margin-bottom:8px;}
+  .sp-work img{align-self:stretch; height:0; min-height:100%; aspect-ratio:auto !important;}
+  .sp-work span{padding:8px 12px !important; gap:0 !important; line-height:1.45;}
+  .sp-work b{font-size:15px !important;} .sp-work small{font-size:11.5px !important;} .sp-work em{font-size:12px !important; margin-top:2px !important;}
+  /* 地図・施設の情報 */
+  .sp-grid2{gap:12px !important;}
+  .sp-map{border-radius:14px !important;}
+  .sp-map iframe{height:220px;}
+  .sp-sitemap{padding:10px !important; border-radius:14px !important; margin-top:10px !important;}
+  .sp-info{padding:12px 14px !important; border-radius:14px !important;}
+  .sp-info dl{font-size:13px !important; gap:6px 12px !important; line-height:1.6;}
+  .sp-note{font-size:11.5px !important;}
+  .sp-photos{gap:6px !important;}
+  .sp-photos-k{font-size:12px !important;}
+  /* ほかのスポット：2×2 の小さなカード */
+  .sp-others{gap:8px !important;}
+  .sp-other{border-radius:12px !important;}
+  .sp-other img{aspect-ratio:16/9 !important;}
+  .sp-other span{padding:6px 9px 8px !important; font-size:12.5px !important; line-height:1.4;}
+  .sp-other small{font-size:10.5px !important;}
+  /* スポット一覧（spots/index.html） */
+  .sp-list{gap:12px !important;}
+  .sp-card{border-radius:16px !important;}
+  .sp-card > a img{aspect-ratio:2/1 !important;}
+  .sp-card-in{padding:10px 14px 14px !important;}
+  .sp-card h3{font-size:17px !important;}
+  .sp-card p{font-size:12.5px !important; line-height:1.6; margin:2px 0 8px !important;}
+  .sp-card .sp-map iframe{height:150px;}
 
   /* ---- USE 01〜04 のページ ---- */
   .sw-hero{min-height:58vh !important;}
