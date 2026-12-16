@@ -249,10 +249,62 @@
 
   /* ---- USE 01〜04 のページ ---- */
   .sw-hero{min-height:58vh !important;}
-  .sw-gallery, .sw-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px;}
-  .sw-card figcaption{padding:8px 10px 10px;}
-  .sw-card figcaption b{font-size:14.5px;} .sw-card figcaption span{font-size:11.5px; line-height:1.5;}
-  .sw-order img{max-height:260px; width:100%; object-fit:cover;}
+  /* 上のバー・最初の写真：低くして、見出しとボタンを小さく */
+  .sw-bar{padding:10px 12px !important; gap:8px !important;}
+  .sw-logo{font-size:13px !important; white-space:nowrap;}
+  .sw-cta{font-size:12px !important; padding:6px 12px !important;}
+  .sw-hero{min-height:60vh !important;}
+  .sw-hero-in{padding:0 16px 22px !important;}
+  .sw-kick, .sw-eyebrow{font-size:10.5px !important; letter-spacing:.2em !important;}
+  .sw-hero h1{font-size:27px !important; margin:4px 0 8px !important;}
+  .sw-hero p.lead{font-size:13px !important; line-height:1.75;}
+  .sw-hero-btns{flex-direction:column; gap:8px !important; margin-top:14px !important;}
+  .sw-hero-btns .sw-btn{text-align:center; font-size:13.5px; padding:10px 12px !important;}
+  /* 各ブロック：余白と見出しを詰める */
+  .sw-wrap{padding:34px 14px !important;}
+  .sw-wrap h2{font-size:21px !important; margin:4px 0 8px !important;}
+  .sw-lead{font-size:13px; line-height:1.75;}
+  .sw-note{font-size:11.5px !important; margin-top:10px !important;}
+  .sw-pair{gap:10px !important; margin-top:16px !important;}
+  .sw-pair div{padding-top:10px !important;}
+  .sw-pair h3{font-size:15px !important;} .sw-pair p{font-size:12.5px !important; line-height:1.6;}
+  /* USE 04 の季節ボタン：1行に並べて横にスクロール */
+  .sw-seasons{flex-wrap:nowrap !important; overflow-x:auto; gap:6px !important; margin:14px -14px 12px !important; padding:0 14px 4px; scrollbar-width:none;}
+  .sw-seasons::-webkit-scrollbar{display:none;}
+  .sw-seasons button{flex:none; white-space:nowrap; font-size:13.5px !important; padding:7px 13px !important;}
+  .sw-seasons button small{font-size:10.5px !important; margin-left:4px !important;}
+  .sw-trend{margin-top:14px !important; padding:10px 12px !important; font-size:12.5px !important; line-height:1.7;}
+  /* 作品のイメージ：2列の小さなカード、説明は2行まで */
+  .sw-gallery, .sw-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; margin-top:16px !important;}
+  .sw-card{border-radius:14px !important;}
+  .sw-card figcaption{padding:7px 9px 9px !important; gap:1px !important;}
+  .sw-card figcaption b{font-size:14px !important;}
+  .sw-card figcaption span{font-size:11px !important; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .sw-card figcaption a{font-size:11.5px !important; margin-top:3px !important;}
+  /* リクエストオーダー */
+  .sw-order{gap:16px !important;}
+  .sw-order ul{font-size:13px; margin-top:10px !important;}
+  .sw-order .sw-btn{display:block; text-align:center; font-size:13.5px; padding:11px 12px !important;}
+  .sw-order img{max-height:200px; width:100%; object-fit:cover; border-radius:14px !important;}
+  /* よくある質問・お問い合わせ */
+  .sw-faq{margin-top:14px !important;}
+  .sw-faq details{padding:10px 0 !important;}
+  .sw-faq summary{font-size:13.5px;}
+  .sw-faq details p{font-size:12.5px !important; line-height:1.65;}
+  .sw-contact .sw-wrap{gap:16px !important;}
+  .sw-contact .sw-btn{font-size:13px; padding:10px 16px !important;}
+  .sw-contact dl{font-size:12.5px !important; gap:4px 12px !important;}
+  /* ほかの使い方：案AのUSEと同じ、細い1行のカード（小さな写真｜番号と名前｜→） */
+  .sw-usegrid{display:block !important; margin-top:12px !important;}
+  .sw-use{display:grid !important; grid-template-columns:72px 1fr 22px; align-items:center; column-gap:12px; min-height:56px;
+          border-radius:12px !important; margin-bottom:6px;}
+  .sw-use img{align-self:stretch; height:0; min-height:100%; aspect-ratio:auto !important;}
+  .sw-use span{padding:7px 0 !important; line-height:1.35;}
+  .sw-use small{font-size:10.5px !important;}
+  .sw-use b{font-size:14px !important;}
+  .sw-use::after{content:"→"; font-weight:700; color:#C9A45C; font-size:17px;}
+  .sw-use.now::after{content:"";}
+  .sw-foot{font-size:11px; line-height:1.8;}
 
   /* ---- 上のバー（作品・スポット・作家ページ）：ロゴを1行に ---- */
   .wk-bar{padding:10px 12px; gap:8px;}
