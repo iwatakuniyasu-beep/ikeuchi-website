@@ -1,7 +1,7 @@
 """パブリックアートレンタル アイエル（rental_office-aile）のページを作るプログラム。
 
 data/ フォルダの表（CSV）を読み込んで、次のページを作り直します。
-  - 案A・案B（01-entrance / 02-workplace）の上部（タイトル・四季の作品・作家・作品と受賞歴・リクエストオーダー）
+  - 案A・案B（01-entrance / 02-workplace）の上部（タイトル・四季の作品・作家・ヒストリー・リクエストオーダー）
     ※ <!-- AILE-TOP:START --> 〜 <!-- AILE-TOP:END --> の間だけを書き換えます。その下の部分は手で直してOKです。
   - 作品ページ（works/<slug>.html）、作家ページ（works/artist.html）、作品リスト（works/index.html）、works/work.css
 
@@ -154,7 +154,7 @@ def space2():
       {awards_block()}
       {spots_block()}
       <div class="ai-works">
-        <h3>作品と受賞歴<a class="ai-list" href="../works/index.html">作品リストを見る →</a></h3>
+        <h3>ヒストリー<a class="ai-list" href="../works/index.html">作品リストを見る →</a></h3>
         <p class="ai-legend"><span class="ai-k ai-k-a">受賞</span>受賞タイトル　<span class="ai-k ai-k-p">設置</span>設置場所　<span class="ai-k ai-k-s">出品</span>出品した展覧会</p>
         <div class="ai-wgrid">{"".join(cards)}</div>
         <p class="ai-tnote">※ 作成年度が「確認中」の作品は調べています。写真の一部は公式サイト（il-teitetsu.com・iwatakuniyasu.wixsite.com/ikeuchi）掲載のものです。</p>
@@ -517,7 +517,7 @@ TITLE_SVG = (W5 / "title" / "aile-title.svg.html").read_text(encoding="utf-8").s
 ORDER_START, ORDER_END = "<!-- AILE-ORDER:START -->", "<!-- AILE-ORDER:END -->"
 
 def top_block(d):
-    """2つに分けて作る：①タイトル〜作品と受賞歴（AILE-TOP）、②リクエストオーダー（AILE-ORDER）。
+    """2つに分けて作る：①タイトル〜ヒストリー（AILE-TOP）、②リクエストオーダー（AILE-ORDER）。
     2つの間はページ側で自由に置ける（案Aは「買うより、借りる。」をここに置いている）。"""
     return f"""{START}
 <section class="ai-top" data-season="spring">

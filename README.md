@@ -103,7 +103,7 @@ Ikeuchi/
 | タイトルロゴ | `tools/title-logo/make_title_logo.py` | 実行 → build_pages.py |
 | スマホでの見え方（写真の大きさ・並び方） | `rental_office-aile/assets/css/mobile.css` を直接（画面幅600px以下だけに効く） | なし |
 
-※ 案A・Bのページは、`<!-- AILE-TOP:START -->`〜`<!-- AILE-TOP:END -->`（タイトル〜作品と受賞歴）と `<!-- AILE-ORDER:START -->`〜`<!-- AILE-ORDER:END -->`（リクエストオーダー）の間だけプログラムが上書きします。それ以外は手で直してかまいません。
+※ 案A・Bのページは、`<!-- AILE-TOP:START -->`〜`<!-- AILE-TOP:END -->`（タイトル〜ヒストリー）と `<!-- AILE-ORDER:START -->`〜`<!-- AILE-ORDER:END -->`（リクエストオーダー）の間だけプログラムが上書きします。それ以外は手で直してかまいません。
 
 ---
 

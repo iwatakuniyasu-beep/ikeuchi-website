@@ -71,7 +71,7 @@
   /* パブリックアートスポット欄（4か所の一覧）はスマホでは出さない（spots/ の地図と一覧ページは残す） */
   .ai-awards.ai-spots{display:none !important;}
 
-  /* ---- 作品と受賞歴：写真を小さくした一覧に ---- */
+  /* ---- ヒストリー：写真を小さくした一覧に ---- */
   /* 1枚＝細い1行：写真｜年・作品名／受賞｜見に行く →（カードのどこを押しても作品ページへ） */
   .ai-legend{font-size:11px !important; gap:4px !important; margin-bottom:8px !important;}
   .ai-legend .ai-k{font-size:10px !important; padding:0 5px !important; margin-right:2px !important;}
