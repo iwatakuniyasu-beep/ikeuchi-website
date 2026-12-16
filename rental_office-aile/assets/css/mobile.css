@@ -351,6 +351,52 @@
   .wk-logo{font-size:13px !important; white-space:nowrap;}
   .wk-back{font-size:11.5px !important; padding:6px 10px !important;}
 
-  /* ---- 作家ページ ---- */
-  .ar-awards li{padding:10px 12px;}
+  /* ---- 作家ページ（works/artist.html） ---- */
+  /* 名前・映像・紹介文：文字を小さく、行間を詰める */
+  .ar-hero{padding-top:18px !important;}
+  .ar-hero h1{font-size:32px !important; letter-spacing:.02em !important;}
+  .ar-hero .ar-yomi{font-size:11.5px !important; letter-spacing:.06em !important; line-height:1.6; margin-bottom:12px !important;}
+  .ar-film{border-radius:14px !important;}
+  .ar-film .ar-tag{font-size:10px !important; left:10px !important; bottom:8px !important; padding:3px 9px !important;}
+  .ar-lead{font-size:14px !important; line-height:1.9 !important; padding-top:16px !important;}
+  .ar-sec{padding:28px 14px 4px !important;}
+  .ar-sec h2{font-size:19px !important; margin-bottom:10px !important; gap:8px !important;}
+  .ar-sec h2::before{width:16px !important;}
+  .ar-more{font-size:12px !important; padding:6px 12px !important;}
+  /* 鉄とものづくり：ほかのページと同じ「番号つきのシンプルな一覧」に */
+  .ar-craft{display:block !important; border-top:1px solid rgba(0,0,0,.12);}
+  .ar-craft div{display:grid; grid-template-columns:30px 1fr; column-gap:10px; background:none !important; border:0 !important;
+                border-bottom:1px solid rgba(0,0,0,.12) !important; border-radius:0 !important; padding:10px 0 !important;}
+  .ar-craft b{grid-row:1 / span 2; font-size:15px !important; line-height:1.5 !important;}
+  .ar-craft h3{margin:0 !important; font-size:14.5px !important; line-height:1.5;}
+  .ar-craft p{grid-column:2; margin:2px 0 0 !important; font-size:12.5px !important; line-height:1.6;}
+  /* 経歴：年の幅を狭く、文字を小さく */
+  .ar-line li{grid-template-columns:3.4em 1fr !important; gap:10px !important; padding:8px 0 !important; font-size:13px !important; line-height:1.65;}
+  /* 主な受賞・出品：カードをやめて、1件ずつ細い行の一覧に（左に年と種類、右に内容と作品へのリンク） */
+  .ar-legend{font-size:11px !important; margin-bottom:8px !important;}
+  .ar-awards{display:block !important; border-top:2px solid #1E2230;}
+  .ar-awards li{display:grid !important; grid-template-columns:4.2em 1fr; column-gap:10px; row-gap:1px !important; align-items:baseline;
+                background:none !important; border:0 !important; border-bottom:1px solid #EEE3D8 !important; border-radius:0 !important; padding:8px 0 !important;}
+  .ar-aw-top{grid-row:1 / span 2; flex-direction:column; align-items:flex-start !important; gap:2px !important;}
+  .ar-aw-top .y{font-size:13px !important;}
+  .ar-aw-top .ar-k{font-size:10px !important; padding:0 6px !important; margin:0 !important;}
+  .ar-aw-t{grid-column:2; font-size:13px !important; line-height:1.55;}
+  .ar-awards .ar-work{grid-column:2; font-size:12px !important;}
+  /* 作品が置かれている場所：写真を小さく、細いカードに */
+  .ar-place{gap:6px !important;}
+  .ar-place li a{gap:10px !important; padding:6px !important; border-radius:12px !important;}
+  .ar-place img{width:52px !important; height:52px !important; border-radius:9px !important;}
+  .ar-place b{font-size:14px !important; line-height:1.4;}
+  .ar-place small{font-size:11.5px !important;}
+  /* 作品：写真を3つ横並びに */
+  .ar-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px !important;}
+  .ar-grid a{border-radius:10px !important;}
+  .ar-grid span{font-size:11px !important; padding:16px 6px 5px !important; line-height:1.35;}
+  /* 映像作品・連絡先 */
+  .ar-films{gap:6px !important;}
+  .ar-films .wk-film{font-size:12.5px !important; padding:7px 12px !important;}
+  .ar-studio{padding:18px !important; border-radius:18px !important; gap:12px !important;}
+  .ar-studio h3{font-size:17px !important;}
+  .ar-studio p{font-size:12.5px !important; line-height:1.8 !important;}
+  .ar-studio .wk-btn{padding:11px 16px !important; font-size:14px;}
 }
