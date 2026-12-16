@@ -65,8 +65,6 @@
   .ai-tile{width:40vw !important; border-radius:16px !important;}
   .ai-cap b{font-size:14px;} .ai-cap small{font-size:10.5px;}
   .ai-space2{padding-top:28px !important;}
-  /* 作家の経歴（1961〜2009の一覧）はスマホでは出さない（作家ページに全部あり） */
-  .ai-career{display:none !important;}
   .ai-profile{margin-bottom:28px !important;}
 
   /* ---- 作品と受賞歴：写真を小さくした一覧に ---- */

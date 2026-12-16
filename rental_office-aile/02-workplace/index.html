@@ -175,9 +175,6 @@
   .ai-space2 > *{min-width:0;}
   .ai-profile h2{font-family:var(--ai-font); font-weight:700; font-size:clamp(24px,2.8vw,32px); margin:0 0 10px;}
   .ai-profile p{color:var(--ai-dim); margin:0 0 18px; font-size:15px;}
-  .ai-career{list-style:none; margin:0; padding:0; border-top:2px solid var(--ai-fg); display:flex; flex-direction:column;}
-  .ai-career li{flex:1; align-content:center; display:grid; grid-template-columns:62px 1fr; gap:10px; padding:10px 0; border-bottom:1px solid var(--ai-line); font-size:14px; line-height:1.6;}
-  .ai-career .y{font-weight:700; color:var(--ai-acc);}
   .ai-works h3{font-family:var(--ai-font); font-weight:700; font-size:22px; margin:0 0 6px;}
   .ai-legend{font-size:12.5px; color:var(--ai-dim); margin:0 0 12px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
   .ai-k{display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; margin-right:6px; border-radius:4px; color:#fff; vertical-align:1px;}
@@ -221,17 +218,13 @@
 
   /* space ②: artist first, then works as a 3-column card grid (2 on tablets, 1 on phones) */
   .ai-space2{display:block !important;}
-  /* career rows spread out so the list ends level with the bottom of the making video */
-  .ai-profile{display:grid; grid-template-columns:.9fr 1.1fr; gap:36px; align-items:stretch; margin-bottom:46px;}
-  /* 経歴は動画の上端（見出しと紹介文の下）から始める。行は引き伸ばさない */
-  .ai-profile{column-gap:36px; row-gap:0; align-items:start;}
+  /* 作家：左に名前と紹介文、右に動画（経歴は作家ページだけ） */
+  .ai-profile{display:grid; grid-template-columns:1fr 1fr; column-gap:44px; row-gap:0; align-items:center; margin-bottom:46px;}
   .ai-prof-text{display:contents;}
-  .ai-prof-text > h2{grid-column:1; grid-row:1;}
-  .ai-prof-text > p{grid-column:1; grid-row:2;}
-  .ai-prof-text > .ai-making{grid-column:1; grid-row:3; margin-top:0;}
-  .ai-career{grid-column:2; grid-row:3; align-self:start;}
-  .ai-career li{flex:none;}
-  @media (max-width:900px){ .ai-prof-text > h2, .ai-prof-text > p, .ai-prof-text > .ai-making, .ai-career{grid-column:1; grid-row:auto;} .ai-career{margin-top:16px;} }
+  .ai-prof-text > h2{grid-column:1; grid-row:1; align-self:end;}
+  .ai-prof-text > p{grid-column:1; grid-row:2; align-self:start;}
+  .ai-prof-text > .ai-making{grid-column:2; grid-row:1 / 3; margin-top:0;}
+  @media (max-width:900px){ .ai-prof-text > h2, .ai-prof-text > p, .ai-prof-text > .ai-making{grid-column:1; grid-row:auto;} }
   /* 主な受賞（作家の下・3列） */
   .ai-awards{margin:0 0 46px;}
   .ai-awards h3{font-family:var(--ai-font); font-weight:700; font-size:22px; margin:0 0 10px; display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px;}
@@ -354,7 +347,7 @@
   .sw-promo-btn{display:inline-block; text-decoration:none; font-weight:900; background:#C9A45C; color:#14161B; padding:12px 22px; border-radius:40px;}
   @media (max-width:860px){ .sw-promo-in{grid-template-columns:minmax(0,1fr); padding:56px 16px; gap:24px;} }
 </style>
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261221">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261222">
 </head>
 <body>
 
@@ -471,7 +464,6 @@
           <p>鉄芸家・エクステリアプランナー。生家の鉄工所で磨いた溶接の技術で、門扉やガーデンの鉄製品から彫刻までを手がける。高知県展 特選、新象展 大阪府知事賞ほか受賞。高知の工房で、一点ずつ手で仕上げています。</p>
           <a class="ai-making" href="../works/artist.html" aria-label="作家ページへ"><video src="../assets/video/artist-loop.mp4" poster="../assets/video/artist-loop-poster.jpg" autoplay muted loop playsinline preload="metadata"></video><span>IKEUCHI ／ IRON WORKS</span></a>
         </div>
-        <ul class="ai-career"><li><span class="y">1961</span><span>高知県香南市赤岡町に生まれる</span></li><li><span class="y">─</span><span>高知工業高校を卒業後、生家の鉄工所に勤務。高知県の溶接コンクールで2度入賞</span></li><li><span class="y">─</span><span>土佐打刃物の製造会社の中国工場の立ち上げに、現地駐在員として2年間赴任</span></li><li><span class="y">1995</span><span>有限会社アイエル物産を設立。ロートアイアンの門扉・フェンス、耐久性の高いウッドデッキ、国内外の植物園のガーデンアイテムなどを手がける</span></li><li><span class="y">2009</span><span>高知県美術展覧会 先端美術（立体）の部に出品を始める</span></li></ul>
       </div>
       <div class="ai-awards"><h3>主な受賞<span class="ai-aw-n">受賞 9回</span><a class="ai-aw-more" href="../works/artist.html">受賞・出品の一覧 →</a></h3><ul><li><span class="y">2011</span><span class="ai-aw-t">高知県立牧野植物園「花皿鉢コンテスト」デザイン賞</span></li><li><span class="y">2011</span><span class="ai-aw-t">高知県展 褒状<a class="ai-aw-link" href="../works/souga.html">「想芽」→</a></span></li><li><span class="y">2014</span><span class="ai-aw-t">高知県展 特選<a class="ai-aw-link" href="../works/kakusei.html">「覚醒する自我」→</a></span></li><li><span class="y">2014</span><span class="ai-aw-t">新象展 佳作賞・ホルベイン工業賞<a class="ai-aw-link" href="../works/mudai5.html">「無題5」→</a></span></li><li><span class="y">2016</span><span class="ai-aw-t">新象展 佳作賞<a class="ai-aw-link" href="../works/shishu.html">「死守」→</a></span></li><li><span class="y">2017</span><span class="ai-aw-t">新象展 展賞<a class="ai-aw-link" href="../works/mudai6.html">「無題6」→</a></span></li><li><span class="y">2018</span><span class="ai-aw-t">新象展 大阪府知事賞<a class="ai-aw-link" href="../works/mudai4.html">「無題4」→</a></span></li><li><span class="y">2020</span><span class="ai-aw-t">高知県展 先端美術の部 褒状<a class="ai-aw-link" href="../works/tsunagu.html">「つなぐ」→</a></span></li><li><span class="y">2020</span><span class="ai-aw-t">高知県展 先端美術の部 褒状<a class="ai-aw-link" href="../works/mudai1.html">「無題1」→</a></span></li></ul></div>
       <div class="ai-awards ai-spots"><h3>パブリックアートスポット<span class="ai-aw-n">4か所</span><a class="ai-aw-more" href="../spots/index.html">地図と一覧 →</a></h3><ul><li><span class="y">01</span><span class="ai-aw-t"><a class="ai-spot-name" href="../spots/makino.html">高知県立牧野植物園</a><small>高知市　「覚醒する自我」</small></span><a class="ai-aw-link" href="../spots/makino.html">見に行く →</a></li><li><span class="y">02</span><span class="ai-aw-t"><a class="ai-spot-name" href="../spots/suruda.html">須留田八幡宮</a><small>香南市赤岡町　「守るべきもの」</small></span><a class="ai-aw-link" href="../spots/suruda.html">見に行く →</a></li><li><span class="y">03</span><span class="ai-aw-t"><a class="ai-spot-name" href="../spots/nakatosa.html">中土佐町立美術館</a><small>中土佐町　「湧昇の夢」</small></span><a class="ai-aw-link" href="../spots/nakatosa.html">見に行く →</a></li><li><span class="y">04</span><span class="ai-aw-t"><a class="ai-spot-name" href="../spots/inoue-winery.html">井上ワイナリー</a><small>香南市　「死守」・「アー fake fake fake」・「自我」</small></span><a class="ai-aw-link" href="../spots/inoue-winery.html">見に行く →</a></li></ul></div>
