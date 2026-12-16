@@ -102,6 +102,7 @@ def gmap_embed(s, h=320):
 def gmap_link(s):
     return "https://www.google.com/maps/search/?api=1&amp;query=" + urllib.parse.quote(f'{s["name"]} {s["address"]}')
 
+CAREER_TOP = [(r["year"].strip(), r["text"].strip()) for r in read_csv("career.csv") if (r.get("top") or "").strip().lower() in ("yes", "y", "1", "はい")]   # 案A・B：top=yes の行だけ（動画と高さをそろえる）
 
 def awards_block():
     """案A・B：作家の下に「主な受賞」を3列で（data/awards.csv の kind=受賞 の行。作品があればリンク）"""
@@ -128,6 +129,7 @@ def spots_block():
             f'<a class="ai-aw-more" href="../spots/index.html">地図と一覧 →</a></h3><ul>{"".join(items)}</ul></div>')
 
 def space2():
+    career = "".join(f'<li><span class="y">{y or "─"}</span><span>{e(t)}</span></li>' for y, t in CAREER_TOP)
     cards = []
     for w in WORKS:
         k, v = note(w)
@@ -147,6 +149,7 @@ def space2():
           <p>鉄芸家・エクステリアプランナー。生家の鉄工所で磨いた溶接の技術で、門扉やガーデンの鉄製品から彫刻までを手がける。高知県展 特選、新象展 大阪府知事賞ほか受賞。高知の工房で、一点ずつ手で仕上げています。</p>
           <a class="ai-making" href="../works/artist.html" aria-label="作家ページへ"><video src="../assets/video/artist-loop.mp4" poster="../assets/video/artist-loop-poster.jpg" autoplay muted loop playsinline preload="metadata"></video><span>IKEUCHI ／ IRON WORKS</span></a>
         </div>
+        <ul class="ai-career">{career}</ul>
       </div>
       {awards_block()}
       {spots_block()}
@@ -308,6 +311,9 @@ BASE_CSS = """
   .ai-space2 > *{min-width:0;}
   .ai-profile h2{font-family:var(--ai-font); font-weight:700; font-size:clamp(24px,2.8vw,32px); margin:0 0 10px;}
   .ai-profile p{color:var(--ai-dim); margin:0 0 18px; font-size:15px;}
+  .ai-career{list-style:none; margin:0; padding:0; border-top:2px solid var(--ai-fg); display:flex; flex-direction:column;}
+  .ai-career li{flex:1; align-content:center; display:grid; grid-template-columns:62px 1fr; gap:10px; padding:10px 0; border-bottom:1px solid var(--ai-line); font-size:14px; line-height:1.6;}
+  .ai-career .y{font-weight:700; color:var(--ai-acc);}
   .ai-works h3{font-family:var(--ai-font); font-weight:700; font-size:22px; margin:0 0 6px;}
   .ai-legend{font-size:12.5px; color:var(--ai-dim); margin:0 0 12px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
   .ai-k{display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; margin-right:6px; border-radius:4px; color:#fff; vertical-align:1px;}
@@ -351,13 +357,17 @@ BASE_CSS = """
 
   /* space ②: artist first, then works as a 3-column card grid (2 on tablets, 1 on phones) */
   .ai-space2{display:block !important;}
-  /* 作家：左に名前と紹介文、右に動画（経歴は作家ページだけ） */
-  .ai-profile{display:grid; grid-template-columns:1fr 1fr; column-gap:44px; row-gap:0; align-items:center; margin-bottom:46px;}
+  /* career rows spread out so the list ends level with the bottom of the making video */
+  .ai-profile{display:grid; grid-template-columns:.9fr 1.1fr; gap:36px; align-items:stretch; margin-bottom:46px;}
+  /* 経歴は動画の上端（見出しと紹介文の下）から始める。行は引き伸ばさない */
+  .ai-profile{column-gap:36px; row-gap:0; align-items:start;}
   .ai-prof-text{display:contents;}
-  .ai-prof-text > h2{grid-column:1; grid-row:1; align-self:end;}
-  .ai-prof-text > p{grid-column:1; grid-row:2; align-self:start;}
-  .ai-prof-text > .ai-making{grid-column:2; grid-row:1 / 3; margin-top:0;}
-  @media (max-width:900px){ .ai-prof-text > h2, .ai-prof-text > p, .ai-prof-text > .ai-making{grid-column:1; grid-row:auto;} }
+  .ai-prof-text > h2{grid-column:1; grid-row:1;}
+  .ai-prof-text > p{grid-column:1; grid-row:2;}
+  .ai-prof-text > .ai-making{grid-column:1; grid-row:3; margin-top:0;}
+  .ai-career{grid-column:2; grid-row:3; align-self:start;}
+  .ai-career li{flex:none;}
+  @media (max-width:900px){ .ai-prof-text > h2, .ai-prof-text > p, .ai-prof-text > .ai-making, .ai-career{grid-column:1; grid-row:auto;} .ai-career{margin-top:16px;} }
   /* 主な受賞（作家の下・3列） */
   .ai-awards{margin:0 0 46px;}
   .ai-awards h3{font-family:var(--ai-font); font-weight:700; font-size:22px; margin:0 0 10px; display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px;}
@@ -567,7 +577,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261222">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261221">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
@@ -805,7 +815,7 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261222">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261221">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -950,7 +960,7 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261222">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261221">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1171,7 +1181,7 @@ SW_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261222">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261221">
 </head>
 <body>
 <header class="sw-bar">
@@ -1375,7 +1385,7 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261222">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261221">
 </head>
 <body>
 <header class="sw-bar">
@@ -1738,7 +1748,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261222">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261221">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
