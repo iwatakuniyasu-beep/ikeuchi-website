@@ -601,7 +601,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270103">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270105">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
@@ -839,7 +839,7 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270103">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270105">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -985,7 +985,7 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270103">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270105">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1209,7 +1209,7 @@ SW_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270103">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270105">
 </head>
 <body>
 <header class="sw-bar">
@@ -1366,6 +1366,21 @@ USE_CSS = """
 .sw-gallery{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:30px;}
 @media (max-width:1100px){ .sw-gallery{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:760px){ .sw-usegrid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;} .sw-use b{font-size:14px;} .sw-gallery{grid-template-columns:minmax(0,1fr);} }
+/* USE 01 visitor journey */
+.sw-journey{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:32px;}
+.sw-stop{background:#1C1F26; border:1px solid #2A2D35; border-radius:20px; overflow:hidden; display:flex; flex-direction:column;}
+.sw-stop .sw-img{aspect-ratio:4/3;}
+.sw-stop-body{padding:16px 18px 18px; display:flex; flex-direction:column;}
+.sw-stop-no{font-size:12px; letter-spacing:.12em; color:#C9A45C; font-weight:700;}
+.sw-stop-q{font-size:13px; color:#FF8A5B; font-weight:700;}
+.sw-stop h3{font-size:18px; line-height:1.5; margin:6px 0 8px;}
+.sw-stop p{margin:0; font-size:14px; color:#BDB5A8;}
+.sw-rec{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+.sw-rec span{font-size:12px; background:#14161B; border:1px solid #2A2D35; border-radius:20px; padding:2px 10px; color:#BDB5A8;}
+.sw-rec b{color:#F2D48A;}
+.sw-stop-link{align-self:flex-start; margin-top:8px; font-size:13px; font-weight:700; color:#F2D48A; text-decoration:none;}
+@media (max-width:1100px){ .sw-journey{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:760px){ .sw-journey{grid-template-columns:minmax(0,1fr);} }
 """
 
 def uses_nav(current):
@@ -1412,13 +1427,13 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270103">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270105">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270105">
 </head>
 <body>
 <header class="sw-bar">
   <a class="sw-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a>
-  <nav><a href="#why">{nav_why}</a><a href="#gallery">{nav_gallery}</a><a href="#ideas">{nav_ideas}</a><a href="#install">設置について</a><a href="#flow">ご依頼の流れ</a><a href="#order">オーダー制作</a></nav>
+  <nav><a href="#why">{nav_why}</a>{nav_journey}<a href="#gallery">{nav_gallery}</a><a href="#ideas">{nav_ideas}</a><a href="#install">設置について</a><a href="#flow">ご依頼の流れ</a><a href="#order">オーダー制作</a></nav>
   <a class="sw-cta" href="#contact">相談する</a>
 </header>
 
@@ -1438,7 +1453,7 @@ USE_PAGE = """<!doctype html>
   <p class="sw-lead">{why_lead}</p>
   <div class="sw-points">{points}</div>
 </section>
-
+{journey}
 <section class="sw-wrap" id="gallery" style="padding-top:0">
   <span class="sw-eyebrow">IMAGES</span>
   <h2>{gallery_h2}</h2>
@@ -1520,6 +1535,21 @@ USE_PAGES = {
             ("会話のきっかけに", "「この作品は？」から商談の雑談が始まります。作家や作品の背景を、会社の想いとあわせて語れます。"),
             ("社員が毎日通る場所", "来訪者だけでなく、毎日出社する社員の目にも入ります。働く場所への誇りや愛着につながります。"),
             ("季節・節目に入れ替え", "レンタルなので、季節や周年、移転・改装に合わせて作品を見直せます。")],
+    # 来訪者の動線（案Aにあった「来訪者は、どこで会社を感じているか。」をこのページで展開）
+    journey=("来訪者は、どこで<br>会社を感じているか。",
+             "エレベーターを降りてから会議室に着くまで。来訪者の動線に沿って、作品の置き方を考えました。",
+             [("エレベーターホール", "扉が開いた瞬間", "「この会社は、何かが違う」と<br>思わせる一点を。",
+               "エレベーターホールは、会社の世界観が最初に伝わる場所。大きな作品ひとつで、空間の印象が決まります。",
+               "守るべきもの", "第一印象", "photo/protect-clean", "", "mamoru"),
+              ("受付", "名乗るまでの数十秒", "使えるアートで、<br>コートを預かる。",
+               "受付横のツリーハンガーは、来訪者のコートや傘を掛けられる“使える彫刻”。おもてなしと話題を同時に。",
+               "ツリーハンガー", "おもてなし", "photo/tree-hanger-office", "（設置イメージ）", ""),
+              ("応接・待合", "担当者を待つ時間", "待ち時間を、<br>眺める時間に変える。",
+               "近くで見るほど発見のある作品は、待ち時間の手持ち無沙汰をやわらげ、最初の雑談のきっかけになります。",
+               "花と石", "会話のきっかけ", "photo/rust-flower-detail", "（ディテール）", ""),
+              ("会議室・ラウンジ", "話が始まる場所", "会議室の窓際に、<br>考えるための余白を。",
+               "ラウンジや会議室の窓際に、鉄の植物を。緊張をほぐし、話しやすい空気をつくります。",
+               "覚醒する自我", "リラックス", "photo/plant-clean", "", "kakusei")]),
     gallery_h2="エントランスに置いたイメージ",
     gallery_lead="作品ごとに違うエントランスを描き、作品を置いてみました。画像を押すと大きく表示します。",
     gallery_note='すべての作品の設置イメージは<a href="../works/index.html" style="color:#F2D48A">作品リスト</a>の各作品ページでご覧いただけます。',
@@ -1659,6 +1689,22 @@ USE_PAGES = {
     body="パブリックアートレンタル アイエル 御中\n\nショールームへの作品のレンタルについて相談したいです。\n\n【会社名】\n【ショールームの場所・広さ】\n【扱っている製品】\n【希望の時期・期間】\n【気になる作品】\n【ご連絡先】\n"),
 }
 
+def journey_block(folder, j):
+    """USE 01：来訪者の動線（エレベーターホール → 受付 → 応接・待合 → 会議室・ラウンジ）"""
+    if not j:
+        return ""
+    h2, lead, stops = j
+    out = []
+    for n, (place, q, h3, text, work, effect, img, cap, slug) in enumerate(stops, 1):
+        src = f"../assets/{img}.jpg"
+        link = f'<a class="sw-stop-link" href="../works/{slug}.html">作品ページへ →</a>' if slug else ""
+        out.append(f'<article class="sw-stop"><div class="sw-img" data-lb="{src}" data-lb-cap="{e(work)}{e(cap)}" data-lb-group="{folder}-journey">'
+                   f'<img src="{src}" alt="{e(work)}" loading="lazy"></div><div class="sw-stop-body">'
+                   f'<span class="sw-stop-no">{n:02d}　{e(place)}</span><span class="sw-stop-q">{e(q)}</span><h3>{h3}</h3><p>{e(text)}</p>'
+                   f'<div class="sw-rec"><span>おすすめ <b>{e(work)}</b></span><span>効果 <b>{e(effect)}</b></span></div>{link}</div></article>')
+    return (f'<section class="sw-wrap" id="journey" style="padding-top:0"><span class="sw-eyebrow">VISITOR JOURNEY</span>'
+            f'<h2>{h2}</h2><p class="sw-lead">{e(lead)}</p><div class="sw-journey">{"".join(out)}</div></section>\n')
+
 def use_page(folder, c):
     cards = []
     for img, title, desc, slug in c["cards"]:
@@ -1669,7 +1715,8 @@ def use_page(folder, c):
                      f'<img src="{src}" alt="作品「{e(title)}」を置いたイメージ" loading="lazy"></div>'
                      f'<figcaption><b>{e(title)}</b><span>{e(desc)}</span><a href="../works/{slug}.html">作品ページへ →</a></figcaption></figure>')
     return USE_PAGE.format(
-        title=e(c["title"]), nav_why=c["nav_why"], nav_gallery=c["nav_gallery"], nav_ideas=c["nav_ideas"],
+        title=e(c["title"]), nav_why=c["nav_why"],
+        nav_journey='<a href="#journey">来訪者の動線</a>' if c.get("journey") else "", journey=journey_block(folder, c.get("journey")), nav_gallery=c["nav_gallery"], nav_ideas=c["nav_ideas"],
         hero_img=c["hero_img"], hero_alt=e(c["hero_alt"]), kick=c["kick"], h1=c["h1"], lead=e(c["lead"]), cta=e(c["cta"]),
         why_h2=c["why_h2"], why_lead=e(c["why_lead"]),
         points="".join(f'<div class="sw-point"><b>{i:02d}</b><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(c["points"], 1)),
@@ -1737,8 +1784,8 @@ ORDER_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270103">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270103">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270105">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270105">
 </head>
 <body>
 <header class="sw-bar">
@@ -1930,7 +1977,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270103">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270105">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
