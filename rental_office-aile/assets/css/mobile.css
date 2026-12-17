@@ -157,6 +157,8 @@
   section.wrap#works{display:none !important;}
   /* 案A「導入の流れ」もスマホでは出さない（上の「レンタルのご依頼から設置までの流れ」と重なるため。パソコンはそのまま） */
   section.wrap#flow{display:none !important;}
+  /* 案A・Bのリクエストオーダー欄「企画から設置まで一貫〜屋外にも置ける鉄」もスマホでは出さない（専用ページに載せている。パソコンはそのまま） */
+  .ai-order-points{display:none !important;}
   .sw-promo-in{padding:40px 16px !important;}
   .sw-promo-img{aspect-ratio:16/9;}
 
