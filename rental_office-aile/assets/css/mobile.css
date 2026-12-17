@@ -155,6 +155,8 @@
   .cmp-wrap{display:none !important;}
   /* 案A「オフィスに置ける作品 ── 例」もスマホでは出さない（パソコンはそのまま） */
   section.wrap#works{display:none !important;}
+  /* 案A「導入の流れ」もスマホでは出さない（上の「レンタルのご依頼から設置までの流れ」と重なるため。パソコンはそのまま） */
+  section.wrap#flow{display:none !important;}
   .sw-promo-in{padding:40px 16px !important;}
   .sw-promo-img{aspect-ratio:16/9;}
 
