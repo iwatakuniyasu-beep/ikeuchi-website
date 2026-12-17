@@ -149,11 +149,8 @@
   .use .more::after{content:"→"; font-size:20px; font-weight:700; color:var(--or, #FF5A1F);}
 
   /* レンタルと購入の比べ表：スマホの幅に収める（横にはみ出さない） */
-  .cmp-wrap{overflow:visible !important;}
-  .cmp{min-width:0 !important; margin-top:18px !important; font-size:12.5px !important; table-layout:fixed;}
-  .cmp th, .cmp td{padding:8px 6px !important; line-height:1.5;}
-  .cmp tbody th{width:26% !important; font-size:12px;}
-  .cmp thead th{font-size:12px !important;}
+  /* レンタルと購入の比べ表はスマホでは出さない（パソコンはそのまま） */
+  .cmp-wrap{display:none !important;}
   .sw-promo-in{padding:40px 16px !important;}
   .sw-promo-img{aspect-ratio:16/9;}
 
