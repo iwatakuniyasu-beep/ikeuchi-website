@@ -272,6 +272,7 @@
   .ai-order-head h2{font-family:var(--ai-font); font-weight:700; font-size:clamp(22px,2.8vw,34px); line-height:1.3; margin:0 0 8px;}
   .ai-order-head h2 small{display:block; font-size:.48em; font-weight:500; opacity:.85; margin-top:6px;}
   .ai-order-head p{margin:0; max-width:52em; opacity:.9; font-size:14.5px;}
+  .ai-order-more{display:inline-block; margin-top:14px; padding:9px 18px; border-radius:30px; border:1px solid var(--ai-acc2, #FFB27A); color:var(--ai-acc2, #FFB27A); font-weight:700; font-size:14px; text-decoration:none;}
   .ai-order-points{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px;}
   .ai-order-points div{background:var(--ai-card); border:1px solid var(--ai-line); border-radius:var(--ai-radius,16px); padding:14px 16px;}
   .ai-order-points h4{margin:0 0 6px; font-family:var(--ai-font); font-size:18px;}
@@ -356,7 +357,7 @@
   .sw-promo-btn{display:inline-block; text-decoration:none; font-weight:900; background:#C9A45C; color:#14161B; padding:12px 22px; border-radius:40px;}
   @media (max-width:860px){ .sw-promo-in{grid-template-columns:minmax(0,1fr); padding:56px 16px; gap:24px;} }
 </style>
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261231">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270101">
 </head>
 <body>
 
@@ -497,6 +498,7 @@
         <p class="ai-order-kick">REQUEST ORDER</p>
         <h2>リクエストオーダー<small>あなたの場所のための、一点を。</small></h2>
         <p>レンタル作品のほかに、設置する場所のために新しい作品を企画・制作する「リクエストオーダー」も承ります。会社やブランドの想い、場所の歴史をうかがい、その空間にしかない一点をつくります。</p>
+        <a class="ai-order-more" href="../order/index.html">制作の流れ・料金など、詳しく見る →</a>
       </div>
       <div class="ai-order-points">
         <div><h4>企画から設置まで一貫</h4><p>ご相談・デザイン・制作・設置まで、有限会社アイエル物産と作家が直接担当します。</p></div>
@@ -555,7 +557,7 @@
   var back = false, y = null;
   try {
     var u = new URL(document.referrer);
-    back = u.origin === location.origin && /\/rental_office-aile\/(works|spots|use0[1-4]-[a-z]+)\//.test(u.pathname);
+    back = u.origin === location.origin && /\/rental_office-aile\/(works|spots|order|use0[1-4]-[a-z]+)\//.test(u.pathname);
     y = sessionStorage.getItem(key);
   } catch(e){}
   if (!back || y === null) return;

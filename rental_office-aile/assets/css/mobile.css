@@ -351,6 +351,12 @@
   .sw-card figcaption b{font-size:14px !important;}
   .sw-card figcaption span{font-size:11px !important; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
   .sw-card figcaption a{font-size:11.5px !important; margin-top:3px !important;}
+  /* リクエストオーダーのページ：実績3枚は横に3つ並べる */
+  .sw-gallery.sw-cases{grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px !important;}
+  .sw-cases .sw-img{aspect-ratio:3/4;}
+  .sw-cases figcaption b{font-size:12.5px !important; line-height:1.4;}
+  .sw-cases figcaption span{font-size:10px !important;}
+  .sw-cases figcaption a{font-size:10.5px !important;}
   /* リクエストオーダー */
   .sw-order{gap:16px !important;}
   .sw-order ul{font-size:13px; margin-top:10px !important;}

@@ -32,6 +32,7 @@ Ikeuchi/
 │   ├─ use02-event/             　USE 02 周年・式典・採用イベントの詳しいページ　★自動生成
 │   ├─ use03-showroom/          　USE 03 ショールームの詳しいページ　★自動生成
 │   ├─ use04-showwindow/        　USE 04 百貨店・ブランド店のショーウィンドウのページ　★自動生成
+│   ├─ order/                   　リクエストオーダー（オーダー制作）の専用ページ　★自動生成
 │   ├─ works/                   　作品ページ・作品リスト（index.html）・作家ページ（artist.html）　★自動生成
 │   ├─ title/                   　タイトルロゴ（鉄の四季デザイン）の部品　★自動生成
 │   └─ assets/                  　この案で使う画像・動画・部品
@@ -101,6 +102,7 @@ Ikeuchi/
 | 案A・Bの真ん中（買うより借りる・来訪者の動線・新着・お問い合わせ など） | `rental_office-aile/01-entrance/index.html`・`02-workplace/index.html` を直接 | なし |
 | USE 01〜03 のページの文章 | `tools/aile-site/build_pages.py` の `USE_PAGES` | build_pages.py |
 | USE 04 ショーウィンドウのページ | `tools/aile-site/build_pages.py` の `SW_PAGE`・`SW_SEASONS` | build_pages.py |
+| リクエストオーダーの専用ページ（制作の流れ・料金・よくある質問） | `tools/aile-site/build_pages.py` の `ORDER_PAGE`・`ORDER_STEPS`・`ORDER_POINTS`・`ORDER_IDEAS`・`ORDER_FAQ` | build_pages.py |
 | 合成画像の部屋・ウィンドウ・会場の雰囲気 | `tools/composite-images/2〜4_*.py` の `SPECS`／`SCENES` | その番号のプログラム → build_pages.py |
 | タイトルロゴ | `tools/title-logo/make_title_logo.py` | 実行 → build_pages.py |
 | スマホでの見え方（写真の大きさ・並び方） | `rental_office-aile/assets/css/mobile.css` を直接（画面幅600px以下だけに効く） | なし |

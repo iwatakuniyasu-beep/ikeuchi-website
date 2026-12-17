@@ -202,6 +202,7 @@ def order():
         <p class="ai-order-kick">REQUEST ORDER</p>
         <h2>リクエストオーダー<small>あなたの場所のための、一点を。</small></h2>
         <p>レンタル作品のほかに、設置する場所のために新しい作品を企画・制作する「リクエストオーダー」も承ります。会社やブランドの想い、場所の歴史をうかがい、その空間にしかない一点をつくります。</p>
+        <a class="ai-order-more" href="../order/index.html">制作の流れ・料金など、詳しく見る →</a>
       </div>
       <div class="ai-order-points">
         <div><h4>企画から設置まで一貫</h4><p>ご相談・デザイン・制作・設置まで、有限会社アイエル物産と作家が直接担当します。</p></div>
@@ -254,7 +255,7 @@ SCRIPT = """<script>
   var back = false, y = null;
   try {
     var u = new URL(document.referrer);
-    back = u.origin === location.origin && /\\/rental_office-aile\\/(works|spots|use0[1-4]-[a-z]+)\\//.test(u.pathname);
+    back = u.origin === location.origin && /\\/rental_office-aile\\/(works|spots|order|use0[1-4]-[a-z]+)\\//.test(u.pathname);
     y = sessionStorage.getItem(key);
   } catch(e){}
   if (!back || y === null) return;
@@ -428,6 +429,7 @@ BASE_CSS = """
   .ai-order-head h2{font-family:var(--ai-font); font-weight:700; font-size:clamp(22px,2.8vw,34px); line-height:1.3; margin:0 0 8px;}
   .ai-order-head h2 small{display:block; font-size:.48em; font-weight:500; opacity:.85; margin-top:6px;}
   .ai-order-head p{margin:0; max-width:52em; opacity:.9; font-size:14.5px;}
+  .ai-order-more{display:inline-block; margin-top:14px; padding:9px 18px; border-radius:30px; border:1px solid var(--ai-acc2, #FFB27A); color:var(--ai-acc2, #FFB27A); font-weight:700; font-size:14px; text-decoration:none;}
   .ai-order-points{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px;}
   .ai-order-points div{background:var(--ai-card); border:1px solid var(--ai-line); border-radius:var(--ai-radius,16px); padding:14px 16px;}
   .ai-order-points h4{margin:0 0 6px; font-family:var(--ai-font); font-size:18px;}
@@ -599,7 +601,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261231">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270101">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
@@ -837,7 +839,7 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261231">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270101">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -983,7 +985,7 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261231">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270101">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1207,7 +1209,7 @@ SW_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261231">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270101">
 </head>
 <body>
 <header class="sw-bar">
@@ -1296,7 +1298,7 @@ SW_PAGE = """<!doctype html>
       <h2>ブランドのための、<br>一点をつくる。</h2>
       <p class="sw-lead">レンタル作品のほかに、ブランドやシーズンのテーマに合わせて新しい作品を企画・制作する「リクエストオーダー」も承ります。完成前に、ウィンドウに置いた姿をCGで確かめてから制作に入ります。</p>
       <ul><li>ブランドのロゴやモチーフを鉄で表現したオブジェ</li><li>シーズンのテーマに合わせた新作</li><li>並んだ複数のウィンドウをつなぐ連作</li><li>周年・新店オープンの記念作品</li></ul>
-      <div class="sw-hero-btns"><a class="sw-btn ghost" href="../01-entrance/index.html#aile-order">リクエストオーダーについて詳しく →</a></div>
+      <div class="sw-hero-btns"><a class="sw-btn ghost" href="../order/index.html">リクエストオーダーについて詳しく →</a></div>
     </div>
     <img src="../assets/window/utage.jpg" alt="作品「宴の色」を新春のショーウィンドウに飾ったイメージ" data-lb="../assets/window/utage.jpg" data-lb-cap="宴の色（新春のウィンドウに飾ったイメージ）" loading="lazy">
   </div>
@@ -1391,7 +1393,7 @@ def showwindow_page():
     return SW_PAGE.format(buttons="".join(buttons), grids="".join(grids), subj=subj, body=body, uses=uses_nav("use04-showwindow"))
 
 sw = W5 / "use04-showwindow"; sw.mkdir(exist_ok=True)
-(W5 / "assets" / "css" / "use-pages.css").write_text(SW_CSS + USE_CSS, encoding="utf-8", newline="\n")
+(W5 / "assets" / "css" / "use-pages.css").write_text(SW_CSS + USE_CSS, encoding="utf-8", newline="\n")   # 下のリクエストオーダーのページで ORDER_CSS を足して書き直す
 (sw / "showwindow.css").unlink(missing_ok=True)
 (sw / "index.html").write_text(showwindow_page(), encoding="utf-8", newline="\n")
 print("show windows ->", sw / "index.html")
@@ -1411,7 +1413,7 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261231">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270101">
 </head>
 <body>
 <header class="sw-bar">
@@ -1474,7 +1476,7 @@ USE_PAGE = """<!doctype html>
       <h2>{order_h2}</h2>
       <p class="sw-lead">{order_lead}</p>
       <ul>{order_list}</ul>
-      <div class="sw-hero-btns"><a class="sw-btn ghost" href="../01-entrance/index.html#aile-order">リクエストオーダーについて詳しく →</a></div>
+      <div class="sw-hero-btns"><a class="sw-btn ghost" href="../order/index.html">リクエストオーダーについて詳しく →</a></div>
     </div>
     <img src="{order_img}" alt="{order_alt}" data-lb="{order_img}" data-lb-cap="{order_alt}" loading="lazy">
   </div>
@@ -1686,6 +1688,160 @@ for folder, c in USE_PAGES.items():
     (d / "index.html").write_text(use_page(folder, c), encoding="utf-8", newline="\n")
     print("use page ->", d / "index.html")
 
+# ---------------------------------------------------------------- リクエストオーダーの専用ページ（order/）
+# 案A・案Bの「リクエストオーダー」欄と、USEのページの「リクエストオーダーについて詳しく →」から開くページ。
+# デザインは use-pages.css を共用します。文章は下の ORDER_* で直します。
+ORDER_STEPS = [  # 制作の流れ
+  ("ご相談・ヒアリング", "設置したい場所、目的（エントランスの顔、周年記念、来客へのおもてなし など）、時期、ご予算をうかがいます。"),
+  ("現地の確認", "空間の広さ・天井の高さ・光の入り方・人の動線・見る人の目線の高さを確かめます。"),
+  ("企画・デザインのご提案", "スケッチと、CG映像で「その場所に置いたらどう見えるか」をつくり、形・大きさ・色を一緒に決めます。"),
+  ("制作", "高知の工房で、池内卓也が一点ずつ手で溶接して仕上げます。"),
+  ("搬入・設置", "建物や営業の都合に合わせて日程を調整し、照明との相性も見ながら設置します。"),
+  ("メンテナンス・移設", "設置後のお手入れや、改装・移転のときの取り外しと再設置もご相談いただけます。"),
+]
+ORDER_POINTS = [
+  ("企画から設置まで一貫", "ご相談・デザイン・制作・設置まで、有限会社アイエル物産と作家が直接担当します。"),
+  ("完成前にCGで確認", "設置後の姿を先に映像で見てから制作に入るので、「イメージと違った」を防げます。"),
+  ("屋外にも置ける鉄", "美術館の入口、神社の参道、海岸、ワイナリーの庭など、屋外への設置実績があります。"),
+  ("高知の工房で手仕事", "池内卓也が一点ずつ手で溶接して仕上げます。同じものはふたつとありません。"),
+]
+ORDER_IDEAS = [
+  ("本社エントランスの<em>シンボル</em>", "会社の想いや理念を形にした、来訪者を迎える一点を。"),
+  ("百貨店・ブランド店の<em>ショーウィンドウ</em>", "ブランドや季節のテーマに合わせて、ウィンドウのための新作を。"),
+  ("創業・周年の<em>記念モニュメント</em>", "会社の歩みと未来を鉄のかたちに。式典でのお披露目にも。"),
+  ("ロゴや理念を<em>モチーフにしたオブジェ</em>", "ロゴのかたちや大切にしている言葉を、鉄の彫刻に置きかえます。"),
+  ("吹き抜け・中庭・<em>公開空地のアート</em>", "高い天井や屋外の広い空間に合わせた、大きな作品を。"),
+  ("門扉・フェンスなどの<em>ロートアイアン</em>", "住まいや店舗の門扉・フェンスなど、暮らしの鉄も手がけます。"),
+]
+ORDER_FAQ = [
+  ("レンタルとの違いは？", "レンタルは、作品リストにある作品を期間を決めてお借りいただくものです。リクエストオーダーは、設置する場所のために新しい作品を企画・制作します。"),
+  ("完成前に、どんな作品になるか確かめられますか？", "はい。スケッチとCG映像で、その場所に置いた姿をお見せしてから制作に入ります。"),
+  ("屋外にも置けますか？", "はい。美術館の入口、神社の参道、海岸、ワイナリーの庭など、屋外への設置実績があります。"),
+  ("設置後のお手入れや移設は？", "設置後のお手入れや、改装・移転のときの取り外しと再設置もご相談いただけます。"),
+]
+
+ORDER_CSS = """
+/* request order page */
+.sw-img.sw-pairimg{display:grid; grid-template-columns:1fr 1fr; gap:2px;}
+.sw-gallery.sw-cases{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:760px){ .sw-gallery.sw-cases{grid-template-columns:minmax(0,1fr);} }
+"""
+
+ORDER_PAGE = """<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>リクエストオーダー（オーダー制作）｜パブリックアートレンタル アイエル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270101">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270101">
+</head>
+<body>
+<header class="sw-bar">
+  <a class="sw-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a>
+  <nav><a href="#why">特長</a><a href="#cases">実績</a><a href="#ideas">こんなご依頼に</a><a href="#flow">制作の流れ</a><a href="#fee">料金</a></nav>
+  <a class="sw-cta" href="#contact">相談する</a>
+</header>
+
+<section class="sw-hero">
+  <img src="../assets/photo/2026-10_yusho-1.jpg" alt="湧昇の夢（中土佐町立美術館の入口に設置したモニュメント）">
+  <div class="sw-hero-in">
+    <p class="sw-kick">REQUEST ORDER</p>
+    <h1><span class="nb">あなたの場所のための、</span><br>一点を。</h1>
+    <p class="lead">レンタル作品のほかに、設置する場所のために新しい作品を企画・制作する「リクエストオーダー」も承ります。会社やブランドの想い、場所の歴史をうかがい、その空間にしかない一点をつくります。</p>
+    <div class="sw-hero-btns"><a class="sw-btn" href="#contact">リクエストオーダーを相談する</a><a class="sw-btn ghost" href="#flow">制作の流れを見る</a></div>
+  </div>
+</section>
+
+<section class="sw-wrap" id="why">
+  <span class="sw-eyebrow">WHY REQUEST ORDER</span>
+  <h2>企画から設置まで、<br>作家と一緒に。</h2>
+  <p class="sw-lead">ご相談から設置、その後のお手入れまで、有限会社アイエル物産と作家の池内卓也が直接担当します。</p>
+  <div class="sw-points">{points}</div>
+</section>
+
+<section class="sw-wrap" id="cases" style="padding-top:0">
+  <span class="sw-eyebrow">WORKS</span>
+  <h2>これまでの制作から</h2>
+  <p class="sw-lead">屋外のモニュメントから、暮らしの中の鉄まで。画像を押すと大きく表示します。</p>
+  <div class="sw-gallery sw-cases">
+    <figure class="sw-card"><div class="sw-img" data-lb="../assets/photo/2026-10_yusho-1.jpg" data-lb-cap="湧昇の夢（中土佐町立美術館）" data-lb-group="order"><img src="../assets/photo/2026-10_yusho-1.jpg" alt="湧昇の夢" loading="lazy"></div><figcaption><b>モニュメント</b><span>湧昇の夢（中土佐町立美術館）</span><a href="../works/yusho.html">作品ページへ →</a></figcaption></figure>
+    <figure class="sw-card"><div class="sw-img sw-pairimg"><img src="../assets/poster/protect.jpg" alt="CGでの提案" loading="lazy" data-lb="../assets/poster/protect.jpg" data-lb-cap="CGでの提案（守るべきもの）" data-lb-group="order" style="cursor:zoom-in"><img src="../assets/photo/protect-clean.jpg" alt="設置した実物" loading="lazy" data-lb="../assets/photo/protect-clean.jpg" data-lb-cap="設置した実物（守るべきもの・神社の参道）" data-lb-group="order" style="cursor:zoom-in"></div><figcaption><b>CGで提案 → 実物に</b><span>守るべきもの（神社の参道）</span><a href="../works/mamoru.html">作品ページへ →</a></figcaption></figure>
+    <figure class="sw-card"><div class="sw-img" data-lb="../assets/photo/2026-10_gate-1.jpg" data-lb-cap="ロートアイアンの門扉（施工例）" data-lb-group="order"><img src="../assets/photo/2026-10_gate-1.jpg" alt="ロートアイアンの門扉" loading="lazy"></div><figcaption><b>暮らしの鉄</b><span>ロートアイアンの門扉（施工例）</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="sw-wrap" id="ideas" style="padding-top:0">
+  <span class="sw-eyebrow">IDEAS</span>
+  <h2>たとえば、こんなご依頼に。</h2>
+  <p class="sw-lead">会社やお店、場所ごとの想いをうかがって、かたちにします。</p>
+  <div class="sw-pair">{ideas}</div>
+</section>
+
+<section class="sw-wrap" id="flow" style="padding-top:0">
+  <span class="sw-eyebrow">HOW IT WORKS</span>
+  <h2>ご依頼から設置までの流れ</h2>
+  <ol class="sw-steps">{steps}</ol>
+</section>
+
+<section class="sw-band" id="fee">
+  <div class="sw-wrap">
+    <span class="sw-eyebrow">FEE &amp; SCHEDULE</span>
+    <h2>料金と制作期間</h2>
+    <p class="sw-lead">作品の大きさ・設置場所・ご希望の時期をうかがってから決めます。まずはお気軽にご相談ください。</p>
+    <div class="sw-specs">
+      <div class="sw-spec"><h3>料金</h3><p>打ち合わせのうえでお見積りします。</p></div>
+      <div class="sw-spec"><h3>制作期間</h3><p>打ち合わせのうえでご案内します。</p></div>
+      <div class="sw-spec"><h3>決め方</h3><p>作品の大きさ・設置場所・ご希望の時期をうかがってから決めます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sw-wrap" id="faq">
+  <span class="sw-eyebrow">FAQ</span>
+  <h2>よくあるご質問</h2>
+  <div class="sw-faq">{faq}</div>
+</section>
+
+<section class="sw-contact" id="contact">
+  <div class="sw-wrap">
+    <div>
+      <span class="sw-eyebrow">CONTACT</span>
+      <h2>あなたの場所の、<br>一点を一緒に。</h2>
+      <p class="sw-lead">設置したい場所の写真や、目的・時期を添えて、お気軽にご相談ください。</p>
+      <div class="sw-hero-btns"><a class="sw-btn" href="mailto:ilbussan@coral.ocn.ne.jp?subject={subj}&amp;body={body}">メールで相談する</a><a class="sw-btn ghost" href="tel:0887540711">0887-54-0711</a></div>
+    </div>
+    <dl><dt>STUDIO</dt><dd>有限会社アイエル物産</dd><dt>ADDRESS</dt><dd>高知県香南市野市町土居1073-2</dd><dt>FAX</dt><dd>0887-54-0712</dd><dt>MAIL</dt><dd>ilbussan@coral.ocn.ne.jp</dd></dl>
+  </div>
+</section>
+{uses}
+<footer class="sw-foot">パブリックアートレンタル アイエル ／ <a href="../01-entrance/index.html">トップ（案A）</a> ／ <a href="../02-workplace/index.html">トップ（案B）</a> ／ <a href="../works/index.html">作品リスト</a> ／ <a href="../works/artist.html">作家 池内卓也</a></footer>
+<div class="sw-sticky"><a class="sw-sticky-main" href="mailto:ilbussan@coral.ocn.ne.jp?subject={subj}&amp;body={body}">リクエストオーダーを相談する</a><a class="sw-sticky-tel" href="tel:0887540711" aria-label="電話する">電話</a></div>
+<script src="../assets/js/lightbox.js"></script>
+<script src="../assets/js/back.js"></script>
+</body>
+</html>
+"""
+
+def order_page():
+    return ORDER_PAGE.format(
+        points="".join(f'<div class="sw-point"><b>{i:02d}</b><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(ORDER_POINTS, 1)),
+        ideas="".join(f"<div><h3>{t}</h3><p>{e(d)}</p></div>" for t, d in ORDER_IDEAS),
+        steps=steps6([(e(t), e(d)) for t, d in ORDER_STEPS]),
+        faq="".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in ORDER_FAQ),
+        subj=urllib.parse.quote("リクエストオーダーのご相談"),
+        body=urllib.parse.quote("パブリックアートレンタル アイエル 御中\n\nリクエストオーダー（オーダー制作）について相談したいです。\n\n【会社名】\n【設置したい場所】\n【目的・イメージ】\n【希望の時期】\n【ご予算の目安】\n【ご連絡先】\n"),
+        uses=uses_nav(None))
+
+(W5 / "assets" / "css" / "use-pages.css").write_text(SW_CSS + USE_CSS + ORDER_CSS, encoding="utf-8", newline="\n")
+od = W5 / "order"; od.mkdir(exist_ok=True)
+(od / "index.html").write_text(order_page(), encoding="utf-8", newline="\n")
+print("order page ->", od / "index.html")
+
 # ---------------------------------------------------------------- パブリックアートスポットのページ（spots/）
 # data/spots.csv の1行が1ページ（spots/<slug>.html）。一覧は spots/index.html。
 # 施設の中の案内図（簡略化して描いたもの）を載せたいスポットは SPOT_SITE_MAPS に SVG を書きます。
@@ -1774,7 +1930,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261231">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270101">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
