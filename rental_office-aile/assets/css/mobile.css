@@ -163,6 +163,8 @@
   .ai-order-ideas, .ai-order-fee{display:none !important;}
   /* 案A「来訪者は、どこで会社を感じているか。」もスマホでは出さない（USE 01 本社エントランスのページに載せている。パソコンはそのまま） */
   section.wrap#journey{display:none !important;}
+  /* 案A「ショーウィンドウにも。」「新しく届いた、作品の写真と映像。」もスマホでは出さない（案Aの<body class="plan-a">だけ。パソコン・案Bはそのまま） */
+  .plan-a #showwindow, .plan-a #new{display:none !important;}
   .sw-promo-in{padding:40px 16px !important;}
   .sw-promo-img{aspect-ratio:16/9;}
 
