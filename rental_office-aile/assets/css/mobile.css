@@ -82,6 +82,10 @@
   .ai-legend{font-size:11px !important; gap:4px !important; margin-bottom:8px !important;}
   .ai-legend .ai-k{font-size:10px !important; padding:0 5px !important; margin-right:2px !important;}
   .ai-wgrid{gap:6px !important;}
+  /* 作品リストのカードはスマホでは最初の6件だけ。残りは「すべての作品を見る →」で作品リストのページへ（パソコンは全部） */
+  .ai-wgrid > .ai-wcard:nth-child(n+7){display:none !important;}
+  .ai-allworks{display:block !important; margin:12px 0 4px; padding:13px 16px; border-radius:40px; text-align:center; font-weight:700; font-size:14.5px;
+               background:var(--ai-fg); color:var(--ai-bg); text-decoration:none;}
   .ai-wcard{position:relative; grid-template-columns:72px 1fr 66px !important; gap:10px !important; padding:6px 10px 6px 6px !important; border-radius:12px !important;}
   .ai-wthumb{width:72px !important; height:72px !important; border-radius:10px !important;}
   .ai-winfo{display:grid !important; grid-template-columns:minmax(0,1fr); row-gap:1px !important; align-content:center;}
