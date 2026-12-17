@@ -36,7 +36,7 @@ Ikeuchi/
 │   ├─ title/                   　タイトルロゴ（鉄の四季デザイン）の部品　★自動生成
 │   └─ assets/                  　この案で使う画像・動画・部品
 │       ├─ photo/               　　写真すべて（頭の文字＝出どころ：il_＝公式サイト il-teitetsu.com、wix_＝旧公式サイト、2026-10_＝10月20日撮影、2026-11_＝11月にいただいた写真、なし＝背景を整えたもの）
-│       │   └─ thumb/           　　　小さい写真（ヒストリーのカード用・短い辺240px）★tools/make_thumbs.ps1 で自動生成
+│       │   └─ thumb/           　　　小さい写真（案A・Bの「作品リスト」欄のカード用・短い辺240px）★tools/make_thumbs.ps1 で自動生成
 │       ├─ office/              　　「オフィスに置いたら」の合成画像　★自動生成
 │       ├─ window/              　　「ショーウィンドウに飾ったら」の合成画像　★自動生成
 │       ├─ scene/               　　イベント会場・ショールームの合成画像　★自動生成
@@ -105,7 +105,7 @@ Ikeuchi/
 | タイトルロゴ | `tools/title-logo/make_title_logo.py` | 実行 → build_pages.py |
 | スマホでの見え方（写真の大きさ・並び方） | `rental_office-aile/assets/css/mobile.css` を直接（画面幅600px以下だけに効く） | なし |
 
-※ 案A・Bのページは、`<!-- AILE-TOP:START -->`〜`<!-- AILE-TOP:END -->`（タイトル〜ヒストリー）と `<!-- AILE-ORDER:START -->`〜`<!-- AILE-ORDER:END -->`（リクエストオーダー）の間だけプログラムが上書きします。それ以外は手で直してかまいません。
+※ 案A・Bのページは、`<!-- AILE-TOP:START -->`〜`<!-- AILE-TOP:END -->`（タイトル〜作品リスト）と `<!-- AILE-ORDER:START -->`〜`<!-- AILE-ORDER:END -->`（リクエストオーダー）の間だけプログラムが上書きします。それ以外は手で直してかまいません。
 
 ---
 

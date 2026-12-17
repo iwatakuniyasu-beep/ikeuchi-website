@@ -1,7 +1,7 @@
 """パブリックアートレンタル アイエル（rental_office-aile）のページを作るプログラム。
 
 data/ フォルダの表（CSV）を読み込んで、次のページを作り直します。
-  - 案A・案B（01-entrance / 02-workplace）の上部（タイトル・四季の作品・作家・ヒストリー・リクエストオーダー）
+  - 案A・案B（01-entrance / 02-workplace）の上部（タイトル・四季の作品・作家・作品リスト・リクエストオーダー）
     ※ <!-- AILE-TOP:START --> 〜 <!-- AILE-TOP:END --> の間だけを書き換えます。その下の部分は手で直してOKです。
   - 作品ページ（works/<slug>.html）、作家ページ（works/artist.html）、作品リスト（works/index.html）、works/work.css
 
@@ -136,6 +136,15 @@ def thumb_of(src):
             return t
     return src
 
+def note_html(v):
+    """カードの説明文：（　）の中は下の段へ（ai-paren）、ほかは言葉の途中で折り返さないよう「 」「・」で区切る（ai-nb）"""
+    m = re.match(r"^(.*?)\s*(（.*）)$", v)
+    main, sub = (m.group(1), m.group(2)) if m else (v, "")
+    out = " ".join("".join(f'<span class="ai-nb">{e(t)}</span>' for t in re.split(r"(?<=・)", w) if t) for w in main.split())
+    if sub:
+        out += f'<span class="ai-paren">{e(sub)}</span>'
+    return f'<span class="ai-v">{out}</span>'
+
 def space2():
     career = "".join(f'<li><span class="y">{y or "─"}</span><span>{e(t)}</span></li>' for y, t in CAREER_TOP)
     cards = []
@@ -149,7 +158,7 @@ def space2():
             thumb = '<span class="ai-wthumb ai-noimg">鉄</span>'
             btn = '<span class="ai-btn off">写真準備中</span>'
         cards.append(f'<article class="ai-wcard">{thumb}<div class="ai-winfo"><span class="ai-wy">{w["year"] or "年度確認中"}</span>'
-                     f'<h4>{e(w["title"])}</h4><p><span class="ai-k ai-k-{kind}">{k}</span>{e(v)}</p>{btn}</div></article>')
+                     f'<h4>{e(w["title"])}</h4><p><span class="ai-k ai-k-{kind}">{k}</span>{note_html(v)}</p>{btn}</div></article>')
     return f"""<div class="ai-space2" id="aile-career">
       <div class="ai-profile">
         <div class="ai-prof-text">
@@ -162,7 +171,7 @@ def space2():
       {awards_block()}
       {spots_block()}
       <div class="ai-works">
-        <h3>ヒストリー<a class="ai-list" href="../works/index.html">作品リストを見に行く →</a></h3>
+        <h3>作品リスト<a class="ai-list" href="../works/index.html">見に行く →</a></h3>
         <p class="ai-legend"><span class="ai-k ai-k-a">受賞</span>受賞タイトル　<span class="ai-k ai-k-p">設置</span>設置場所　<span class="ai-k ai-k-s">出品</span>出品した展覧会</p>
         <div class="ai-wgrid">{"".join(cards)}</div>
         <p class="ai-tnote">※ 作成年度が「確認中」の作品は調べています。写真の一部は公式サイト（il-teitetsu.com・iwatakuniyasu.wixsite.com/ikeuchi）掲載のものです。</p>
@@ -525,7 +534,7 @@ TITLE_SVG = (W5 / "title" / "aile-title.svg.html").read_text(encoding="utf-8").s
 ORDER_START, ORDER_END = "<!-- AILE-ORDER:START -->", "<!-- AILE-ORDER:END -->"
 
 def top_block(d):
-    """2つに分けて作る：①タイトル〜ヒストリー（AILE-TOP）、②リクエストオーダー（AILE-ORDER）。
+    """2つに分けて作る：①タイトル〜作品リスト（AILE-TOP）、②リクエストオーダー（AILE-ORDER）。
     2つの間はページ側で自由に置ける（案Aは「買うより、借りる。」をここに置いている）。"""
     return f"""{START}
 <section class="ai-top" data-season="spring">
@@ -585,7 +594,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261226">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
@@ -823,7 +832,7 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261226">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -968,7 +977,7 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261226">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1189,7 +1198,7 @@ SW_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261226">
 </head>
 <body>
 <header class="sw-bar">
@@ -1393,7 +1402,7 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261226">
 </head>
 <body>
 <header class="sw-bar">
@@ -1756,7 +1765,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261226">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
