@@ -97,7 +97,7 @@ Ikeuchi/
 | 作家の経歴 | `data/career.csv` | build_pages.py |
 | 作家ページの「主な受賞・出品」 | `data/awards.csv` | build_pages.py |
 | 作家ページの紹介文・肩書き | `tools/aile-site/build_pages.py` の `ARTIST_PAGE` | build_pages.py |
-| 案A・Bの上部（紹介文・リクエストオーダー） | `tools/aile-site/build_pages.py` の `DESIGNS`・`ORDER_STEPS` | build_pages.py |
+| 案A・Bの上部（紹介文・レンタルの流れ・リクエストオーダー） | `tools/aile-site/build_pages.py` の `DESIGNS`・`RENTAL_STEPS` | build_pages.py |
 | 案A・Bの真ん中（買うより借りる・来訪者の動線・新着・お問い合わせ など） | `rental_office-aile/01-entrance/index.html`・`02-workplace/index.html` を直接 | なし |
 | USE 01〜03 のページの文章 | `tools/aile-site/build_pages.py` の `USE_PAGES` | build_pages.py |
 | USE 04 ショーウィンドウのページ | `tools/aile-site/build_pages.py` の `SW_PAGE`・`SW_SEASONS` | build_pages.py |
