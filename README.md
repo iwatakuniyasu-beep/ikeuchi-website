@@ -36,6 +36,7 @@ Ikeuchi/
 │   ├─ title/                   　タイトルロゴ（鉄の四季デザイン）の部品　★自動生成
 │   └─ assets/                  　この案で使う画像・動画・部品
 │       ├─ photo/               　　写真すべて（頭の文字＝出どころ：il_＝公式サイト il-teitetsu.com、wix_＝旧公式サイト、2026-10_＝10月20日撮影、2026-11_＝11月にいただいた写真、なし＝背景を整えたもの）
+│       │   └─ thumb/           　　　小さい写真（ヒストリーのカード用・短い辺240px）★tools/make_thumbs.ps1 で自動生成
 │       ├─ office/              　　「オフィスに置いたら」の合成画像　★自動生成
 │       ├─ window/              　　「ショーウィンドウに飾ったら」の合成画像　★自動生成
 │       ├─ scene/               　　イベント会場・ショールームの合成画像　★自動生成
@@ -63,6 +64,7 @@ Ikeuchi/
 ├─ tools/                       ページや画像を作るプログラム（Python）
 │   ├─ requirements.txt         　必要なライブラリ
 │   ├─ check_links.py           　リンク切れチェック（公開前に実行）
+│   ├─ make_thumbs.ps1          　photo/ の写真から小さい写真（thumb/）を作る（PowerShell・追加インストール不要）
 │   ├─ aile-site/build_pages.py 　data/ を読んで rental_office-aile のページを全部作る
 │   ├─ composite-images/        　合成画像を作る
 │   │   ├─ 1_cutout.py          　　① 写真から作品を切り抜く → cutouts/
@@ -112,7 +114,7 @@ Ikeuchi/
 準備（最初の1回）：Python 3 を入れて、`pip install -r tools/requirements.txt`。以下のコマンドはすべて `Ikeuchi` フォルダで実行します。
 
 ### 作品を追加する
-1. 写真を `rental_office-aile/assets/photo/` に入れる
+1. 写真を `rental_office-aile/assets/photo/` に入れ、`powershell -ExecutionPolicy Bypass -File tools/make_thumbs.ps1` で小さい写真も作る（スマホの弱い電波でもカードの写真が出るように）
 2. `data/works.csv` に1行追加
    - `slug` … 作品ID（半角英数字。ページのファイル名になる。例 `tamago` → `works/tamago.html`）
    - `photos` … `rental_office-aile/assets/photo/ファイル名`。複数あるときは ` | ` で区切る（1枚目が代表写真）

@@ -128,6 +128,14 @@ def spots_block():
     return (f'<div class="ai-awards ai-spots"><h3>パブリックアートスポット<span class="ai-aw-n">{len(SPOTS)}か所</span>'
             f'<a class="ai-aw-more" href="../spots/index.html">地図と一覧 →</a></h3><ul>{"".join(items)}</ul></div>')
 
+def thumb_of(src):
+    """小さい写真（assets/photo/thumb/、tools/make_thumbs.ps1 で作る）があればそちらを使う。スマホの弱い電波でも読み込めるように"""
+    if src.startswith("../assets/photo/"):
+        t = "../assets/photo/thumb/" + pathlib.Path(src).stem + ".jpg"
+        if (ROOT / SITE / t[3:]).exists():
+            return t
+    return src
+
 def space2():
     career = "".join(f'<li><span class="y">{y or "─"}</span><span>{e(t)}</span></li>' for y, t in CAREER_TOP)
     cards = []
@@ -135,7 +143,7 @@ def space2():
         k, v = note(w)
         kind = {"受賞": "a", "設置": "p", "出品": "s"}[k]
         if w["photos"]:
-            thumb = f'<a class="ai-wthumb" href="../works/{w["slug"]}.html"><img src="{w["photos"][0]}" alt="{e(w["title"])}" loading="lazy"></a>'
+            thumb = f'<a class="ai-wthumb" href="../works/{w["slug"]}.html"><img src="{thumb_of(w["photos"][0])}" alt="{e(w["title"])}" loading="lazy"></a>'
             btn = f'<a class="ai-btn" href="../works/{w["slug"]}.html">作品ページ →</a>'
         else:
             thumb = '<span class="ai-wthumb ai-noimg">鉄</span>'
@@ -154,7 +162,7 @@ def space2():
       {awards_block()}
       {spots_block()}
       <div class="ai-works">
-        <h3>ヒストリー<a class="ai-list" href="../works/index.html">作品リストを見る →</a></h3>
+        <h3>ヒストリー<a class="ai-list" href="../works/index.html">作品リストを見に行く →</a></h3>
         <p class="ai-legend"><span class="ai-k ai-k-a">受賞</span>受賞タイトル　<span class="ai-k ai-k-p">設置</span>設置場所　<span class="ai-k ai-k-s">出品</span>出品した展覧会</p>
         <div class="ai-wgrid">{"".join(cards)}</div>
         <p class="ai-tnote">※ 作成年度が「確認中」の作品は調べています。写真の一部は公式サイト（il-teitetsu.com・iwatakuniyasu.wixsite.com/ikeuchi）掲載のものです。</p>
@@ -577,7 +585,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
@@ -815,7 +823,7 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -960,7 +968,7 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1181,7 +1189,7 @@ SW_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
 </head>
 <body>
 <header class="sw-bar">
@@ -1385,7 +1393,7 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
 </head>
 <body>
 <header class="sw-bar">
@@ -1748,7 +1756,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261225">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>

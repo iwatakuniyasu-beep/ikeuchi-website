@@ -73,6 +73,10 @@
 
   /* ---- ヒストリー：写真を小さくした一覧に ---- */
   /* 1枚＝細い1行：写真｜年・作品名／受賞｜見に行く →（カードのどこを押しても作品ページへ） */
+  /* 見出し「ヒストリー」と「作品リストを見に行く →」：ボタンは小さめで右寄せ、矢印の位置を下のカードの「見に行く →」とそろえる */
+  .ai-works h3{display:flex !important; align-items:center; justify-content:space-between; gap:8px;}
+  .ai-works h3 .ai-list{margin:0 1px 0 auto !important; font-size:12.5px !important; padding:6px 12px 6px 14px !important;
+                        box-shadow:0 3px 10px color-mix(in srgb, var(--ai-acc, #FF5A1F) 35%, transparent) !important;}
   .ai-legend{font-size:11px !important; gap:4px !important; margin-bottom:8px !important;}
   .ai-legend .ai-k{font-size:10px !important; padding:0 5px !important; margin-right:2px !important;}
   .ai-wgrid{gap:6px !important;}
