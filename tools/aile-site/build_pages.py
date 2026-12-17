@@ -192,7 +192,12 @@ def order():
     steps = "".join(f'<li><b>{i:02d}</b><h4>{e(t)}</h4><p>{e(d)}</p></li>' for i, (t, d) in enumerate(ORDER_STEPS, 1))
     subj = urllib.parse.quote("リクエストオーダーのご相談")
     body = urllib.parse.quote("パブリックアートレンタル アイエル 御中\n\nリクエストオーダー（オーダー制作）について相談したいです。\n\n【会社名】\n【設置したい場所】\n【目的・イメージ】\n【希望の時期】\n【ご予算の目安】\n【ご連絡先】\n")
-    return f"""<div class="ai-order" id="aile-order">
+    # 「ご依頼から設置までの流れ」はリクエストオーダーの箱の上（案AではUSE 04のすぐ下）に置く
+    return f"""<div class="ai-order ai-order-flow">
+      <h3 class="ai-order-sub">ご依頼から設置までの流れ</h3>
+      <ol class="ai-steps">{steps}</ol>
+    </div>
+    <div class="ai-order" id="aile-order">
       <div class="ai-order-head">
         <p class="ai-order-kick">REQUEST ORDER</p>
         <h2>リクエストオーダー<small>あなたの場所のための、一点を。</small></h2>
@@ -208,8 +213,6 @@ def order():
         <figure><div class="ai-pair"><img src="{POST}protect.jpg" alt="CGでの提案" loading="lazy"><img src="{OWN}protect-clean.jpg" alt="設置した実物" loading="lazy"></div><figcaption>CGで提案 → 実物に<small>守るべきもの（神社の参道）</small></figcaption></figure>
         <figure><img src="{NEW}gate-1.jpg" alt="ロートアイアンの門扉" loading="lazy"><figcaption>暮らしの鉄<small>ロートアイアンの門扉（施工例）</small></figcaption></figure>
       </div>
-      <h3 class="ai-order-sub">ご依頼から設置までの流れ</h3>
-      <ol class="ai-steps">{steps}</ol>
       <div class="ai-order-ideas">
         <h4>たとえば、こんなご依頼に</h4>
         <ul><li>本社エントランスのシンボル</li><li>百貨店・ブランド店のシーズンのショーウィンドウ</li><li>創業・周年の記念モニュメント</li><li>会社のロゴや理念をモチーフにしたオブジェ</li><li>吹き抜け・中庭・公開空地のアート</li><li>門扉・フェンスなどのロートアイアン</li></ul>
@@ -437,6 +440,8 @@ BASE_CSS = """
   .ai-order-cases figcaption{padding:12px 16px 14px; font-weight:700; font-family:var(--ai-font);}
   .ai-order-cases figcaption small{display:block; font-family:inherit; font-weight:500; font-size:12.5px; color:var(--ai-dim);}
   .ai-order-sub{font-family:var(--ai-font); font-size:20px; margin:30px 0 10px;}
+  .ai-order.ai-order-flow{padding-bottom:10px;}
+  .ai-order-flow .ai-order-sub{margin-top:6px;}
   .ai-steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
   .ai-steps li{background:var(--ai-card); border:1px solid var(--ai-line); border-radius:var(--ai-radius,16px); padding:14px 16px; position:relative;}
   .ai-steps b{display:inline-grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--ai-acc); color:#fff; font-size:15px;}
@@ -594,7 +599,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261229">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261230">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
@@ -832,7 +837,7 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261229">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261230">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -978,7 +983,7 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261229">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261230">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1202,7 +1207,7 @@ SW_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261229">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261230">
 </head>
 <body>
 <header class="sw-bar">
@@ -1406,7 +1411,7 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261229">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261230">
 </head>
 <body>
 <header class="sw-bar">
@@ -1769,7 +1774,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20261229">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20261230">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>

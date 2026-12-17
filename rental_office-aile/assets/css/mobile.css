@@ -23,6 +23,8 @@
   .ai-order-head h2 small{font-size:12.5px; margin-top:2px;}
   .ai-order-head p{font-size:13px; line-height:1.7;}
   .ai-order-sub{font-size:17px; margin:24px 0 4px;}
+  .ai-order.ai-order-flow{padding:4px 16px 6px !important;}
+  .ai-order-flow .ai-order-sub{margin-top:4px;}
   /* 「たとえば、こんなご依頼に」：小さなタグを横に詰めて並べる */
   .ai-order-ideas{padding:12px 14px !important; margin-top:14px !important; border-radius:14px !important;}
   .ai-order-ideas h4{font-size:14px !important; margin-bottom:6px !important;}
