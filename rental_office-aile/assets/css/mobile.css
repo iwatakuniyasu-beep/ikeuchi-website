@@ -159,6 +159,8 @@
   section.wrap#flow{display:none !important;}
   /* 案A・Bのリクエストオーダー欄「企画から設置まで一貫〜屋外にも置ける鉄」もスマホでは出さない（専用ページに載せている。パソコンはそのまま） */
   .ai-order-points{display:none !important;}
+  /* 「たとえば、こんなご依頼に」「料金・制作期間」もスマホでは出さない（オーダー専用ページに載せている。パソコンはそのまま） */
+  .ai-order-ideas, .ai-order-fee{display:none !important;}
   .sw-promo-in{padding:40px 16px !important;}
   .sw-promo-img{aspect-ratio:16/9;}
 
