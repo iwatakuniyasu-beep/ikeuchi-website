@@ -151,6 +151,7 @@ a{color:inherit;}
 .ct-off{position:absolute; right:10px; top:10px; background:#FF5A1F; color:#fff; font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px;}
 .ct-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1;}
 .ct-theme{font-size:12px; font-weight:700; color:#FF5A1F;}
+.ct-yr{display:none;}   /* 制作年：スマホだけ分類の横に出す（mobile.css） */
 .ct-body h2{margin:0; font-size:20px; font-weight:900; line-height:1.4;}
 .ct-note{margin:0; font-size:13px; color:#4a4e5c;}
 .ct-spec{margin:4px 0 0; display:grid; grid-template-columns:auto 1fr; gap:2px 12px; font-size:13px; border-top:1px dashed #E2D6C9; padding-top:8px;}
