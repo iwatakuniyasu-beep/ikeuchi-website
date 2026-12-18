@@ -115,8 +115,25 @@ def awards_block():
         elif s in BY:
             link = f'<span class="ai-aw-link off">「{e(BY[s]["title"])}」</span>'
         items.append(f'<li><span class="y">{y}</span><span class="ai-aw-t">{e(t)}{link}</span></li>')
+    # スマホ用：作品リストと同じカード（写真｜年・作品名／受賞の内容｜見に行く →）。パソコンは上の3列の一覧のまま
+    cards = []
+    for y, t, s in rows:
+        w = BY.get(s)
+        if w and w["photos"]:
+            thumb = f'<a class="ai-wthumb" href="../works/{s}.html"><img src="{thumb_of(w["photos"][0])}" alt="{e(w["title"])}" loading="lazy"></a>'
+            btn = f'<a class="ai-btn" href="../works/{s}.html">作品ページ →</a>'
+        else:
+            thumb = '<span class="ai-wthumb ai-noimg">鉄</span>'
+            btn = ''
+        if w:   # 作品名を大きく、受賞の内容をその下に
+            head, sub = e(w["title"]), note_html(t)
+        else:   # 作品が無い受賞（2011 花皿鉢コンテストなど）：受賞の内容を見出しに
+            head, sub = e(t), ""
+        cards.append(f'<article class="ai-wcard{"" if btn else " ai-nolink"}">{thumb}<div class="ai-winfo"><span class="ai-wy">{y}</span>'
+                     f'<h4>{head}</h4><p><span class="ai-k ai-k-a">受賞</span>{sub}</p>{btn}</div></article>')
     return (f'<div class="ai-awards"><h3>主な受賞<span class="ai-aw-n">受賞 {len(rows)}回</span>'
-            f'<a class="ai-aw-more" href="../works/artist.html">受賞・出品の一覧 →</a></h3><ul>{"".join(items)}</ul></div>')
+            f'<a class="ai-aw-more" href="../works/artist.html">受賞・出品の一覧 →</a></h3><ul>{"".join(items)}</ul>'
+            f'<div class="ai-awgrid">{"".join(cards)}</div></div>')
 
 def spots_block():
     """案A・B：主な受賞の下に「パブリックアートスポット」（作品が実際に見られる場所。data/spots.csv）"""
@@ -420,7 +437,8 @@ BASE_CSS = """
   .ai-winfo h4{margin:0; font-family:var(--ai-font); font-size:19px; line-height:1.35;}
   .ai-winfo p{margin:0; font-size:13.5px; color:var(--ai-dim); line-height:1.6;}
   .ai-winfo .ai-btn{margin-top:6px;}
-  .ai-allworks{display:none;}   /* スマホだけ表示（mobile.css）：カードを6件にして、残りは作品リストのページで */
+  .ai-allworks{display:none;}   /* スマホだけ表示（mobile.css）：作品リストのカードは出さず、作品リストのページへ */
+  .ai-awgrid{display:none;}     /* 主な受賞のカード版：スマホだけ表示（mobile.css）。パソコンは3列の一覧 */
   @media (max-width:900px){ .ai-profile{grid-template-columns:minmax(0,1fr); gap:16px;} }
   @media (max-width:700px){ .ai-wgrid{grid-template-columns:minmax(0,1fr);} .ai-wcard{grid-template-columns:96px 1fr;} .ai-wthumb{width:96px; height:96px;} }
 
@@ -603,7 +621,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270107">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270108">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
@@ -841,7 +859,7 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270107">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270108">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -987,7 +1005,7 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="work.css?v=20261227">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270107">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270108">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1211,7 +1229,7 @@ SW_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270107">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270108">
 </head>
 <body>
 <header class="sw-bar">
@@ -1429,8 +1447,8 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270107">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270107">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270108">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270108">
 </head>
 <body>
 <header class="sw-bar">
@@ -1786,8 +1804,8 @@ ORDER_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270107">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270107">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270108">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270108">
 </head>
 <body>
 <header class="sw-bar">
@@ -1979,7 +1997,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270107">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270108">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>

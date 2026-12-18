@@ -82,9 +82,14 @@
   .ai-legend{font-size:11px !important; gap:4px !important; margin-bottom:8px !important;}
   .ai-legend .ai-k{font-size:10px !important; padding:0 5px !important; margin-right:2px !important;}
   .ai-wgrid{gap:6px !important;}
-  /* 作品リストのカードはスマホでは最初の6件だけ。残りは「すべての作品を見る →」で作品リストのページへ（パソコンは全部） */
-  .ai-wgrid > .ai-wcard:nth-child(n+7){display:none !important;}
-  .ai-allworks{display:block !important; margin:12px 0 4px; padding:13px 16px; border-radius:40px; text-align:center; font-weight:700; font-size:14.5px;
+  /* 主な受賞を作品リストと同じカードで出す（3列の一覧はスマホでは出さない） */
+  .ai-awards:not(.ai-spots) > ul{display:none !important;}
+  .ai-awgrid{display:grid !important; grid-template-columns:minmax(0,1fr); gap:6px; border-top:2px solid var(--ai-fg); padding-top:8px;}
+  .ai-wcard.ai-nolink{grid-template-columns:72px 1fr !important;}
+  .ai-wcard.ai-nolink h4{font-size:16px !important; line-height:1.35;}
+  /* 作品リスト（見出し・凡例・カード・注記）はスマホでは出さない。「すべての作品を見る →」だけ残して作品リストのページへ（パソコンは全部） */
+  .ai-works > h3, .ai-works > .ai-legend, .ai-works > .ai-wgrid, .ai-works > .ai-tnote{display:none !important;}
+  .ai-allworks{display:block !important; margin:0 0 4px; padding:13px 16px; border-radius:40px; text-align:center; font-weight:700; font-size:14.5px;
                background:var(--ai-fg); color:var(--ai-bg); text-decoration:none;}
   .ai-wcard{position:relative; grid-template-columns:72px 1fr 66px !important; gap:10px !important; padding:6px 10px 6px 6px !important; border-radius:12px !important;}
   .ai-wthumb{width:72px !important; height:72px !important; border-radius:10px !important;}
@@ -106,7 +111,7 @@
                     display:flex !important; align-items:center; justify-content:flex-end; padding-right:12px !important;}
   .ai-winfo .ai-btn::after{content:"見に行く →"; font-size:12.5px; font-weight:700; white-space:nowrap; color:var(--ai-acc, #FF5A1F);}
   .ai-wcard:active{transform:scale(.99);}
-  .ai-awards{margin-bottom:32px;}
+  .ai-awards{margin-bottom:14px !important;}
   .ai-awards li{padding:8px 0; font-size:13px;}
 
   /* ---- リクエストオーダー：事例写真を3つ横並び ---- */
