@@ -246,6 +246,15 @@
   .wk-facts{font-size:13.5px !important; gap:4px 14px !important; padding-top:10px !important; margin-bottom:12px !important;}
   .wk-text{font-size:14px; line-height:1.8; margin-bottom:12px !important;}
   .wk-film{font-size:13.5px !important; padding:9px 16px !important; margin-bottom:16px !important;}
+  .wk-film.wk-film-thumb{padding:0 !important; margin-bottom:18px !important;}
+  .wk-film-thumb.tall{width:62% !important;}
+  .wk-film-img{border-radius:14px;}
+  .wk-play{width:56px; height:56px; margin:-28px 0 0 -28px;}
+  .wk-play::after{left:22px; top:17px; border-width:11px 0 11px 17px;}
+  .wk-film-cap{font-size:14px; margin-top:6px;}
+  /* ショーウィンドウに飾ったイメージはスマホでは出さない。エントランスのイメージを横いっぱいに */
+  .wk-gallery > .wk-window{display:none !important;}
+  .wk-gallery > .wk-office{grid-column:1 / -1 !important;}
   .wk-office{margin:0 0 14px !important;}
   .wk-office-img{border-radius:12px;}
   .wk-office figcaption{font-size:11px; line-height:1.5;}

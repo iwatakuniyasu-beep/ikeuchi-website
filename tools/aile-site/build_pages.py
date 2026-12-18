@@ -620,8 +620,8 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270109">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270109">
+<link rel="stylesheet" href="work.css?v=20270110">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270110">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
@@ -689,6 +689,17 @@ a{color:inherit;}
 .wk-facts dd{margin:0;}
 .wk-text{margin:0 0 18px; color:#4a4e5c;}
 .wk-film{display:inline-flex; align-items:center; gap:8px; border:0; cursor:pointer; font-family:inherit; font-weight:700; font-size:15px; padding:12px 20px; border-radius:30px; background:#FFE6D8; color:#1E2230; margin-bottom:22px;}
+/* 作品ページの映像：サムネイルの大きなボタン（押すと映像が開く） */
+.wk-film.wk-film-thumb{display:block; width:100%; padding:0; background:none; border-radius:18px; text-align:left; margin-bottom:22px;}
+.wk-film.wk-film-thumb.tall{width:min(100%, 260px);}
+.wk-film-img{position:relative; display:block; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#1E2230;}
+.wk-film-thumb.tall .wk-film-img{aspect-ratio:9/16;}
+.wk-film-img img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s;}
+.wk-film-thumb:hover .wk-film-img img{transform:scale(1.04);}
+.wk-play{position:absolute; left:50%; top:50%; width:68px; height:68px; margin:-34px 0 0 -34px; border-radius:50%; background:rgba(255,90,31,.92); box-shadow:0 6px 20px rgba(0,0,0,.35);}
+.wk-play::after{content:""; position:absolute; left:27px; top:21px; border-style:solid; border-width:13px 0 13px 21px; border-color:transparent transparent transparent #fff;}
+.wk-film-cap{display:flex; align-items:baseline; gap:8px; margin-top:8px; font-size:15px; font-weight:900; color:#1E2230;}
+.wk-film-cap small{font-size:12px; font-weight:700; color:#8a7d70;}
 .wk-cta{background:#fff; border:1px solid #EEE3D8; border-radius:22px; padding:20px;}
 .wk-spot{background:#1E2230; color:#fff; border-radius:22px; padding:18px 20px 16px; margin-bottom:18px;}
 .wk-spot-k{margin:0; font-size:11.5px; font-weight:700; letter-spacing:.12em; color:#F2D48A;}
@@ -750,7 +761,11 @@ for i, w in enumerate(WORKS):
     film = ""
     if w.get("film"):
         url, portrait = w["film"]
-        film = f'<button class="wk-film" type="button" data-lb="{url}" data-lb-type="youtube"{" data-lb-aspect=\"9/16\"" if portrait else ""} data-lb-cap="{e(w["title"])}">▶ 映像を見る（YouTube）</button>'
+        vid = re.split(r"[/=?&]", url.rstrip("/").split("youtu.be/")[-1].split("shorts/")[-1].split("v=")[-1])[0]
+        # 映像のサムネイル（YouTubeの画像）を大きなボタンに。縦の映像（ショート）は縦長の枠
+        film = (f'<button class="wk-film wk-film-thumb{" tall" if portrait else ""}" type="button" data-lb="{url}" data-lb-type="youtube"{" data-lb-aspect=\"9/16\"" if portrait else ""} data-lb-cap="{e(w["title"])}" aria-label="{e(w["title"])}の映像を見る（YouTube）">'
+                f'<span class="wk-film-img"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt=""><span class="wk-play" aria-hidden="true"></span></span>'
+                f'<span class="wk-film-cap">▶ 映像を見る<small>YouTube</small></span></button>')
     k = paged.index(w)
     prev = f'<a href="{paged[k-1]["slug"]}.html">← {e(paged[k-1]["title"])}</a>' if k > 0 else "<span></span>"
     nxt = f'<a href="{paged[k+1]["slug"]}.html">{e(paged[k+1]["title"])} →</a>' if k < len(paged) - 1 else "<span></span>"
@@ -759,9 +774,9 @@ for i, w in enumerate(WORKS):
     office = ""
     if (W5 / "assets" / "office" / f'{w["slug"]}.jpg').exists():
         o = f'../assets/office/{w["slug"]}.jpg'
-        office = (f'<figure class="wk-office"><div class="wk-office-img" data-lb="{o}" data-lb-cap="{e(w["title"])}（オフィスに置いたイメージ）">'
-                  f'<img src="{o}" alt="{e(w["title"])}をオフィスのエントランスに置いたイメージ" loading="lazy"></div>'
-                  '<figcaption><b>オフィスに置いたら</b>エントランス・受付に設置したイメージです（写真を合成した参考イメージ）</figcaption></figure>')
+        office = (f'<figure class="wk-office"><div class="wk-office-img" data-lb="{o}" data-lb-cap="{e(w["title"])}（エントランスに置いたイメージ）">'
+                  f'<img src="{o}" alt="{e(w["title"])}を会社のエントランスに置いたイメージ" loading="lazy"></div>'
+                  '<figcaption><b>エントランス・玄関ホールに置いたら</b>来訪者を最初に迎える場所に設置したイメージです（写真を合成した参考イメージ）</figcaption></figure>')
     if (W5 / "assets" / "window" / f'{w["slug"]}.jpg').exists():
         o = f'../assets/window/{w["slug"]}.jpg'
         office += (f'<figure class="wk-office wk-window"><div class="wk-office-img" data-lb="{o}" data-lb-cap="{e(w["title"])}（ショーウィンドウに飾ったイメージ）">'
@@ -858,8 +873,8 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270109">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270109">
+<link rel="stylesheet" href="work.css?v=20270110">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270110">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1008,8 +1023,8 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270109">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270109">
+<link rel="stylesheet" href="work.css?v=20270110">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270110">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1235,7 +1250,7 @@ SW_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270109">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270110">
 </head>
 <body>
 <header class="sw-bar">
@@ -1453,8 +1468,8 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270109">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270109">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270110">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270110">
 </head>
 <body>
 <header class="sw-bar">
@@ -1810,8 +1825,8 @@ ORDER_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270109">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270109">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270110">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270110">
 </head>
 <body>
 <header class="sw-bar">
@@ -2003,7 +2018,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270109">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270110">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
