@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/css/mobile.css?v=20270111">
 </head>
 <body>
-<header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← 作品一覧へ戻る</a></header>
+<header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="index.html" data-list>← 作品一覧へ戻る</a></header>
 <main class="wk-main">
   <section class="wk-gallery">
     <div class="wk-big" data-lb="../assets/photo/2026-10_hill-plant-1.jpg" data-lb-cap="自我" data-lb-group="wk-jiga"><img src="../assets/photo/2026-10_hill-plant-1.jpg" alt="自我"></div>
@@ -40,6 +40,17 @@
   // go back to the design the visitor came from (A or B); fall back to design A
   var ref = document.referrer, back = document.querySelectorAll('[data-back], .wk-logo');
   if (/\/02-workplace\//.test(ref)) back.forEach(function(a){ a.href = a.href.replace('01-entrance', '02-workplace'); });
+</script>
+<script>
+  // 「← 作品一覧へ戻る」：作品リスト（works/index.html）へ。作品リストから来たときは、ブラウザの「戻る」と同じ（見ていた場所に戻る）
+  document.querySelectorAll('[data-list]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      try {
+        var u = new URL(document.referrer);
+        if (u.origin === location.origin && /\/works\/(index(\.html)?)?$/.test(u.pathname) && history.length > 1) { ev.preventDefault(); history.back(); }
+      } catch (e) {}
+    });
+  });
 </script>
 <script src="../assets/js/back.js"></script>
 </body>
