@@ -620,8 +620,8 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270114">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
+<link rel="stylesheet" href="work.css?v=20270115">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270115">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="index.html" data-list>← 作品一覧へ戻る</a></header>
@@ -884,8 +884,8 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270114">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
+<link rel="stylesheet" href="work.css?v=20270115">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270115">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1034,8 +1034,8 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270114">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
+<link rel="stylesheet" href="work.css?v=20270115">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270115">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1332,8 +1332,8 @@ UX_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270114">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270115">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270115">
 </head>
 <body class="ux">
 <header class="sw-bar">
@@ -1531,8 +1531,8 @@ ORDER_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270114">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270115">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270115">
 </head>
 <body>
 <header class="sw-bar">
@@ -1724,7 +1724,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270115">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>

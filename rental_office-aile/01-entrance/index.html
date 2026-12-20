@@ -129,16 +129,40 @@
   @media (max-width:900px){ .flow{grid-template-columns:1fr 1fr;} }
   @media (max-width:520px){ .flow{grid-template-columns:1fr;} }
 
-  .contact{background:var(--or); color:#fff;}
-  .contact .grid{display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center;}
-  .contact h2{color:#fff;}
-  .contact p{margin:0 0 26px; font-size:16px;}
-  .contact .btn{background:var(--navy);}
-  .contact .btn.w{background:#fff; color:var(--navy);}
-  .contact dl{margin:0; background:#fff; color:var(--ink); border-radius:6px; padding:24px; display:grid; grid-template-columns:auto 1fr; gap:8px 18px; font-size:14px;}
-  .contact dt{font-family:'Archivo'; font-weight:700; color:var(--or); font-size:12px; letter-spacing:.1em; padding-top:3px;}
-  .contact dd{margin:0; overflow-wrap:anywhere;}
-  @media (max-width:860px){ .contact .grid{grid-template-columns:1fr;} }
+  /* 相談の欄：紺の地に作品の写真（パソコンは右半分、スマホは上） */
+  .contact{position:relative; background:var(--navy); color:#fff; overflow:hidden; isolation:isolate;}
+  .cx-photo{position:absolute; top:0; bottom:0; right:0; width:52%; z-index:-1; margin:0;}
+  .cx-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 30%;}
+  .cx-photo::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--navy) 0%, rgba(15,27,51,.82) 22%, rgba(15,27,51,.25) 60%, rgba(15,27,51,.05) 100%);}
+  .cx-photo figcaption{position:absolute; right:18px; bottom:14px; z-index:1; font-size:11px; color:rgba(255,255,255,.75); letter-spacing:.06em;}
+  .cx-in{position:relative;}
+  .cx-in > *{max-width:620px;}
+  .contact h2{color:#fff; font-size:clamp(36px,5vw,64px); line-height:1.25; margin:14px 0 22px;}
+  .contact h2 .cx-or{color:var(--or);}
+  .cx-lead{margin:0 0 8px; font-size:17px; color:#E6EAF2;}
+  .cx-sub{margin:0 0 32px; font-size:13.5px; color:#97A2B8;}
+  .cx-acts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+  .cx-act{display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:12px; padding:16px 20px; border-radius:6px; color:#fff; transition:transform .2s, background .2s, border-color .2s;}
+  .cx-act .cx-k{font-family:'Archivo', sans-serif; font-size:11px; font-weight:700; letter-spacing:.18em; opacity:.8;}
+  .cx-act b{grid-column:1; font-size:17px; font-weight:900; letter-spacing:.02em; white-space:nowrap;}
+  .cx-act i{grid-column:2; grid-row:1 / span 2; font-style:normal; font-size:22px; transition:transform .2s;}
+  .cx-act:hover{transform:translateY(-2px);} .cx-act:hover i{transform:translateX(4px);}
+  .cx-mail{background:var(--or); box-shadow:0 12px 30px rgba(255,90,31,.28);}
+  .cx-tel{border:1px solid rgba(255,255,255,.32); background:rgba(255,255,255,.05); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);}
+  .cx-tel:hover{border-color:#fff;}
+  .cx-tel b{font-family:'Archivo', sans-serif; font-size:20px;}
+  .cx-info{display:flex; flex-wrap:wrap; gap:6px 28px; margin:36px 0 0; padding-top:20px; border-top:1px solid rgba(255,255,255,.16); font-size:13px; color:#B9C1D3;}
+  .cx-info div{display:flex; gap:10px; align-items:baseline;}
+  .cx-info dt{font-family:'Archivo', sans-serif; font-weight:700; font-size:10.5px; letter-spacing:.16em; color:var(--or);}
+  .cx-info dd{margin:0; overflow-wrap:anywhere;}
+  @media (max-width:860px){
+    .contact{padding-top:0 !important;}
+    .cx-photo{position:relative; width:auto; aspect-ratio:4/3; z-index:0;}
+    .cx-photo::after{background:linear-gradient(180deg, rgba(15,27,51,0) 45%, var(--navy) 100%);}
+    .cx-photo figcaption{top:12px; bottom:auto;}
+    .cx-in{margin-top:-56px; z-index:1;}
+    .cx-acts{grid-template-columns:minmax(0,1fr);}
+  }
   footer{background:var(--navy); color:#8792A8; padding:20px 36px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px;}
   footer a{color:#fff;}
 </style>
@@ -368,7 +392,7 @@
   .sw-promo-btn{display:inline-block; text-decoration:none; font-weight:900; background:#C9A45C; color:#14161B; padding:12px 22px; border-radius:40px;}
   @media (max-width:860px){ .sw-promo-in{grid-template-columns:minmax(0,1fr); padding:56px 16px; gap:24px;} }
 </style>
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270115">
 </head>
 <body class="plan-a">
 
@@ -699,16 +723,17 @@
   </section>
 
   <section class="contact" id="contact">
-    <div class="wrap grid">
-      <div>
-        <h2>御社の受付に、<br>まず一点。</h2>
-        <p>受付やエントランスの写真を添えて、お気軽にご相談ください。ショーウィンドウの場合は、ウィンドウの写真と寸法、会期をお知らせください。</p>
-        <div style="display:flex; gap:12px; flex-wrap:wrap">
-          <a class="btn" href="mailto:ilbussan@coral.ocn.ne.jp?subject=%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B9%E5%90%91%E3%81%91%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
-          <a class="btn w" href="tel:0887540711">0887-54-0711</a>
-        </div>
+    <figure class="cx-photo"><img src="../assets/photo/2026-10_yusho-1.jpg" alt="" loading="lazy"><figcaption>湧昇の夢 ／ 中土佐町立美術館の入口</figcaption></figure>
+    <div class="wrap cx-in">
+      <span class="eyebrow">CONTACT</span>
+      <h2>御社の受付に、<br><span class="cx-or">まず一点。</span></h2>
+      <p class="cx-lead">受付やエントランスの写真を添えて、お気軽にご相談ください。</p>
+      <p class="cx-sub">ショーウィンドウの場合は、ウィンドウの写真と寸法、会期をお知らせください。</p>
+      <div class="cx-acts">
+        <a class="cx-act cx-mail" href="mailto:ilbussan@coral.ocn.ne.jp?subject=%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B9%E5%90%91%E3%81%91%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87"><span class="cx-k">MAIL</span><b>メールで相談する</b><i>→</i></a>
+        <a class="cx-act cx-tel" href="tel:0887540711"><span class="cx-k">TEL</span><b>0887-54-0711</b><i>→</i></a>
       </div>
-      <dl><dt>STUDIO</dt><dd>有限会社アイエル物産</dd><dt>ADDRESS</dt><dd>高知県香南市野市町土居1073-2</dd><dt>FAX</dt><dd>0887-54-0712</dd><dt>MAIL</dt><dd>ilbussan@coral.ocn.ne.jp</dd></dl>
+      <dl class="cx-info"><div><dt>STUDIO</dt><dd>有限会社アイエル物産</dd></div><div><dt>ADDRESS</dt><dd>高知県香南市野市町土居1073-2</dd></div><div><dt>FAX</dt><dd>0887-54-0712</dd></div><div><dt>MAIL</dt><dd>ilbussan@coral.ocn.ne.jp</dd></div></dl>
     </div>
   </section>
 </main>
