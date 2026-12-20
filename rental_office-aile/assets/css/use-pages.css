@@ -124,6 +124,74 @@ h1,h2,h3{font-family:'Shippori Mincho B1', serif; font-weight:700; letter-spacin
 @media (max-width:1100px){ .sw-journey{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:760px){ .sw-journey{grid-template-columns:minmax(0,1fr);} }
 
+/* USE 01-04：イメージ写真で見せるページ */
+.ux-hero{position:relative; min-height:min(90vh,860px); display:flex; align-items:flex-end; overflow:hidden; background:#0E0F13;}
+.ux-hero > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.ux-hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,15,19,0) 35%, rgba(14,15,19,.55) 70%, #14161B 100%);}
+.ux-hero-in{position:relative; z-index:1; max-width:1180px; width:100%; margin:0 auto; padding:0 24px 52px;}
+.ux-hero h1{font-size:clamp(34px,5.4vw,66px); line-height:1.35; margin:10px 0 12px;}
+.ux-hero h1 .nb, .ux-sec h2 .nb{display:inline-block;}
+.ux-hero .lead{margin:0; color:#E6DFD3; font-size:clamp(15px,1.5vw,18px);}
+.ux-sec{max-width:1180px; margin:0 auto; padding:80px 24px;}
+.ux-sec h2{font-size:clamp(26px,3.4vw,42px); line-height:1.45; margin:8px 0 10px;}
+.ux-sec > .sw-lead{margin-bottom:8px;}
+.ux-scenes{display:flex; flex-direction:column; gap:56px; margin-top:40px;}
+.ux-scene{margin:0; display:grid; grid-template-columns:1.6fr 1fr; gap:36px; align-items:center;}
+.ux-scene:nth-child(even){grid-template-columns:1fr 1.6fr;}
+.ux-scene:nth-child(even) .ux-img{order:2;}
+.ux-img{border-radius:24px; overflow:hidden; aspect-ratio:16/10; cursor:zoom-in; background:#1C1F26;}
+.ux-img img{width:100%; height:100%; object-fit:cover; transition:transform .8s;}
+.ux-scene:hover .ux-img img{transform:scale(1.03);}
+.ux-scene figcaption{display:flex; flex-direction:column; gap:6px;}
+.ux-place{display:flex; align-items:center; gap:12px; font-size:13px; font-weight:700; letter-spacing:.12em; color:#C9A45C;}
+.ux-place b{font-family:'Shippori Mincho B1', serif; font-size:34px; line-height:1; letter-spacing:0;}
+.ux-scene h3{font-size:clamp(21px,2.2vw,28px); line-height:1.5; margin:4px 0 2px;}
+.ux-scene p{margin:0; color:#BDB5A8; font-size:15px;}
+.ux-merits{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:30px;}
+.ux-merit{background:#1C1F26; border:1px solid #2A2D35; border-radius:20px; padding:22px 22px 20px;}
+.ux-merit b{display:block; font-family:'Shippori Mincho B1', serif; font-size:26px; color:#C9A45C; line-height:1.2;}
+.ux-merit h3{font-size:19px; margin:8px 0 4px;}
+.ux-merit p{margin:0; color:#BDB5A8; font-size:14.5px;}
+.ux-band{background:#EFE9DF; color:#1E2230;}
+.ux-band .sw-eyebrow{color:#9A7A3A;}
+.ux-steps{list-style:none; margin:30px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; counter-reset:ux;}
+.ux-steps li{background:#fff; border:1px solid #E2D9CB; border-radius:18px; padding:18px 18px 16px;}
+.ux-steps b{font-family:'Shippori Mincho B1', serif; color:#9A7A3A; font-size:24px; line-height:1;}
+.ux-steps h3{font-size:17px; margin:8px 0 4px;}
+.ux-steps p{margin:0; font-size:14px; color:#4a4e5c;}
+.ux-fee{margin:18px 0 0; font-size:14.5px; color:#4a4e5c;}
+.ux-fee a{color:#B5541F; font-weight:700;}
+.ux-sec .sw-faq{margin-top:20px;}
+@media (max-width:900px){ .ux-merits{grid-template-columns:minmax(0,1fr);} .ux-steps{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:760px){
+  /* スマホ：写真を切らずに横いっぱい → 下に文字 */
+  .ux-hero{min-height:0; display:block;}
+  .ux-hero > img{position:static; height:auto; aspect-ratio:4/3;}
+  .ux-hero::after{display:none;}
+  .ux-hero-in{padding:18px 16px 8px;}
+  .ux-hero h1{font-size:30px; margin:6px 0 8px;}
+  .ux-hero .lead{font-size:14.5px; line-height:1.8;}
+  .ux-hero .sw-hero-btns{flex-direction:row !important; margin-top:16px !important;}
+  .ux-hero .sw-btn{flex:1; padding:11px 8px !important;}
+  .ux-sec{padding:44px 16px;}
+  .ux-sec h2{font-size:23px;}
+  .ux-scenes{gap:30px; margin-top:22px;}
+  .ux-scene, .ux-scene:nth-child(even){grid-template-columns:minmax(0,1fr); gap:10px;}
+  .ux-scene:nth-child(even) .ux-img{order:0;}
+  .ux-img{border-radius:16px;}
+  .ux-place{font-size:12px;} .ux-place b{font-size:26px;}
+  .ux-scene h3{font-size:20px; margin:0;}
+  .ux-scene p{font-size:14px;}
+  .ux-merits{gap:10px; margin-top:18px;}
+  .ux-merit{display:grid; grid-template-columns:44px 1fr; column-gap:10px; padding:14px 16px;}
+  .ux-merit b{grid-row:1 / span 2; font-size:24px;}
+  .ux-merit h3{margin:0; font-size:17px;} .ux-merit p{font-size:13.5px;}
+  .ux-steps{grid-template-columns:minmax(0,1fr); gap:8px; margin-top:18px;}
+  .ux-steps li{display:grid; grid-template-columns:40px 1fr; column-gap:8px; padding:12px 14px;}
+  .ux-steps b{grid-row:1 / span 2; font-size:22px;}
+  .ux-steps h3{margin:0; font-size:16px;} .ux-steps p{font-size:13.5px;}
+}
+
 /* request order page */
 .sw-img.sw-pairimg{display:grid; grid-template-columns:1fr 1fr; gap:2px;}
 .sw-gallery.sw-cases{grid-template-columns:repeat(3,minmax(0,1fr));}

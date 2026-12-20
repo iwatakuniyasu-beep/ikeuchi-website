@@ -620,8 +620,8 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270111">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270111">
+<link rel="stylesheet" href="work.css?v=20270112">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270112">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="index.html" data-list>← 作品一覧へ戻る</a></header>
@@ -884,8 +884,8 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270111">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270111">
+<link rel="stylesheet" href="work.css?v=20270112">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270112">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1034,8 +1034,8 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270111">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270111">
+<link rel="stylesheet" href="work.css?v=20270112">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270112">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1123,36 +1123,7 @@ def catalog_page():
 (out / "index.html").write_text(catalog_page(), encoding="utf-8", newline="\n")
 print("catalogue ->", out / "index.html")
 
-# ---------------------------------------------------------------- show windows (showwindow/index.html)
-# 百貨店・ブランド店のオーナー向けページ。画像は tools/composite-images/3_place_in_windows.py が作る assets/window/<slug>.jpg
-# 季節ごとの並びと説明文はここで直します。
-SW_SEASONS = [
-  ("spring", "春", "桜・新生活・母の日", [
-    ("souga", "桜の花びらが舞う、百貨店の春のウィンドウ。"),
-    ("fukko", "光の円と砂の床。旗艦店の新作発表に。"),
-    ("jiga", "苔の壁と木の床。ボタニカルなコレクションに。"),
-    ("mudai1", "赤と白のストライプ。コスメ・雑貨の春のキャンペーンに。")]),
-  ("summer", "夏", "光と海・お中元", [
-    ("tou", "夏空と太陽、砂の床。リゾートコレクションに。"),
-    ("yusho", "夜の群青に舞い上がる色の羽。大型ウィンドウのシンボルに。"),
-    ("ah-fake", "黄色の水玉と、色をまとった鉄。夏のポップなウィンドウに。")]),
-  ("autumn", "秋", "実り・錆色・秋冬の立ち上がり", [
-    ("mudai2", "錆色のカーテンと落ち葉。秋冬コレクションの立ち上がりに。"),
-    ("wasuremono", "深緑の壁と落ち葉。レザー・クラフトの店に。"),
-    ("mudai5", "木の格子と生成りの壁。家具・インテリアの店に。"),
-    ("shishu-winery", "黒と金の輪。時計・ジュエリーの夜のウィンドウに。", "shishu"),
-    ("moyuru", "炎の色のグラデーションと舞う火の粉。秋冬の夜のウィンドウに。")]),
-  ("winter", "冬", "ホリデー・新春・バレンタイン", [
-    ("shishu", "深紅のカーテンと金の飾り。ホリデーシーズンに。"),
-    ("utage", "朱の門と金の紙吹雪。新春・初売りに。"),
-    ("mamoru", "夜に降る雪。冬のギフトシーズンに。"),
-    ("mudai3", "白と銀の雪景色。冬のコレクションに。"),
-    ("mudai4", "黒のベルベットと市松の床。ハイジュエリーに。")]),
-  ("all", "通年", "ブランドの顔として", [
-    ("tsunagu", "白い格子と石の床。百貨店の連続したウィンドウに。"),
-    ("mudai6", "レンガの壁と木の床。路面のセレクトショップに。")]),
-]
-
+# ---------------------------------------------------------------- USE 01〜04・リクエストオーダーのページで共用するデザイン（use-pages.css）
 SW_CSS = """*{box-sizing:border-box;}
 html{overflow-x:clip; scroll-behavior:smooth;}
 body{margin:0; background:#14161B; color:#EFE9DF; font-family:'Zen Maru Gothic', sans-serif; font-weight:500; line-height:1.9; overflow-x:clip;}
@@ -1250,157 +1221,13 @@ h1,h2,h3{font-family:'Shippori Mincho B1', serif; font-weight:700; letter-spacin
 }
 """
 
-SW_PAGE = """<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>ショーウィンドウのアート｜パブリックアートレンタル アイエル</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270111">
-</head>
-<body>
-<header class="sw-bar">
-  <a class="sw-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a>
-  <nav><a href="#why">なぜ鉄の彫刻か</a><a href="#seasons">季節のウィンドウ</a><a href="#styling">商品との組み合わせ</a><a href="#install">設置について</a><a href="#flow">ご依頼の流れ</a><a href="#order">オーダー制作</a></nav>
-  <a class="sw-cta" href="#contact">相談する</a>
-</header>
-
-<section class="sw-hero">
-  <img src="../assets/window/shishu-winery.jpg" alt="鉄の彫刻「死守」をジュエリー店の夜のショーウィンドウに飾ったイメージ">
-  <div class="sw-hero-in">
-    <p class="sw-kick">SHOW WINDOW ART RENTAL</p>
-    <h1><span class="nb">通りを歩く人の</span><span class="nb">足を、</span><br>止める鉄。</h1>
-    <p class="lead">百貨店・ブランド店のショーウィンドウに、鉄の作家・池内卓也の彫刻を。シーズンの展示に合わせてレンタルし、会期が終われば次の作品へ。ブランドのためのオーダー制作も承ります。</p>
-    <div class="sw-hero-btns"><a class="sw-btn" href="#contact">ウィンドウの展示を相談する</a><a class="sw-btn ghost" href="#seasons">季節のウィンドウを見る</a></div>
-  </div>
-</section>
-
-<section class="sw-wrap" id="why">
-  <span class="sw-eyebrow">WHY IRON SCULPTURE</span>
-  <h2>ウィンドウに、<br>手でつくられた一点を。</h2>
-  <p class="sw-lead">ショーウィンドウは、店に入る前のお客様に、ブランドの世界観を伝える舞台です。量産の什器ではなく、作家が手で溶接した鉄の彫刻を置くことで、通りの景色の中で目を引くウィンドウになります。</p>
-  <div class="sw-points">
-    <div class="sw-point"><b>01</b><h3>一点ものの物語が、<br>ブランドの物語になる</h3><p>高知の工房で、溶接職人として三十余年の作家が一点ずつ仕上げた作品です。「誰が、どうつくったか」を語れるウィンドウになります。</p></div>
-    <div class="sw-point"><b>02</b><h3>素材の対比が、<br>商品を引き立てる</h3><p>鉄の錆や黒皮の質感は、シルク・レザー・ガラス・宝石の輝きと好対照。商品の素材感が際立ちます。</p></div>
-    <div class="sw-point"><b>03</b><h3>光と影で、<br>夜のウィンドウが変わる</h3><p>透かしや編んだ鉄は、スポットライトを当てると背景に影の模様を落とします。閉店後も通りを照らす舞台に。</p></div>
-    <div class="sw-point"><b>04</b><h3>レンタルだから、<br>季節ごとに入れ替え</h3><p>会期に合わせて借り、終われば返却や次の作品へ。購入しなくても、シーズンごとに新しいウィンドウをつくれます。</p></div>
-  </div>
-  <p class="sw-trend">国内外の百貨店やブランドでは、アーティストと組んだショーウィンドウが季節の風物詩になっています。作家の作品をウィンドウに迎えることは、通りを歩く人に「この店は何かが違う」と感じてもらうための、確かな方法です。</p>
-</section>
-
-<section class="sw-wrap" id="seasons" style="padding-top:0">
-  <span class="sw-eyebrow">SEASONAL WINDOWS</span>
-  <h2>季節のウィンドウ ── 飾ったイメージ</h2>
-  <p class="sw-lead">すべての作品を、さまざまなウィンドウに飾ったイメージをつくりました。季節を選ぶと切り替わります。画像を押すと大きく表示します。</p>
-  <div class="sw-seasons" role="group" aria-label="季節を選ぶ">{buttons}</div>
-  {grids}
-  <p class="sw-note">※ ウィンドウの画像は、作品の写真をもとに合成した参考イメージです（実在の店舗ではありません）。作品の大きさ・ウィンドウの寸法により、実際の見え方は変わります。</p>
-</section>
-
-<section class="sw-wrap" id="styling" style="padding-top:0">
-  <span class="sw-eyebrow">STYLING WITH YOUR PRODUCTS</span>
-  <h2>商品と、鉄の組み合わせ。</h2>
-  <p class="sw-lead">作品は主役にも、商品を引き立てる背景にもなります。ディスプレイ担当の方やディスプレイ会社と一緒に、置き方を考えます。</p>
-  <div class="sw-pair">
-    <div><h3>ジュエリー・時計 × <em>編んだ鉄、透かしの鉄</em></h3><p>細い鉄の帯を編んだ球や、レースのように透かした羽。小さな輝きを、粗い鉄の質感がいっそう引き立てます。</p></div>
-    <div><h3>バッグ・レザー × <em>錆の色</em></h3><p>革の艶と、錆びた鉄の深い茶色。秋冬のコレクションに、温かみと重みを加えます。</p></div>
-    <div><h3>コスメ・香水 × <em>色をまとった鉄</em></h3><p>赤・黄・青に塗られた鉄の作品は、パッケージの色と響き合い、キャンペーンの色を通りに伝えます。</p></div>
-    <div><h3>ファッション × <em>大きなモニュメント</em></h3><p>人の背丈を超える作品は、マネキンと並べても負けない存在感。ウィンドウ全体を一つの風景にします。</p></div>
-  </div>
-</section>
-
-<section class="sw-band" id="install">
-  <div class="sw-wrap">
-    <span class="sw-eyebrow">INSTALLATION</span>
-    <h2>ウィンドウの条件に合わせて、<br>作家が設置します。</h2>
-    <p class="sw-lead">鉄の作品は重さがあるため、ウィンドウの寸法と床の強さを確かめてから作品を選びます。搬入・設置・撤去は、有限会社アイエル物産と作家が担当します。</p>
-    <div class="sw-specs">
-      <div class="sw-spec"><h3>寸法と重さ</h3><p>ウィンドウの幅・奥行き・高さ、床の耐荷重、搬入口の大きさをうかがい、無理なく置ける作品をご提案します。</p></div>
-      <div class="sw-spec"><h3>営業時間外に搬入</h3><p>閉店後や定休日など、営業のじゃまにならない時間に搬入・設置・撤去をします。</p></div>
-      <div class="sw-spec"><h3>転倒の防止</h3><p>台座や固定の方法を、ウィンドウの床や壁に合わせて考えます。お客様の通行がある場所でも安心して置けるようにします。</p></div>
-      <div class="sw-spec"><h3>照明の相談</h3><p>スポットライトの位置で、作品の影や表情が大きく変わります。照明を含めた見え方をご提案します。</p></div>
-      <div class="sw-spec"><h3>会期・期間</h3><p>季節の展示、キャンペーン期間、周年イベントなど、会期に合わせてご相談ください。</p></div>
-      <div class="sw-spec"><h3>料金</h3><p>作品・期間・搬入の条件をうかがってお見積りします。</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sw-wrap" id="flow">
-  <span class="sw-eyebrow">HOW IT WORKS</span>
-  <h2>ご依頼の流れ</h2>
-  <ol class="sw-steps">
-    <li><b>01</b><h3>ご相談</h3><p>店舗名、ウィンドウの写真と寸法、展示のテーマ、会期をお知らせください。</p></li>
-    <li><b>02</b><h3>作品のご提案</h3><p>季節・テーマ・商品に合う作品と、置き方をご提案します。</p></li>
-    <li><b>03</b><h3>イメージで確認</h3><p>このページの画像のように、ウィンドウに飾った姿を事前にお見せします。</p></li>
-    <li><b>04</b><h3>搬入・設置</h3><p>営業時間外に搬入し、照明を見ながら設置します。</p></li>
-    <li><b>05</b><h3>会期中</h3><p>位置の調整やお手入れのご相談に応じます。</p></li>
-    <li><b>06</b><h3>撤去・次の季節へ</h3><p>会期が終われば撤去。次のシーズンの作品へ入れ替えもできます。</p></li>
-  </ol>
-</section>
-
-<section class="sw-wrap" id="order" style="padding-top:0">
-  <div class="sw-order">
-    <div>
-      <span class="sw-eyebrow">REQUEST ORDER</span>
-      <h2>ブランドのための、<br>一点をつくる。</h2>
-      <p class="sw-lead">レンタル作品のほかに、ブランドやシーズンのテーマに合わせて新しい作品を企画・制作する「リクエストオーダー」も承ります。完成前に、ウィンドウに置いた姿をCGで確かめてから制作に入ります。</p>
-      <ul><li>ブランドのロゴやモチーフを鉄で表現したオブジェ</li><li>シーズンのテーマに合わせた新作</li><li>並んだ複数のウィンドウをつなぐ連作</li><li>周年・新店オープンの記念作品</li></ul>
-      <div class="sw-hero-btns"><a class="sw-btn ghost" href="../order/index.html">リクエストオーダーについて詳しく →</a></div>
-    </div>
-    <img src="../assets/window/utage.jpg" alt="作品「宴の色」を新春のショーウィンドウに飾ったイメージ" data-lb="../assets/window/utage.jpg" data-lb-cap="宴の色（新春のウィンドウに飾ったイメージ）" loading="lazy">
-  </div>
-  <div class="sw-faq">
-    <details><summary>小さなウィンドウでも置けますか？</summary><p>作品の大きさはさまざまです。台座にのせる小ぶりな作品もあります。ウィンドウの寸法をお知らせください。</p></details>
-    <details><summary>作品に商品を掛けたり、のせたりできますか？</summary><p>作品の形や強さによってはできます。どのように見せたいか、事前にご相談ください。</p></details>
-    <details><summary>店内やエントランスにも置けますか？</summary><p>はい。店内・エントランス・オフィスへのレンタルも承ります。<a href="../01-entrance/index.html">オフィス・エントランス向けのご案内</a>もご覧ください。</p></details>
-    <details><summary>気に入った作品を購入することはできますか？</summary><p>作品によってはご購入のご相談もできます。</p></details>
-  </div>
-</section>
-
-<section class="sw-contact" id="contact">
-  <div class="sw-wrap">
-    <div>
-      <span class="sw-eyebrow">CONTACT</span>
-      <h2>次のシーズンのウィンドウに、<br>鉄の一点を。</h2>
-      <p class="sw-lead">ウィンドウの写真と寸法、会期を添えて、お気軽にご相談ください。</p>
-      <div class="sw-hero-btns"><a class="sw-btn" href="mailto:ilbussan@coral.ocn.ne.jp?subject={subj}&amp;body={body}">メールで相談する</a><a class="sw-btn ghost" href="tel:0887540711">0887-54-0711</a></div>
-    </div>
-    <dl><dt>STUDIO</dt><dd>有限会社アイエル物産</dd><dt>ADDRESS</dt><dd>高知県香南市野市町土居1073-2</dd><dt>FAX</dt><dd>0887-54-0712</dd><dt>MAIL</dt><dd>ilbussan@coral.ocn.ne.jp</dd></dl>
-  </div>
-</section>
-{uses}
-<footer class="sw-foot">パブリックアートレンタル アイエル ／ <a href="../01-entrance/index.html">オフィス・エントランス向け</a> ／ <a href="../works/index.html">作品リスト</a> ／ <a href="../works/artist.html">作家 池内卓也</a></footer>
-<div class="sw-sticky"><a class="sw-sticky-main" href="mailto:ilbussan@coral.ocn.ne.jp?subject={subj}&amp;body={body}">ウィンドウの展示を相談する</a><a class="sw-sticky-tel" href="tel:0887540711" aria-label="電話する">電話</a></div>
-<script src="../assets/js/lightbox.js"></script>
-<script>
-(function(){{
-  var buttons = document.querySelectorAll('.sw-seasons button'), grids = document.querySelectorAll('.sw-grid');
-  function show(key){{
-    grids.forEach(function(g){{ g.hidden = g.dataset.season !== key; }});
-    buttons.forEach(function(b){{ b.setAttribute('aria-pressed', b.dataset.season === key); }});
-  }}
-  buttons.forEach(function(b){{ b.addEventListener('click', function(){{ show(b.dataset.season); }}); }});
-  var m = new Date().getMonth() + 1;
-  show(m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter');
-}})();
-</script>
-<script src="../assets/js/back.js"></script>
-</body>
-</html>
-"""
-
 # ---------------------------------------------------------------- USE 01〜04 の詳しいページ（共通の部品）
 # 案Aの「USE 01〜04」のカードから飛ぶページ。デザインは use-pages.css を共用します。
-USES = [  # (フォルダ, 番号, 名前, カード用の画像)
-  ("use01-entrance", "USE 01", "本社エントランス", "../assets/office/tsunagu.jpg"),
-  ("use02-event", "USE 02", "周年・式典・採用イベント", "../assets/scene/event-yusho.jpg"),
-  ("use03-showroom", "USE 03", "ショールーム", "../assets/scene/showroom-mudai4.jpg"),
-  ("use04-showwindow", "USE 04", "店舗のショーウィンドウ", "../assets/window/shishu-winery.jpg"),
+USES = [  # (フォルダ, 番号, 名前, カード用の画像 … 各ページのいちばん上の写真)
+  ("use01-entrance", "USE 01", "本社エントランス", "../assets/use/use01-entrance/hero.jpg"),
+  ("use02-event", "USE 02", "周年・式典・採用イベント", "../assets/use/use02-event/hero.jpg"),
+  ("use03-showroom", "USE 03", "ショールーム", "../assets/use/use03-showroom/hero.jpg"),
+  ("use04-showwindow", "USE 04", "店舗のショーウィンドウ", "../assets/use/use04-showwindow/hero.jpg"),
 ]
 
 USE_CSS = """
@@ -1440,36 +1267,82 @@ def uses_nav(current):
                     for f, no, name, img in USES)
     return f'<section class="sw-uses"><div class="sw-wrap"><span class="sw-eyebrow">OTHER USES</span><h2>ほかの使い方</h2><div class="sw-usegrid">{cards}</div></div></section>'
 
-def showwindow_page():
-    buttons, grids = [], []
-    for key, jp, mood, items in SW_SEASONS:
-        buttons.append(f'<button type="button" data-season="{key}" aria-pressed="false">{jp}<small>{e(mood)}</small></button>')
-        cards = []
-        for item in items:   # (画像の名前, 説明[, 作品ID]) … 作品IDを省くと画像の名前と同じ
-            img, desc = item[0], item[1]
-            slug = item[2] if len(item) > 2 else img
-            if not (W5 / "assets" / "window" / f"{img}.jpg").exists():
-                continue
-            w = BY[slug]; src = f"../assets/window/{img}.jpg"
-            cards.append(f'<figure class="sw-card"><div class="sw-img" data-lb="{src}" data-lb-cap="{e(w["title"])}（{jp}のウィンドウに飾ったイメージ）" data-lb-group="sw-{key}">'
-                         f'<img src="{src}" alt="作品「{e(w["title"])}」をショーウィンドウに飾ったイメージ" loading="lazy"></div>'
-                         f'<figcaption><b>{e(w["title"])}</b><span>{e(desc)}</span><a href="../works/{slug}.html">作品ページへ →</a></figcaption></figure>')
-        grids.append(f'<div class="sw-grid" data-season="{key}"{"" if key == "spring" else " hidden"}>{"".join(cards)}</div>')
-    subj = urllib.parse.quote("ショーウィンドウでの作品レンタルの相談")
-    body = urllib.parse.quote("パブリックアートレンタル アイエル 御中\n\nショーウィンドウでの作品の展示について相談したいです。\n\n【店舗名】\n【ウィンドウの場所・寸法（幅・奥行き・高さ）】\n【展示のテーマ・季節】\n【会期（希望の期間）】\n【気になる作品】\n【ご連絡先】\n")
-    return SW_PAGE.format(buttons="".join(buttons), grids="".join(grids), subj=subj, body=body, uses=uses_nav("use04-showwindow"))
+# ---------------------------------------------------------------- USE 01〜04 のページ（use01-entrance/ use02-event/ use03-showroom/ use04-showwindow/）
+# 「置いたら、こう変わる」をイメージ写真で見せて、レンタルしてみたいと思ってもらうページ。作品名・作品紹介は出さない。
+# 写真：assets/use/<フォルダ>/hero.jpg（いちばん上）と 01.jpg〜04.jpg（場面ごと）。
+#       差し替えるときは、同じ名前（横長 16:10 くらい）で上書きするだけ。build_pages.py を直す必要はありません。
+# 文章：下の UX_PAGES で直します。
+UX_CSS = """
+/* USE 01-04：イメージ写真で見せるページ */
+.ux-hero{position:relative; min-height:min(90vh,860px); display:flex; align-items:flex-end; overflow:hidden; background:#0E0F13;}
+.ux-hero > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.ux-hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,15,19,0) 35%, rgba(14,15,19,.55) 70%, #14161B 100%);}
+.ux-hero-in{position:relative; z-index:1; max-width:1180px; width:100%; margin:0 auto; padding:0 24px 52px;}
+.ux-hero h1{font-size:clamp(34px,5.4vw,66px); line-height:1.35; margin:10px 0 12px;}
+.ux-hero h1 .nb, .ux-sec h2 .nb{display:inline-block;}
+.ux-hero .lead{margin:0; color:#E6DFD3; font-size:clamp(15px,1.5vw,18px);}
+.ux-sec{max-width:1180px; margin:0 auto; padding:80px 24px;}
+.ux-sec h2{font-size:clamp(26px,3.4vw,42px); line-height:1.45; margin:8px 0 10px;}
+.ux-sec > .sw-lead{margin-bottom:8px;}
+.ux-scenes{display:flex; flex-direction:column; gap:56px; margin-top:40px;}
+.ux-scene{margin:0; display:grid; grid-template-columns:1.6fr 1fr; gap:36px; align-items:center;}
+.ux-scene:nth-child(even){grid-template-columns:1fr 1.6fr;}
+.ux-scene:nth-child(even) .ux-img{order:2;}
+.ux-img{border-radius:24px; overflow:hidden; aspect-ratio:16/10; cursor:zoom-in; background:#1C1F26;}
+.ux-img img{width:100%; height:100%; object-fit:cover; transition:transform .8s;}
+.ux-scene:hover .ux-img img{transform:scale(1.03);}
+.ux-scene figcaption{display:flex; flex-direction:column; gap:6px;}
+.ux-place{display:flex; align-items:center; gap:12px; font-size:13px; font-weight:700; letter-spacing:.12em; color:#C9A45C;}
+.ux-place b{font-family:'Shippori Mincho B1', serif; font-size:34px; line-height:1; letter-spacing:0;}
+.ux-scene h3{font-size:clamp(21px,2.2vw,28px); line-height:1.5; margin:4px 0 2px;}
+.ux-scene p{margin:0; color:#BDB5A8; font-size:15px;}
+.ux-merits{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:30px;}
+.ux-merit{background:#1C1F26; border:1px solid #2A2D35; border-radius:20px; padding:22px 22px 20px;}
+.ux-merit b{display:block; font-family:'Shippori Mincho B1', serif; font-size:26px; color:#C9A45C; line-height:1.2;}
+.ux-merit h3{font-size:19px; margin:8px 0 4px;}
+.ux-merit p{margin:0; color:#BDB5A8; font-size:14.5px;}
+.ux-band{background:#EFE9DF; color:#1E2230;}
+.ux-band .sw-eyebrow{color:#9A7A3A;}
+.ux-steps{list-style:none; margin:30px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; counter-reset:ux;}
+.ux-steps li{background:#fff; border:1px solid #E2D9CB; border-radius:18px; padding:18px 18px 16px;}
+.ux-steps b{font-family:'Shippori Mincho B1', serif; color:#9A7A3A; font-size:24px; line-height:1;}
+.ux-steps h3{font-size:17px; margin:8px 0 4px;}
+.ux-steps p{margin:0; font-size:14px; color:#4a4e5c;}
+.ux-fee{margin:18px 0 0; font-size:14.5px; color:#4a4e5c;}
+.ux-fee a{color:#B5541F; font-weight:700;}
+.ux-sec .sw-faq{margin-top:20px;}
+@media (max-width:900px){ .ux-merits{grid-template-columns:minmax(0,1fr);} .ux-steps{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:760px){
+  /* スマホ：写真を切らずに横いっぱい → 下に文字 */
+  .ux-hero{min-height:0; display:block;}
+  .ux-hero > img{position:static; height:auto; aspect-ratio:4/3;}
+  .ux-hero::after{display:none;}
+  .ux-hero-in{padding:18px 16px 8px;}
+  .ux-hero h1{font-size:30px; margin:6px 0 8px;}
+  .ux-hero .lead{font-size:14.5px; line-height:1.8;}
+  .ux-hero .sw-hero-btns{flex-direction:row !important; margin-top:16px !important;}
+  .ux-hero .sw-btn{flex:1; padding:11px 8px !important;}
+  .ux-sec{padding:44px 16px;}
+  .ux-sec h2{font-size:23px;}
+  .ux-scenes{gap:30px; margin-top:22px;}
+  .ux-scene, .ux-scene:nth-child(even){grid-template-columns:minmax(0,1fr); gap:10px;}
+  .ux-scene:nth-child(even) .ux-img{order:0;}
+  .ux-img{border-radius:16px;}
+  .ux-place{font-size:12px;} .ux-place b{font-size:26px;}
+  .ux-scene h3{font-size:20px; margin:0;}
+  .ux-scene p{font-size:14px;}
+  .ux-merits{gap:10px; margin-top:18px;}
+  .ux-merit{display:grid; grid-template-columns:44px 1fr; column-gap:10px; padding:14px 16px;}
+  .ux-merit b{grid-row:1 / span 2; font-size:24px;}
+  .ux-merit h3{margin:0; font-size:17px;} .ux-merit p{font-size:13.5px;}
+  .ux-steps{grid-template-columns:minmax(0,1fr); gap:8px; margin-top:18px;}
+  .ux-steps li{display:grid; grid-template-columns:40px 1fr; column-gap:8px; padding:12px 14px;}
+  .ux-steps b{grid-row:1 / span 2; font-size:22px;}
+  .ux-steps h3{margin:0; font-size:16px;} .ux-steps p{font-size:13.5px;}
+}
+"""
 
-sw = W5 / "use04-showwindow"; sw.mkdir(exist_ok=True)
-(W5 / "assets" / "css" / "use-pages.css").write_text(SW_CSS + USE_CSS, encoding="utf-8", newline="\n")   # 下のリクエストオーダーのページで ORDER_CSS を足して書き直す
-(sw / "showwindow.css").unlink(missing_ok=True)
-(sw / "index.html").write_text(showwindow_page(), encoding="utf-8", newline="\n")
-print("show windows ->", sw / "index.html")
-
-# ---------------------------------------------------------------- USE 01〜03 のページ（entrance/ event/ showroom/）
-# 文章と画像は下の USE_PAGES で直します。画像：
-#   assets/office/<slug>.jpg … 2_place_in_rooms.py（エントランス）
-#   assets/scene/<場面>.jpg  … 4_place_in_scenes.py（イベント会場・ショールーム）
-USE_PAGE = """<!doctype html>
+UX_PAGE = """<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -1479,74 +1352,52 @@ USE_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270111">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270111">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270112">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270112">
 </head>
-<body>
+<body class="ux">
 <header class="sw-bar">
   <a class="sw-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a>
-  <nav><a href="#why">{nav_why}</a>{nav_journey}<a href="#gallery">{nav_gallery}</a><a href="#ideas">{nav_ideas}</a><a href="#install">設置について</a><a href="#flow">ご依頼の流れ</a><a href="#order">オーダー制作</a></nav>
+  <nav><a href="#images">置いたイメージ</a><a href="#merits">レンタルのよいところ</a><a href="#flow">ご依頼の流れ</a><a href="#faq">よくある質問</a></nav>
   <a class="sw-cta" href="#contact">相談する</a>
 </header>
 
-<section class="sw-hero">
-  <img src="{hero_img}" alt="{hero_alt}">
-  <div class="sw-hero-in">
+<section class="ux-hero">
+  <img src="{dir}hero.jpg" alt="{hero_alt}">
+  <div class="ux-hero-in">
     <p class="sw-kick">{kick}</p>
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
-    <div class="sw-hero-btns"><a class="sw-btn" href="#contact">{cta}</a><a class="sw-btn ghost" href="#gallery">{nav_gallery}を見る</a></div>
+    <div class="sw-hero-btns"><a class="sw-btn" href="#images">置いたイメージを見る</a><a class="sw-btn ghost" href="#contact">相談する</a></div>
   </div>
 </section>
 
-<section class="sw-wrap" id="why">
-  <span class="sw-eyebrow">WHY IRON SCULPTURE</span>
-  <h2>{why_h2}</h2>
-  <p class="sw-lead">{why_lead}</p>
-  <div class="sw-points">{points}</div>
-</section>
-{journey}
-<section class="sw-wrap" id="gallery" style="padding-top:0">
-  <span class="sw-eyebrow">IMAGES</span>
-  <h2>{gallery_h2}</h2>
-  <p class="sw-lead">{gallery_lead}</p>
-  <div class="sw-gallery">{cards}</div>
-  <p class="sw-note">※ 画像は、作品の写真をもとに合成した参考イメージです（実在の会場・施設ではありません）。{gallery_note}</p>
+<section class="ux-sec" id="images">
+  <span class="sw-eyebrow">IMAGE</span>
+  <h2>{img_h2}</h2>
+  <p class="sw-lead">{img_lead}</p>
+  <div class="ux-scenes">{scenes}</div>
+  <p class="sw-note">※ 画像は、写真を合成してつくった参考イメージです。</p>
 </section>
 
-<section class="sw-wrap" id="ideas" style="padding-top:0">
-  <span class="sw-eyebrow">IDEAS</span>
-  <h2>{ideas_h2}</h2>
-  <p class="sw-lead">{ideas_lead}</p>
-  <div class="sw-pair">{ideas}</div>
+<section class="ux-sec" id="merits" style="padding-top:0">
+  <span class="sw-eyebrow">WHY RENTAL</span>
+  <h2>{merit_h2}</h2>
+  <div class="ux-merits">{merits}</div>
 </section>
 
-<section class="sw-band" id="install">
-  <div class="sw-wrap">
-    <span class="sw-eyebrow">INSTALLATION</span>
-    <h2>{install_h2}</h2>
-    <p class="sw-lead">{install_lead}</p>
-    <div class="sw-specs">{specs}</div>
+<section class="ux-band" id="flow">
+  <div class="ux-sec">
+    <span class="sw-eyebrow">HOW IT WORKS</span>
+    <h2>ご相談から設置まで</h2>
+    <ol class="ux-steps">{steps}</ol>
+    <p class="ux-fee">料金は、作品・期間・設置の条件をうかがってお見積りします。この場所のために新しくつくる「リクエストオーダー」も承ります。<a href="../order/index.html">リクエストオーダーについて →</a></p>
   </div>
 </section>
 
-<section class="sw-wrap" id="flow">
-  <span class="sw-eyebrow">HOW IT WORKS</span>
-  <h2>ご依頼の流れ</h2>
-  <ol class="sw-steps">{steps}</ol>
-</section>
-
-<section class="sw-wrap" id="order" style="padding-top:0">
-  <div class="sw-order">
-    <div>
-      <span class="sw-eyebrow">REQUEST ORDER</span>
-      <h2>{order_h2}</h2>
-      <p class="sw-lead">{order_lead}</p>
-      <ul>{order_list}</ul>
-      <div class="sw-hero-btns"><a class="sw-btn ghost" href="../order/index.html">リクエストオーダーについて詳しく →</a></div>
-    </div>
-    <img src="{order_img}" alt="{order_alt}" data-lb="{order_img}" data-lb-cap="{order_alt}" loading="lazy">
-  </div>
+<section class="ux-sec" id="faq">
+  <span class="sw-eyebrow">FAQ</span>
+  <h2>よくある質問</h2>
   <div class="sw-faq">{faq}</div>
 </section>
 
@@ -1570,222 +1421,137 @@ USE_PAGE = """<!doctype html>
 </html>
 """
 
-# 共通の流れ（ページごとに上書きできる）
-def steps6(items):
-    return "".join(f"<li><b>{i:02d}</b><h3>{t}</h3><p>{d}</p></li>" for i, (t, d) in enumerate(items, 1))
+UX_STEPS = [  # ご相談から設置まで（ページごとに steps で上書きできる）
+  ("ご相談", "置きたい場所の写真と、期間のご希望をお知らせください。"),
+  ("作品のご提案", "空間に合う作品と、置き方をご提案します。"),
+  ("イメージで確認", "置いた姿を、このページのような画像で先にお見せします。"),
+  ("設置・入れ替え", "業務時間外に設置。期間が終われば返却か、次の作品へ。"),
+]
+UX_FAQ = [  # よくある質問（ページごとの質問を先頭に足す）
+  ("期間はどのくらいから借りられますか？", "1日のイベントから1年以上まで、ご希望に合わせます。"),
+  ("搬入や設置もお願いできますか？", "はい。搬入・設置・撤去は、有限会社アイエル物産と作家が担当します。"),
+  ("気に入った作品は購入できますか？", "作品によってはご購入のご相談もできます。"),
+]
 
-USE_PAGES = {
+UX_PAGES = {
   "use01-entrance": dict(
-    title="本社エントランスのアート", nav_why="なぜ鉄の彫刻か", nav_gallery="エントランスのイメージ", nav_ideas="置く場所",
-    hero_img="../assets/office/tsunagu.jpg", hero_alt="作品「つなぐ」を明るいロビーに置いたイメージ",
-    kick="USE 01 ── ENTRANCE", h1='<span class="nb">会社の顔に、</span><br>鉄の一点を。',
-    lead="来訪者が最初に目にするエントランスや受付に、鉄の作家・池内卓也の彫刻を。ブランドを体現する一点を来訪者の動線上に置き、季節や節目に合わせて入れ替えられます。",
+    title="本社エントランスのアート", kick="USE 01 ── ENTRANCE",
+    h1='<span class="nb">会社の顔に、</span><br><span class="nb">鉄の一点を。</span>',
+    lead="来訪者が最初に目にするエントランスに、作家の彫刻を。季節や節目ごとに入れ替えられます。",
+    hero_alt="明るいロビーに鉄の彫刻を置いたイメージ",
+    img_h2='<span class="nb">エントランスに置くと、</span><span class="nb">こう変わる。</span>',
+    img_lead="来訪者が歩く順に、置いたイメージを用意しました。写真を押すと大きく見られます。",
+    scenes=[("ロビー・吹き抜け", "高い天井に、<br>来訪者を迎えるシンボルを。", "見上げる一点が、空間に軸をつくります。"),
+            ("エレベーターホール", "扉が開いた瞬間、<br>会社の世界観が伝わる。", "「この会社は、何かが違う」と感じてもらう入口に。"),
+            ("受付カウンターの横", "名乗るまでの数十秒が、<br>記憶に残る時間に。", "言葉より先に、会社の姿勢を伝えます。"),
+            ("応接・待合", "待ち時間を、<br>眺める時間に。", "「この作品は？」から、商談の会話が始まります。")],
+    merit_h2='<span class="nb">借りるから、</span><span class="nb">気軽に始められる。</span>',
+    merits=[("第一印象が変わる", "大きな作品ひとつで、空間の印象が決まります。"),
+            ("社員の誇りに", "毎日通る場所に、本物の作品がある会社に。"),
+            ("節目ごとに入れ替え", "周年や改装に合わせて、作品を見直せます。")],
+    faq=[("賃貸のオフィスでも置けますか？", "建物の決まりをうかがい、床や壁を傷つけない置き方を考えます。")],
+    contact_h2="御社の受付に、<br>まず一点。", contact_lead="エントランスの写真を添えて、お気軽にご相談ください。",
     cta="エントランスの作品を相談する",
-    why_h2="エントランスは、<br>会社の第一印象をつくる場所。",
-    why_lead="エレベーターの扉が開いた瞬間、受付で名乗るまでの数十秒。来訪者はその間に「どんな会社か」を感じとっています。手でつくられた一点の作品は、言葉より先に会社の姿勢を伝えます。",
-    points=[("第一印象をつくる", "大きな作品ひとつで、空間の印象が決まります。「この会社は、何かが違う」と感じてもらう入口に。"),
-            ("会話のきっかけに", "「この作品は？」から商談の雑談が始まります。作家や作品の背景を、会社の想いとあわせて語れます。"),
-            ("社員が毎日通る場所", "来訪者だけでなく、毎日出社する社員の目にも入ります。働く場所への誇りや愛着につながります。"),
-            ("季節・節目に入れ替え", "レンタルなので、季節や周年、移転・改装に合わせて作品を見直せます。")],
-    # 来訪者の動線（案Aにあった「来訪者は、どこで会社を感じているか。」をこのページで展開）
-    journey=("来訪者は、どこで<br>会社を感じているか。",
-             "エレベーターを降りてから会議室に着くまで。来訪者の動線に沿って、作品の置き方を考えました。",
-             [("エレベーターホール", "扉が開いた瞬間", "「この会社は、何かが違う」と<br>思わせる一点を。",
-               "エレベーターホールは、会社の世界観が最初に伝わる場所。大きな作品ひとつで、空間の印象が決まります。",
-               "守るべきもの", "第一印象", "photo/protect-clean", "", "mamoru"),
-              ("受付", "名乗るまでの数十秒", "使えるアートで、<br>コートを預かる。",
-               "受付横のツリーハンガーは、来訪者のコートや傘を掛けられる“使える彫刻”。おもてなしと話題を同時に。",
-               "ツリーハンガー", "おもてなし", "photo/tree-hanger-office", "（設置イメージ）", ""),
-              ("応接・待合", "担当者を待つ時間", "待ち時間を、<br>眺める時間に変える。",
-               "近くで見るほど発見のある作品は、待ち時間の手持ち無沙汰をやわらげ、最初の雑談のきっかけになります。",
-               "花と石", "会話のきっかけ", "photo/rust-flower-detail", "（ディテール）", ""),
-              ("会議室・ラウンジ", "話が始まる場所", "会議室の窓際に、<br>考えるための余白を。",
-               "ラウンジや会議室の窓際に、鉄の植物を。緊張をほぐし、話しやすい空気をつくります。",
-               "覚醒する自我", "リラックス", "photo/plant-clean", "", "kakusei")]),
-    gallery_h2="エントランスに置いたイメージ",
-    gallery_lead="作品ごとに違うエントランスを描き、作品を置いてみました。画像を押すと大きく表示します。",
-    gallery_note='すべての作品の設置イメージは<a href="../works/index.html" style="color:#F2D48A">作品リスト</a>の各作品ページでご覧いただけます。',
-    cards=[("office/yusho", "湧昇の夢", "6mの吹き抜けと大きな窓のロビーに。来訪者を迎えるシンボルとして。", "yusho"),
-           ("office/tsunagu", "つなぐ", "白い格子と両側の窓。明るく開放的なロビーの中央に。", "tsunagu"),
-           ("office/mamoru", "守るべきもの", "木のルーバーに挟まれた細長いアプローチの先に。", "mamoru"),
-           ("office/utage", "宴の色", "白い壁と窓、テラゾーの床。受付カウンターの横に。", "utage"),
-           ("office/mudai3", "無題3", "ミントのタイル壁と受付カウンター。やわらかな雰囲気のフロアに。", "mudai3"),
-           ("office/mudai1", "無題1", "赤と白のストライプの壁。ブランドカラーのある受付に。", "mudai1"),
-           ("office/shishu", "死守", "黒いパネルと金のライン。重厚なエグゼクティブフロアに。", "shishu"),
-           ("office/mudai6", "無題6", "レンガの壁と木の床、吊り照明。クリエイティブなオフィスに。", "mudai6"),
-           ("office/wasuremono", "君の忘れもの", "深緑の腰壁と寄木の床。落ち着いた応接スペースに。", "wasuremono")],
-    ideas_h2="エントランスの、ここに置く。", ideas_lead="来訪者の動線に沿って、置く場所ごとに合う作品を考えます。",
-    ideas=[("エレベーターホール × <em>大きな作品</em>", "扉が開いた瞬間に目に入る場所。存在感のある作品ひとつで、会社の世界観が伝わります。"),
-           ("受付カウンターの横 × <em>使えるアート</em>", "コートや傘を掛けられるツリーハンガーなど、おもてなしと話題を兼ねた作品も。"),
-           ("吹き抜け・ロビーの中央 × <em>モニュメント</em>", "高い天井を生かした背の高い作品や、見上げる作品で、空間に軸をつくります。"),
-           ("屋外のアプローチ・公開空地 × <em>屋外に強い鉄</em>", "美術館の入口や神社の参道、海岸など、屋外への設置実績があります。")],
-    install_h2="オフィスの条件に合わせて、<br>作家が設置します。",
-    install_lead="鉄の作品は重さがあるため、置き場所の広さと床の強さを確かめてから作品を選びます。搬入・設置・撤去は、有限会社アイエル物産と作家が担当します。",
-    specs=[("寸法と重さ", "置き場所の広さ・天井の高さ・床の耐荷重・搬入経路（エレベーターの大きさなど）をうかがいます。"),
-           ("動線をさまたげない", "来訪者や社員の通り道、避難経路をふさがない位置と向きをご提案します。"),
-           ("業務時間外に搬入", "始業前や休日など、業務のじゃまにならない時間に搬入・設置します。"),
-           ("照明との相性", "ダウンライトやスポットライトの当たり方で、作品の表情が変わります。照明も含めて見え方を考えます。"),
-           ("期間", "季節ごと、1年ごとなど、ご希望に合わせてご相談ください。"),
-           ("料金", "作品・期間・搬入の条件をうかがってお見積りします。")],
-    steps=[("ご相談", "エントランスの写真と置きたい場所、期間のご希望をお知らせください。"), ("現地の確認", "広さ・天井の高さ・光の入り方・動線を確かめます。"),
-           ("作品のご提案", "空間と会社のイメージに合う作品と置き方をご提案します。"), ("イメージで確認", "このページの画像のように、置いた姿を事前にお見せします。"),
-           ("搬入・設置", "業務時間外に搬入し、照明を見ながら設置します。"), ("入れ替え・返却", "期間が終われば返却、または次の作品へ入れ替えます。")],
-    order_h2="会社のための、<br>一点をつくる。",
-    order_lead="レンタル作品のほかに、会社の想いや場所の歴史をうかがい、エントランスのための新しい作品を企画・制作します。完成前に、置いた姿をCGで確かめてから制作に入ります。",
-    order_list=["本社エントランスのシンボル", "会社のロゴや理念をモチーフにしたオブジェ", "吹き抜け・中庭・公開空地のアート", "門扉・フェンスなどのロートアイアン"],
-    order_img="../assets/photo/2026-10_yusho-1.jpg", order_alt="湧昇の夢（中土佐町立美術館の入口に設置したモニュメント）",
-    faq=[("賃貸のオフィスでも置けますか？", "建物の決まりをうかがい、床や壁を傷つけない置き方を一緒に考えます。"),
-         ("屋外にも置けますか？", "はい。美術館の入口、神社の参道、海岸、ワイナリーの庭など、屋外への設置実績があります。"),
-         ("気に入った作品を購入できますか？", "作品によってはご購入のご相談もできます。"),
-         ("移転やレイアウト変更のときは？", "取り外しと、新しい場所への再設置もご相談いただけます。")],
-    contact_h2="御社の受付に、<br>まず一点。", contact_lead="受付やエントランスの写真を添えて、お気軽にご相談ください。",
     subj="エントランスへの作品レンタルの相談",
-    body="パブリックアートレンタル アイエル 御中\n\nエントランス・受付への作品のレンタルについて相談したいです。\n\n【会社名】\n【置きたい場所（エレベーターホール・受付 など）】\n【広さ・天井の高さ】\n【希望の時期・期間】\n【気になる作品】\n【ご連絡先】\n"),
+    body="パブリックアートレンタル アイエル 御中\n\nエントランス・受付への作品のレンタルについて相談したいです。\n\n【会社名】\n【置きたい場所（エレベーターホール・受付 など）】\n【広さ・天井の高さ】\n【希望の時期・期間】\n【ご連絡先】\n"),
 
   "use02-event": dict(
-    title="周年・式典・採用イベントのアート", nav_why="なぜ鉄の彫刻か", nav_gallery="会場のイメージ", nav_ideas="イベントの例",
-    hero_img="../assets/scene/event-yusho.jpg", hero_alt="作品「湧昇の夢」を周年記念式典の会場に置いたイメージ",
-    kick="USE 02 ── EVENTS", h1='<span class="nb">特別な日の会場に、</span><br>記憶に残る一点を。',
-    lead="周年記念式典、表彰式、記念パーティ、採用説明会。会社にとって大切な一日の空間を、鉄の彫刻で演出します。必要な期間だけ借りられるので、イベントにも気軽に取り入れられます。",
+    title="周年・式典・採用イベントのアート", kick="USE 02 ── EVENTS",
+    h1='<span class="nb">特別な日の会場に、</span><br><span class="nb">記憶に残る一点を。</span>',
+    lead="周年式典・表彰式・パーティ・採用イベントに。1日から借りられます。",
+    hero_alt="周年記念式典の会場に鉄の彫刻を置いたイメージ",
+    img_h2='<span class="nb">会場に置くと、</span><span class="nb">こう変わる。</span>',
+    img_lead="場面ごとに会場をつくり、置いたイメージを用意しました。写真を押すと大きく見られます。",
+    scenes=[("表彰式・式典", "壇上へのアプローチが、<br>式典の格を上げる。", "静かな存在感が、晴れの舞台を引き締めます。"),
+            ("記念パーティ・懇親会", "華やかな会場に、<br>本物の存在感を。", "乾杯のあとの会話が、作品の前で生まれます。"),
+            ("採用説明会", "ブースの前で、<br>学生の足が止まる。", "会社の想いを語るきっかけになります。"),
+            ("竣工式・開所式", "新しい建物に、<br>芽吹きの一点を。", "式典のあとは、そのまま社屋に置くこともできます。")],
+    merit_h2='<span class="nb">一日のために、</span><span class="nb">本物を借りる。</span>',
+    merits=[("1日から借りられる", "式典の日程に合わせて、必要な期間だけ。"),
+            ("写真に残る", "記念撮影の背景やフォトスポットに。"),
+            ("搬入から撤去まで", "会場の決まりに合わせて、作家と当社が担当します。")],
+    steps=[("ご相談", "イベントの内容・日程・会場をお知らせください。"), UX_STEPS[1], UX_STEPS[2],
+           ("設置・撤去", "会場の指定時間に設置し、終われば撤去します。")],
+    faq=[("ホテルや展示会場でも大丈夫ですか？", "会場の決まりに合わせて、担当者と調整しながら進めます。")],
+    contact_h2="次の記念日に、<br>鉄の一点を。", contact_lead="イベントの内容・日程・会場を添えて、お気軽にご相談ください。",
     cta="イベントでの展示を相談する",
-    why_h2="一日のために、<br>本物の作品を。",
-    why_lead="イベントの装飾は、終われば片づけられてしまうものがほとんどです。作家が手でつくった鉄の作品は、会場に本物の重みを与え、写真や記憶の中に長く残ります。",
-    points=[("期間を決めて借りられる", "1日だけの式典から、数週間の展示会まで。イベントの日程に合わせてレンタルできます。"),
-            ("写真に残る", "記念撮影の背景やフォトスポットに。参加者が撮った写真が、イベントの記憶を広げます。"),
-            ("会社の歩みを語る", "「つなぐ」「守るべきもの」「湧昇の夢」。作品の名前やテーマを、周年のメッセージと重ねられます。"),
-            ("搬入から撤去まで", "会場の決まりに合わせて、搬入・設置・撤去を作家と当社が担当します。")],
-    gallery_h2="イベント会場に置いたイメージ",
-    gallery_lead="式典・パーティ・説明会など、場面ごとに会場を描いて作品を置いてみました。画像を押すと大きく表示します。",
-    gallery_note="",
-    cards=[("scene/event-yusho", "湧昇の夢", "周年記念式典。ステージの正面に、会社の未来を象徴するモニュメントとして。", "yusho"),
-           ("scene/event-mamoru", "守るべきもの", "表彰式・式典。壇上へ向かうアプローチに。", "mamoru"),
-           ("scene/event-utage", "宴の色", "記念パーティ・懇親会。木の床とテーブルの華やかな会場に。", "utage"),
-           ("scene/event-tsunagu", "つなぐ", "採用説明会・会社説明会。ブースの間で、会社の想いを伝える一点に。", "tsunagu"),
-           ("scene/event-ah-fake", "アー fake fake fake", "社内イベント・ファミリーデー。明るい会場のフォトスポットに。", "ah-fake"),
-           ("scene/event-fukko", "復興芽図", "竣工式・開所式。新しい建物の空間に、芽吹きの作品を。", "fukko")],
-    ideas_h2="こんなイベントに。", ideas_lead="会社の節目や、人が集まる日の空間演出に。",
-    ideas=[("周年記念式典 × <em>モニュメント</em>", "会社の歩みと未来を、作品のテーマに重ねて。式典のあとに本社へ移して飾ることもできます。"),
-           ("表彰式・式典 × <em>静かな存在感</em>", "壇上の脇やアプローチに置き、式典の格を高めます。"),
-           ("採用イベント・会社説明会 × <em>話題になる一点</em>", "ブースに作品があるだけで、学生や来場者の足が止まり、会社を語るきっかけになります。"),
-           ("竣工・開所・新店オープン × <em>記念作品のオーダー</em>", "新しい建物のための作品を制作し、式典でお披露目することもできます。")],
-    install_h2="会場の決まりに合わせて、<br>作家が設置します。",
-    install_lead="ホテルの宴会場、展示会場、自社のホールなど、会場ごとに搬入の時間や方法が決まっています。会場の担当者と調整しながら進めます。",
-    specs=[("会場の確認", "会場の図面や写真、搬入口・エレベーターの大きさ、床の強さをうかがいます。"),
-           ("短い期間でも", "1日だけのイベントでもご相談ください。前日搬入・当日撤去などにも合わせます。"),
-           ("搬入の時間", "会場が指定する時間に合わせて、搬入・設置・撤去をします。"),
-           ("人が多い場所の安全", "参加者がぶつからない位置や、転倒しない置き方を考えます。"),
-           ("照明・撮影", "ステージの照明やフォトスポットとしての見え方も含めてご提案します。"),
-           ("料金", "作品・期間・会場の条件をうかがってお見積りします。")],
-    steps=[("ご相談", "イベントの内容・日程・会場をお知らせください。"), ("会場の確認", "図面や写真、搬入の条件を確かめます。"),
-           ("作品のご提案", "イベントのテーマと会場に合う作品と置き方をご提案します。"), ("イメージで確認", "会場に置いた姿を事前にお見せします。"),
-           ("搬入・設置", "会場の指定時間に搬入し、照明を見ながら設置します。"), ("撤去", "イベントが終われば撤去します。本社への移設もご相談ください。")],
-    order_h2="記念の日のための、<br>一点をつくる。",
-    order_lead="周年や竣工など、会社の節目に合わせて新しい作品を企画・制作する「リクエストオーダー」も承ります。式典でお披露目し、そのまま会社のシンボルとして残せます。",
-    order_list=["創業・周年の記念モニュメント", "竣工・開所の記念作品", "表彰のトロフィーやオブジェ", "社名やロゴをモチーフにした作品"],
-    order_img="../assets/photo/2026-10_fukko-1.jpg", order_alt="復興芽図（屋外の展示会で展示した作品）",
-    faq=[("1日だけでも借りられますか？", "はい、ご相談ください。会場の搬入・撤去の時間に合わせます。"),
-         ("ホテルや展示会場でも大丈夫ですか？", "会場の決まりに合わせて、担当者と調整しながら進めます。"),
-         ("イベントのあと、そのまま会社に置けますか？", "はい。イベント後に本社などへ移して、レンタルを続けることもできます。"),
-         ("作品の前で記念撮影をしてもいいですか？", "はい。フォトスポットとして使っていただけるよう、置き方をご提案します。")],
-    contact_h2="次の記念日に、<br>鉄の一点を。", contact_lead="イベントの内容と日程、会場を添えて、お気軽にご相談ください。",
     subj="イベントでの作品レンタルの相談",
-    body="パブリックアートレンタル アイエル 御中\n\nイベントでの作品のレンタルについて相談したいです。\n\n【会社名】\n【イベントの内容（周年・式典・採用イベント など）】\n【日程】\n【会場】\n【気になる作品】\n【ご連絡先】\n"),
+    body="パブリックアートレンタル アイエル 御中\n\nイベントでの作品のレンタルについて相談したいです。\n\n【会社名】\n【イベントの内容（周年・式典・採用イベント など）】\n【日程】\n【会場】\n【ご連絡先】\n"),
 
   "use03-showroom": dict(
-    title="ショールームのアート", nav_why="なぜ鉄の彫刻か", nav_gallery="ショールームのイメージ", nav_ideas="業種ごとの例",
-    hero_img="../assets/scene/showroom-mudai4.jpg", hero_alt="作品「無題4」を大きなショールームに置いたイメージ",
-    kick="USE 03 ── SHOWROOM", h1='<span class="nb">製品の世界観を、</span><br>鉄でつくる。',
-    lead="自動車、家具、住宅設備、建材、照明。製品を見ていただくショールームに、鉄の作家・池内卓也の彫刻を。自社製品とあわせて、ブランドの世界観をつくる背景になります。",
+    title="ショールームのアート", kick="USE 03 ── SHOWROOM",
+    h1='<span class="nb">製品の世界観を、</span><br><span class="nb">鉄でつくる。</span>',
+    lead="自社製品の横に、作家の彫刻を。ブランドの世界観をつくる背景になります。",
+    hero_alt="大きなショールームに鉄の彫刻を置いたイメージ",
+    img_h2='<span class="nb">ショールームに置くと、</span><span class="nb">こう変わる。</span>',
+    img_lead="業種ごとにショールームをつくり、置いたイメージを用意しました。写真を押すと大きく見られます。",
+    scenes=[("家具・インテリア", "木と布のやわらかさに、<br>鉄の深い色を。", "暮らしの場面が、ぐっと豊かに見えます。"),
+            ("キッチン・住宅設備", "タイルとカウンターの前に、<br>手仕事の物語を。", "工業製品の精密さが、いっそう際立ちます。"),
+            ("建材・タイル", "素材見本の壁の前で、<br>鉄という素材の力を。", "素材を扱う会社の姿勢を、作品が語ります。"),
+            ("照明器具", "光を当てると、<br>影の模様が広がる。", "照明の良さを、目に見えるかたちで伝えます。")],
+    merit_h2='<span class="nb">製品を、</span><span class="nb">もっと良く見せる。</span>',
+    merits=[("製品が引き立つ", "粗い鉄の質感が、製品の仕上げを際立たせます。"),
+            ("来場者の足が止まる", "写真に撮られ、ショールームの記憶に残ります。"),
+            ("展示替えに合わせて", "新製品の発表や季節ごとに入れ替えられます。")],
+    steps=[("ご相談", "ショールームの写真と、展示の時期をお知らせください。"), UX_STEPS[1], UX_STEPS[2],
+           ("設置・入れ替え", "営業時間外に設置。展示替えに合わせて入れ替えます。")],
+    faq=[("製品のじゃまになりませんか？", "製品が主役になる位置・高さ・照明を一緒に考えます。")],
+    contact_h2="ショールームに、<br>鉄の一点を。", contact_lead="ショールームの写真と展示の時期を添えて、お気軽にご相談ください。",
     cta="ショールームの作品を相談する",
-    why_h2="製品を、<br>もっと良く見せる背景に。",
-    why_lead="ショールームは、製品の性能だけでなく「この会社の製品がある暮らし」を感じてもらう場所です。手仕事の鉄の作品は、工業製品の精密さや素材の良さを引き立て、空間に物語を加えます。",
-    points=[("製品が引き立つ", "粗い鉄の質感と、製品のなめらかな仕上げ。対比で製品の素材感が際立ちます。"),
-            ("空間に物語を", "「高知の工房で、溶接職人が一点ずつ」。作品の背景が、ブランドの姿勢を語ります。"),
-            ("来場者の話題に", "作品の前で足が止まり、写真に撮られ、ショールームの記憶に残ります。"),
-            ("展示替えに合わせて", "新製品の発表や季節の展示替えに合わせて、作品も入れ替えられます。")],
-    gallery_h2="ショールームに置いたイメージ",
-    gallery_lead="業種ごとにショールームを描き、作品を置いてみました。画像を押すと大きく表示します。",
-    gallery_note="",
-    cards=[("scene/showroom-mudai4", "無題4", "自動車・製品の大きなショールーム。光る床の展示ステージの横に。", "mudai4"),
-           ("scene/showroom-shishu-winery", "死守", "家具・インテリア。ソファとラグのある展示の横に。", "shishu"),
-           ("scene/showroom-mudai6", "無題6", "キッチン・住宅設備。タイルの壁とカウンターの前に。", "mudai6"),
-           ("scene/showroom-jiga", "自我", "建材・タイル。素材見本の壁の前で、鉄という素材の力を。", "jiga"),
-           ("scene/showroom-wasuremono", "君の忘れもの", "照明器具。たくさんの照明の下、台座の上で光と影を見せる。", "wasuremono"),
-           ("scene/showroom-souga", "想芽", "企業ミュージアム・ギャラリー。展示台の並ぶ空間に。", "souga")],
-    ideas_h2="業種ごとの、組み合わせ。", ideas_lead="製品の素材や色に合わせて、作品を選びます。",
-    ideas=[("自動車・バイク × <em>色をまとった鉄</em>", "ボディカラーと響き合う、赤・青・黄の鉄の作品。展示ステージの横に置いて、空間に動きを。"),
-           ("家具・インテリア × <em>錆の色、木と鉄</em>", "木や布のやわらかさと、錆びた鉄の深い色。暮らしの場面に置ける作品を。"),
-           ("住宅設備・建材 × <em>素材としての鉄</em>", "タイルや石、木の見本と並べて、鉄という素材の表情を見せます。"),
-           ("照明・ガラス × <em>透かしの鉄</em>", "透かしや編んだ鉄に光を当てると、壁や床に影の模様が生まれます。")],
-    install_h2="ショールームの条件に合わせて、<br>作家が設置します。",
-    install_lead="展示のレイアウトや来場者の動線をうかがい、製品の見え方をじゃましない置き方をご提案します。搬入・設置・撤去は、有限会社アイエル物産と作家が担当します。",
-    specs=[("寸法と重さ", "置き場所の広さ・床の耐荷重・搬入経路をうかがい、無理なく置ける作品を選びます。"),
-           ("製品を主役に", "製品の前をふさがず、目線を製品へ導く位置と高さを考えます。"),
-           ("営業時間外に搬入", "閉館後や休館日に搬入・設置・撤去をします。"),
-           ("照明の相談", "スポットライトの位置で、作品と製品の両方がきれいに見えるようにします。"),
-           ("展示替えに合わせて", "新製品の発表や季節の展示替えの時期に合わせてご相談ください。"),
-           ("料金", "作品・期間・搬入の条件をうかがってお見積りします。")],
-    steps=[("ご相談", "ショールームの写真とレイアウト、展示の時期をお知らせください。"), ("現地の確認", "広さ・照明・来場者の動線を確かめます。"),
-           ("作品のご提案", "製品とブランドに合う作品と置き方をご提案します。"), ("イメージで確認", "ショールームに置いた姿を事前にお見せします。"),
-           ("搬入・設置", "営業時間外に搬入し、照明を見ながら設置します。"), ("入れ替え・返却", "展示替えに合わせて、次の作品への入れ替えや返却を。")],
-    order_h2="ブランドのための、<br>一点をつくる。",
-    order_lead="製品やブランドのテーマに合わせて、新しい作品を企画・制作する「リクエストオーダー」も承ります。自社製品の素材やかたちをモチーフにすることもできます。",
-    order_list=["ブランドのロゴやモチーフを鉄で表現したオブジェ", "新製品の発表に合わせた新作", "自社製品の素材を組み合わせた作品", "企業ミュージアムの展示作品"],
-    order_img="../assets/photo/2026-10_wings-1.jpg", order_alt="君の忘れもの（ギャラリーでの展示）",
-    faq=[("製品と一緒に作品を置いても、製品の邪魔になりませんか？", "製品を主役にするため、置く位置・高さ・照明を一緒に考えます。"),
-         ("作品に製品をのせたり、組み合わせたりできますか？", "作品の形や強さによってはできます。事前にご相談ください。"),
-         ("展示替えのたびに作品を替えられますか？", "はい。レンタルなので、展示替えに合わせて入れ替えができます。"),
-         ("気に入った作品を購入できますか？", "作品によってはご購入のご相談もできます。")],
-    contact_h2="ショールームに、<br>鉄の一点を。", contact_lead="ショールームの写真とレイアウト、展示の時期を添えて、お気軽にご相談ください。",
     subj="ショールームへの作品レンタルの相談",
-    body="パブリックアートレンタル アイエル 御中\n\nショールームへの作品のレンタルについて相談したいです。\n\n【会社名】\n【ショールームの場所・広さ】\n【扱っている製品】\n【希望の時期・期間】\n【気になる作品】\n【ご連絡先】\n"),
+    body="パブリックアートレンタル アイエル 御中\n\nショールームへの作品のレンタルについて相談したいです。\n\n【会社名】\n【ショールームの場所・広さ】\n【扱っている製品】\n【希望の時期・期間】\n【ご連絡先】\n"),
+
+  "use04-showwindow": dict(
+    title="ショーウィンドウのアート", kick="USE 04 ── SHOW WINDOW",
+    h1='<span class="nb">通りを歩く人の</span><span class="nb">足を、</span><br><span class="nb">止める鉄。</span>',
+    lead="百貨店・ブランド店のショーウィンドウに、作家の彫刻を。季節ごとに入れ替えられます。",
+    hero_alt="夜のショーウィンドウに鉄の彫刻を飾ったイメージ",
+    img_h2='<span class="nb">ウィンドウに飾ると、</span><span class="nb">こう変わる。</span>',
+    img_lead="季節ごとにウィンドウをつくり、飾ったイメージを用意しました。写真を押すと大きく見られます。",
+    scenes=[("春　桜・新生活", "桜の舞うウィンドウに、<br>芽吹きの鉄を。", "新しい季節の始まりを、通りに告げます。"),
+            ("夏　光と海", "夏空と砂の床に、<br>まぶしい一点を。", "リゾートや夏のコレクションの舞台に。"),
+            ("秋　錆色・秋冬", "落ち葉のウィンドウに、<br>深い鉄の色を。", "秋冬コレクションの立ち上がりに。"),
+            ("冬　ホリデー・ギフト", "雪の降る夜に、<br>静かな存在感を。", "ギフトシーズンのウィンドウを、印象的に。")],
+    merit_h2='<span class="nb">季節ごとに、</span><span class="nb">新しいウィンドウを。</span>',
+    merits=[("通りで目を引く", "量産の什器にない一点が、歩く人の足を止めます。"),
+            ("夜も魅せる", "スポットライトで、背景に影の模様が生まれます。"),
+            ("季節ごとに入れ替え", "会期が終われば、次のシーズンの作品へ。")],
+    steps=[("ご相談", "ウィンドウの写真と寸法、会期をお知らせください。"), UX_STEPS[1], UX_STEPS[2],
+           ("設置・入れ替え", "閉店後に設置。会期が終われば次の季節へ。")],
+    faq=[("小さなウィンドウでも置けますか？", "台座にのせる小ぶりな作品もあります。寸法をお知らせください。")],
+    contact_h2="次のシーズンのウィンドウに、<br>鉄の一点を。", contact_lead="ウィンドウの写真と寸法、会期を添えて、お気軽にご相談ください。",
+    cta="ウィンドウの展示を相談する",
+    subj="ショーウィンドウでの作品レンタルの相談",
+    body="パブリックアートレンタル アイエル 御中\n\nショーウィンドウでの作品の展示について相談したいです。\n\n【店舗名】\n【ウィンドウの場所・寸法（幅・奥行き・高さ）】\n【展示のテーマ・季節】\n【会期（希望の期間）】\n【ご連絡先】\n"),
 }
 
-def journey_block(folder, j):
-    """USE 01：来訪者の動線（エレベーターホール → 受付 → 応接・待合 → 会議室・ラウンジ）"""
-    if not j:
-        return ""
-    h2, lead, stops = j
-    out = []
-    for n, (place, q, h3, text, work, effect, img, cap, slug) in enumerate(stops, 1):
-        src = f"../assets/{img}.jpg"
-        link = f'<a class="sw-stop-link" href="../works/{slug}.html">作品ページへ →</a>' if slug else ""
-        out.append(f'<article class="sw-stop"><div class="sw-img" data-lb="{src}" data-lb-cap="{e(work)}{e(cap)}" data-lb-group="{folder}-journey">'
-                   f'<img src="{src}" alt="{e(work)}" loading="lazy"></div><div class="sw-stop-body">'
-                   f'<span class="sw-stop-no">{n:02d}　{e(place)}</span><span class="sw-stop-q">{e(q)}</span><h3>{h3}</h3><p>{e(text)}</p>'
-                   f'<div class="sw-rec"><span>おすすめ <b>{e(work)}</b></span><span>効果 <b>{e(effect)}</b></span></div>{link}</div></article>')
-    return (f'<section class="sw-wrap" id="journey" style="padding-top:0"><span class="sw-eyebrow">VISITOR JOURNEY</span>'
-            f'<h2>{h2}</h2><p class="sw-lead">{e(lead)}</p><div class="sw-journey">{"".join(out)}</div></section>\n')
-
-def use_page(folder, c):
-    cards = []
-    for img, title, desc, slug in c["cards"]:
-        src = f"../assets/{img}.jpg"
-        if not (W5 / "assets" / f"{img}.jpg").exists():
-            continue
-        cards.append(f'<figure class="sw-card"><div class="sw-img" data-lb="{src}" data-lb-cap="{e(title)}（{e(desc)}）" data-lb-group="{folder}">'
-                     f'<img src="{src}" alt="作品「{e(title)}」を置いたイメージ" loading="lazy"></div>'
-                     f'<figcaption><b>{e(title)}</b><span>{e(desc)}</span><a href="../works/{slug}.html">作品ページへ →</a></figcaption></figure>')
-    return USE_PAGE.format(
-        title=e(c["title"]), nav_why=c["nav_why"],
-        nav_journey='<a href="#journey">来訪者の動線</a>' if c.get("journey") else "", journey=journey_block(folder, c.get("journey")), nav_gallery=c["nav_gallery"], nav_ideas=c["nav_ideas"],
-        hero_img=c["hero_img"], hero_alt=e(c["hero_alt"]), kick=c["kick"], h1=c["h1"], lead=e(c["lead"]), cta=e(c["cta"]),
-        why_h2=c["why_h2"], why_lead=e(c["why_lead"]),
-        points="".join(f'<div class="sw-point"><b>{i:02d}</b><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(c["points"], 1)),
-        gallery_h2=c["gallery_h2"], gallery_lead=e(c["gallery_lead"]), gallery_note=c["gallery_note"], cards="".join(cards),
-        ideas_h2=c["ideas_h2"], ideas_lead=e(c["ideas_lead"]), ideas="".join(f"<div><h3>{t}</h3><p>{e(d)}</p></div>" for t, d in c["ideas"]),
-        install_h2=c["install_h2"], install_lead=e(c["install_lead"]),
-        specs="".join(f'<div class="sw-spec"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in c["specs"]),
-        steps=steps6(c["steps"]), order_h2=c["order_h2"], order_lead=e(c["order_lead"]),
-        order_list="".join(f"<li>{e(x)}</li>" for x in c["order_list"]), order_img=c["order_img"], order_alt=e(c["order_alt"]),
-        faq="".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in c["faq"]),
-        contact_h2=c["contact_h2"], contact_lead=e(c["contact_lead"]),
+def ux_page(folder, c):
+    d = f"../assets/use/{folder}/"
+    scenes = []
+    for n, (place, h3, p) in enumerate(c["scenes"], 1):
+        src = f"{d}{n:02d}.jpg"
+        cap = re.sub(r"<[^>]+>", "", h3)
+        scenes.append(f'<figure class="ux-scene"><div class="ux-img" data-lb="{src}" data-lb-cap="{e(place)}：{e(cap)}" data-lb-group="{folder}">'
+                      f'<img src="{src}" alt="{e(place)}に置いたイメージ" loading="lazy"></div>'
+                      f'<figcaption><span class="ux-place"><b>{n:02d}</b>{e(place)}</span><h3>{h3}</h3><p>{e(p)}</p></figcaption></figure>')
+    steps = "".join(f"<li><b>{i:02d}</b><h3>{e(t)}</h3><p>{e(s)}</p></li>" for i, (t, s) in enumerate(c.get("steps", UX_STEPS), 1))
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in c["faq"] + UX_FAQ)
+    return UX_PAGE.format(
+        title=e(c["title"]), dir=d, hero_alt=e(c["hero_alt"]), kick=c["kick"], h1=c["h1"], lead=e(c["lead"]),
+        img_h2=c["img_h2"], img_lead=e(c["img_lead"]), scenes="".join(scenes),
+        merit_h2=c["merit_h2"],
+        merits="".join(f'<div class="ux-merit"><b>{i:02d}</b><h3>{e(t)}</h3><p>{e(s)}</p></div>' for i, (t, s) in enumerate(c["merits"], 1)),
+        steps=steps, faq=faq, contact_h2=c["contact_h2"], contact_lead=e(c["contact_lead"]), cta=e(c["cta"]),
         subj=urllib.parse.quote(c["subj"]), body=urllib.parse.quote(c["body"]), uses=uses_nav(folder))
 
-for folder, c in USE_PAGES.items():
-    d = W5 / folder; d.mkdir(exist_ok=True)
-    (d / "index.html").write_text(use_page(folder, c), encoding="utf-8", newline="\n")
-    print("use page ->", d / "index.html")
+(W5 / "assets" / "css" / "use-pages.css").write_text(SW_CSS + USE_CSS + UX_CSS, encoding="utf-8", newline="\n")   # 下のリクエストオーダーのページで ORDER_CSS を足して書き直す
+for folder, c in UX_PAGES.items():
+    dd = W5 / folder; dd.mkdir(exist_ok=True)
+    (dd / "index.html").write_text(ux_page(folder, c), encoding="utf-8", newline="\n")
+    print("use page ->", dd / "index.html")
+
+def steps6(items):   # 番号つきの流れ（リクエストオーダーのページ）
+    return "".join(f"<li><b>{i:02d}</b><h3>{t}</h3><p>{d}</p></li>" for i, (t, d) in enumerate(items, 1))
 
 # ---------------------------------------------------------------- リクエストオーダーの専用ページ（order/）
 # 案A・案Bの「リクエストオーダー」欄と、USEのページの「リクエストオーダーについて詳しく →」から開くページ。
@@ -1836,8 +1602,8 @@ ORDER_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270111">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270111">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270112">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270112">
 </head>
 <body>
 <header class="sw-bar">
@@ -1936,7 +1702,7 @@ def order_page():
         body=urllib.parse.quote("パブリックアートレンタル アイエル 御中\n\nリクエストオーダー（オーダー制作）について相談したいです。\n\n【会社名】\n【設置したい場所】\n【目的・イメージ】\n【希望の時期】\n【ご予算の目安】\n【ご連絡先】\n"),
         uses=uses_nav(None))
 
-(W5 / "assets" / "css" / "use-pages.css").write_text(SW_CSS + USE_CSS + ORDER_CSS, encoding="utf-8", newline="\n")
+(W5 / "assets" / "css" / "use-pages.css").write_text(SW_CSS + USE_CSS + UX_CSS + ORDER_CSS, encoding="utf-8", newline="\n")
 od = W5 / "order"; od.mkdir(exist_ok=True)
 (od / "index.html").write_text(order_page(), encoding="utf-8", newline="\n")
 print("order page ->", od / "index.html")
@@ -2029,7 +1795,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270111">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270112">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>

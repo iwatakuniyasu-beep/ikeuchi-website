@@ -41,6 +41,7 @@ Ikeuchi/
 │       ├─ office/              　　「オフィスに置いたら」の合成画像　★自動生成
 │       ├─ window/              　　「ショーウィンドウに飾ったら」の合成画像　★自動生成
 │       ├─ scene/               　　イベント会場・ショールームの合成画像　★自動生成
+│       ├─ use/                 　　USE 01〜04 のページの写真（use01-entrance/ など。hero.jpg＝いちばん上、01〜04.jpg＝「置くと、こう変わる」の場面）。差し替えは同じ名前で上書きするだけ
 │       ├─ video/               　　動画（artist-loop.mp4 は作家の15秒動画・いまは仮）
 │       ├─ poster/              　　映像のポスター画像
 │       ├─ css/                 　　new-works.css（新着の作品の欄）、mobile.css（スマホ表示の調整・手で編集）、use-pages.css（USE 01〜04 共通・★自動生成）
@@ -100,8 +101,8 @@ Ikeuchi/
 | 作家ページの紹介文・肩書き | `tools/aile-site/build_pages.py` の `ARTIST_PAGE` | build_pages.py |
 | 案A・Bの上部（紹介文・レンタルの流れ・リクエストオーダー） | `tools/aile-site/build_pages.py` の `DESIGNS`・`RENTAL_STEPS` | build_pages.py |
 | 案A・Bの真ん中（買うより借りる・来訪者の動線・新着・お問い合わせ など） | `rental_office-aile/01-entrance/index.html`・`02-workplace/index.html` を直接 | なし |
-| USE 01〜03 のページの文章（USE 01 の「来訪者の動線」は `journey`） | `tools/aile-site/build_pages.py` の `USE_PAGES` | build_pages.py |
-| USE 04 ショーウィンドウのページ | `tools/aile-site/build_pages.py` の `SW_PAGE`・`SW_SEASONS` | build_pages.py |
+| USE 01〜04 のページの文章（見出し・場面の説明・よいところ・質問） | `tools/aile-site/build_pages.py` の `UX_PAGES`（共通の流れは `UX_STEPS`、共通の質問は `UX_FAQ`） | build_pages.py |
+| USE 01〜04 のページの写真 | `rental_office-aile/assets/use/<ページ>/hero.jpg`・`01.jpg`〜`04.jpg` を同じ名前で上書き（横長 16:10 くらい） | build_pages.py（そのままでも反映） |
 | リクエストオーダーの専用ページ（制作の流れ・料金・よくある質問） | `tools/aile-site/build_pages.py` の `ORDER_PAGE`・`ORDER_STEPS`・`ORDER_POINTS`・`ORDER_IDEAS`・`ORDER_FAQ` | build_pages.py |
 | 合成画像の部屋・ウィンドウ・会場の雰囲気 | `tools/composite-images/2〜4_*.py` の `SPECS`／`SCENES` | その番号のプログラム → build_pages.py |
 | タイトルロゴ | `tools/title-logo/make_title_logo.py` | 実行 → build_pages.py |

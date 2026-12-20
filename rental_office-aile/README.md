@@ -15,7 +15,7 @@ rental_office-aile/
 ├─ works/              作品ページ・作品リスト・作家ページ ★自動生成
 ├─ spots/              パブリックアートスポット（作品が見られる場所） ★自動生成
 ├─ title/              タイトルロゴの部品              ★自動生成
-└─ assets/             写真・合成画像・動画・CSS・JS
+└─ assets/             写真・合成画像・動画・CSS・JS（USE 01〜04 の写真は assets/use/<ページ>/ に。同じ名前で上書きすれば差し替わります）
 ```
 
 ★自動生成 のものは `tools/aile-site/build_pages.py` が毎回作り直すので、直接は直しません。
