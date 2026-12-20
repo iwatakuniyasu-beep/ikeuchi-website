@@ -101,7 +101,7 @@ Ikeuchi/
 | 作家ページの紹介文・肩書き | `tools/aile-site/build_pages.py` の `ARTIST_PAGE` | build_pages.py |
 | 案A・Bの上部（紹介文・レンタルの流れ・リクエストオーダー） | `tools/aile-site/build_pages.py` の `DESIGNS`・`RENTAL_STEPS` | build_pages.py |
 | 案A・Bの真ん中（買うより借りる・来訪者の動線・新着・お問い合わせ など） | `rental_office-aile/01-entrance/index.html`・`02-workplace/index.html` を直接 | なし |
-| USE 01〜04 のページの文章（見出し・場面の説明・よいところ・質問） | `tools/aile-site/build_pages.py` の `UX_PAGES`（共通の流れは `UX_STEPS`、共通の質問は `UX_FAQ`） | build_pages.py |
+| USE 01〜04 のページの文章（見出し・場面の説明・質問） | `tools/aile-site/build_pages.py` の `UX_PAGES`（共通の質問は `UX_FAQ`） | build_pages.py |
 | USE 01〜04 のページの写真 | `rental_office-aile/assets/use/<ページ>/hero.jpg`・`01.jpg`〜`04.jpg` を同じ名前で上書き（横長 16:10 くらい） | build_pages.py（そのままでも反映） |
 | リクエストオーダーの専用ページ（制作の流れ・料金・よくある質問） | `tools/aile-site/build_pages.py` の `ORDER_PAGE`・`ORDER_STEPS`・`ORDER_POINTS`・`ORDER_IDEAS`・`ORDER_FAQ` | build_pages.py |
 | 合成画像の部屋・ウィンドウ・会場の雰囲気 | `tools/composite-images/2〜4_*.py` の `SPECS`／`SCENES` | その番号のプログラム → build_pages.py |

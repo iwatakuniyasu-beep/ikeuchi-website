@@ -620,8 +620,8 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270113">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270113">
+<link rel="stylesheet" href="work.css?v=20270114">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="index.html" data-list>← 作品一覧へ戻る</a></header>
@@ -884,8 +884,8 @@ ARTIST_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270113">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270113">
+<link rel="stylesheet" href="work.css?v=20270114">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1034,8 +1034,8 @@ CATALOG_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="work.css?v=20270113">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270113">
+<link rel="stylesheet" href="work.css?v=20270114">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>
@@ -1298,22 +1298,7 @@ UX_CSS = """
 .ux-place b{font-family:'Shippori Mincho B1', serif; font-size:34px; line-height:1; letter-spacing:0;}
 .ux-scene h3{font-size:clamp(21px,2.2vw,28px); line-height:1.5; margin:4px 0 2px;}
 .ux-scene p{margin:0; color:#BDB5A8; font-size:15px;}
-.ux-merits{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:30px;}
-.ux-merit{background:#1C1F26; border:1px solid #2A2D35; border-radius:20px; padding:22px 22px 20px;}
-.ux-merit b{display:block; font-family:'Shippori Mincho B1', serif; font-size:26px; color:#C9A45C; line-height:1.2;}
-.ux-merit h3{font-size:19px; margin:8px 0 4px;}
-.ux-merit p{margin:0; color:#BDB5A8; font-size:14.5px;}
-.ux-band{background:#EFE9DF; color:#1E2230;}
-.ux-band .sw-eyebrow{color:#9A7A3A;}
-.ux-steps{list-style:none; margin:30px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; counter-reset:ux;}
-.ux-steps li{background:#fff; border:1px solid #E2D9CB; border-radius:18px; padding:18px 18px 16px;}
-.ux-steps b{font-family:'Shippori Mincho B1', serif; color:#9A7A3A; font-size:24px; line-height:1;}
-.ux-steps h3{font-size:17px; margin:8px 0 4px;}
-.ux-steps p{margin:0; font-size:14px; color:#4a4e5c;}
-.ux-fee{margin:18px 0 0; font-size:14.5px; color:#4a4e5c;}
-.ux-fee a{color:#B5541F; font-weight:700;}
 .ux-sec .sw-faq{margin-top:20px;}
-@media (max-width:900px){ .ux-merits{grid-template-columns:minmax(0,1fr);} .ux-steps{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:760px){
   /* スマホ：写真を切らずに横いっぱい → 下に文字 */
   .ux-hero{min-height:0; display:block;}
@@ -1333,14 +1318,7 @@ UX_CSS = """
   .ux-place{font-size:12px;} .ux-place b{font-size:26px;}
   .ux-scene h3{font-size:20px; margin:0;}
   .ux-scene p{font-size:14px;}
-  .ux-merits{gap:10px; margin-top:18px;}
-  .ux-merit{display:grid; grid-template-columns:44px 1fr; column-gap:10px; padding:14px 16px;}
-  .ux-merit b{grid-row:1 / span 2; font-size:24px;}
-  .ux-merit h3{margin:0; font-size:17px;} .ux-merit p{font-size:13.5px;}
-  .ux-steps{grid-template-columns:minmax(0,1fr); gap:8px; margin-top:18px;}
-  .ux-steps li{display:grid; grid-template-columns:40px 1fr; column-gap:8px; padding:12px 14px;}
-  .ux-steps b{grid-row:1 / span 2; font-size:22px;}
-  .ux-steps h3{margin:0; font-size:16px;} .ux-steps p{font-size:13.5px;}
+  body.ux{padding-bottom:0;}   /* USEのページは下の固定ボタンなし */
 }
 """
 
@@ -1354,13 +1332,13 @@ UX_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270113">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270113">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270114">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
 </head>
 <body class="ux">
 <header class="sw-bar">
   <a class="sw-logo" href="../01-entrance/index.html">パブリックアートレンタル <span>アイエル</span></a>
-  <nav><a href="#images">置いたイメージ</a><a href="#merits">レンタルのよいところ</a><a href="#flow">ご依頼の流れ</a><a href="#faq">よくある質問</a></nav>
+  <nav><a href="#images">置いたイメージ</a><a href="#faq">よくある質問</a></nav>
   <a class="sw-cta sw-back" href="../01-entrance/index.html#why" data-back>← 戻る</a>
 </header>
 
@@ -1382,21 +1360,6 @@ UX_PAGE = """<!doctype html>
   <p class="sw-note">※ 画像は、写真を合成してつくった参考イメージです。</p>
 </section>
 
-<section class="ux-sec" id="merits" style="padding-top:0">
-  <span class="sw-eyebrow">WHY RENTAL</span>
-  <h2>{merit_h2}</h2>
-  <div class="ux-merits">{merits}</div>
-</section>
-
-<section class="ux-band" id="flow">
-  <div class="ux-sec">
-    <span class="sw-eyebrow">HOW IT WORKS</span>
-    <h2>ご相談から設置まで</h2>
-    <ol class="ux-steps">{steps}</ol>
-    <p class="ux-fee">料金は、作品・期間・設置の条件をうかがってお見積りします。この場所のために新しくつくる「リクエストオーダー」も承ります。<a href="../order/index.html">リクエストオーダーについて →</a></p>
-  </div>
-</section>
-
 <section class="ux-sec" id="faq">
   <span class="sw-eyebrow">FAQ</span>
   <h2>よくある質問</h2>
@@ -1416,19 +1379,12 @@ UX_PAGE = """<!doctype html>
 </section>
 {uses}
 <footer class="sw-foot">パブリックアートレンタル アイエル ／ <a href="../01-entrance/index.html">トップ（案A）</a> ／ <a href="../02-workplace/index.html">トップ（案B）</a> ／ <a href="../works/index.html">作品リスト</a> ／ <a href="../works/artist.html">作家 池内卓也</a></footer>
-<div class="sw-sticky"><a class="sw-sticky-main" href="mailto:ilbussan@coral.ocn.ne.jp?subject={subj}&amp;body={body}">{cta}</a><a class="sw-sticky-tel" href="tel:0887540711" aria-label="電話する">電話</a></div>
 <script src="../assets/js/lightbox.js"></script>
 <script src="../assets/js/back.js"></script>
 </body>
 </html>
 """
 
-UX_STEPS = [  # ご相談から設置まで（ページごとに steps で上書きできる）
-  ("ご相談", "置きたい場所の写真と、期間のご希望をお知らせください。"),
-  ("作品のご提案", "空間に合う作品と、置き方をご提案します。"),
-  ("イメージで確認", "置いた姿を、このページのような画像で先にお見せします。"),
-  ("設置・入れ替え", "業務時間外に設置。期間が終われば返却か、次の作品へ。"),
-]
 UX_FAQ = [  # よくある質問（ページごとの質問を先頭に足す）
   ("期間はどのくらいから借りられますか？", "1日のイベントから1年以上まで、ご希望に合わせます。"),
   ("搬入や設置もお願いできますか？", "はい。搬入・設置・撤去は、有限会社アイエル物産と作家が担当します。"),
@@ -1447,13 +1403,8 @@ UX_PAGES = {
             ("エレベーターホール", "扉が開いた瞬間、<br>会社の世界観が伝わる。", "「この会社は、何かが違う」と感じてもらう入口に。"),
             ("受付カウンターの横", "名乗るまでの数十秒が、<br>記憶に残る時間に。", "言葉より先に、会社の姿勢を伝えます。"),
             ("応接・待合", "待ち時間を、<br>眺める時間に。", "「この作品は？」から、商談の会話が始まります。")],
-    merit_h2='<span class="nb">借りるから、</span><span class="nb">気軽に始められる。</span>',
-    merits=[("第一印象が変わる", "大きな作品ひとつで、空間の印象が決まります。"),
-            ("社員の誇りに", "毎日通る場所に、本物の作品がある会社に。"),
-            ("節目ごとに入れ替え", "周年や改装に合わせて、作品を見直せます。")],
     faq=[("賃貸のオフィスでも置けますか？", "建物の決まりをうかがい、床や壁を傷つけない置き方を考えます。")],
     contact_h2="御社の受付に、<br>まず一点。", contact_lead="エントランスの写真を添えて、お気軽にご相談ください。",
-    cta="エントランスの作品を相談する",
     subj="エントランスへの作品レンタルの相談",
     body="パブリックアートレンタル アイエル 御中\n\nエントランス・受付への作品のレンタルについて相談したいです。\n\n【会社名】\n【置きたい場所（エレベーターホール・受付 など）】\n【広さ・天井の高さ】\n【希望の時期・期間】\n【ご連絡先】\n"),
 
@@ -1468,15 +1419,8 @@ UX_PAGES = {
             ("記念パーティ・懇親会", "華やかな会場に、<br>本物の存在感を。", "乾杯のあとの会話が、作品の前で生まれます。"),
             ("採用説明会", "ブースの前で、<br>学生の足が止まる。", "会社の想いを語るきっかけになります。"),
             ("竣工式・開所式", "新しい建物に、<br>芽吹きの一点を。", "式典のあとは、そのまま社屋に置くこともできます。")],
-    merit_h2='<span class="nb">一日のために、</span><span class="nb">本物を借りる。</span>',
-    merits=[("1日から借りられる", "式典の日程に合わせて、必要な期間だけ。"),
-            ("写真に残る", "記念撮影の背景やフォトスポットに。"),
-            ("搬入から撤去まで", "会場の決まりに合わせて、作家と当社が担当します。")],
-    steps=[("ご相談", "イベントの内容・日程・会場をお知らせください。"), UX_STEPS[1], UX_STEPS[2],
-           ("設置・撤去", "会場の指定時間に設置し、終われば撤去します。")],
     faq=[("ホテルや展示会場でも大丈夫ですか？", "会場の決まりに合わせて、担当者と調整しながら進めます。")],
     contact_h2="次の記念日に、<br>鉄の一点を。", contact_lead="イベントの内容・日程・会場を添えて、お気軽にご相談ください。",
-    cta="イベントでの展示を相談する",
     subj="イベントでの作品レンタルの相談",
     body="パブリックアートレンタル アイエル 御中\n\nイベントでの作品のレンタルについて相談したいです。\n\n【会社名】\n【イベントの内容（周年・式典・採用イベント など）】\n【日程】\n【会場】\n【ご連絡先】\n"),
 
@@ -1491,15 +1435,8 @@ UX_PAGES = {
             ("キッチン・住宅設備", "タイルとカウンターの前に、<br>手仕事の物語を。", "工業製品の精密さが、いっそう際立ちます。"),
             ("建材・タイル", "素材見本の壁の前で、<br>鉄という素材の力を。", "素材を扱う会社の姿勢を、作品が語ります。"),
             ("照明器具", "光を当てると、<br>影の模様が広がる。", "照明の良さを、目に見えるかたちで伝えます。")],
-    merit_h2='<span class="nb">製品を、</span><span class="nb">もっと良く見せる。</span>',
-    merits=[("製品が引き立つ", "粗い鉄の質感が、製品の仕上げを際立たせます。"),
-            ("来場者の足が止まる", "写真に撮られ、ショールームの記憶に残ります。"),
-            ("展示替えに合わせて", "新製品の発表や季節ごとに入れ替えられます。")],
-    steps=[("ご相談", "ショールームの写真と、展示の時期をお知らせください。"), UX_STEPS[1], UX_STEPS[2],
-           ("設置・入れ替え", "営業時間外に設置。展示替えに合わせて入れ替えます。")],
     faq=[("製品のじゃまになりませんか？", "製品が主役になる位置・高さ・照明を一緒に考えます。")],
     contact_h2="ショールームに、<br>鉄の一点を。", contact_lead="ショールームの写真と展示の時期を添えて、お気軽にご相談ください。",
-    cta="ショールームの作品を相談する",
     subj="ショールームへの作品レンタルの相談",
     body="パブリックアートレンタル アイエル 御中\n\nショールームへの作品のレンタルについて相談したいです。\n\n【会社名】\n【ショールームの場所・広さ】\n【扱っている製品】\n【希望の時期・期間】\n【ご連絡先】\n"),
 
@@ -1514,15 +1451,8 @@ UX_PAGES = {
             ("夏　光と海", "夏空と砂の床に、<br>まぶしい一点を。", "リゾートや夏のコレクションの舞台に。"),
             ("秋　錆色・秋冬", "落ち葉のウィンドウに、<br>深い鉄の色を。", "秋冬コレクションの立ち上がりに。"),
             ("冬　ホリデー・ギフト", "雪の降る夜に、<br>静かな存在感を。", "ギフトシーズンのウィンドウを、印象的に。")],
-    merit_h2='<span class="nb">季節ごとに、</span><span class="nb">新しいウィンドウを。</span>',
-    merits=[("通りで目を引く", "量産の什器にない一点が、歩く人の足を止めます。"),
-            ("夜も魅せる", "スポットライトで、背景に影の模様が生まれます。"),
-            ("季節ごとに入れ替え", "会期が終われば、次のシーズンの作品へ。")],
-    steps=[("ご相談", "ウィンドウの写真と寸法、会期をお知らせください。"), UX_STEPS[1], UX_STEPS[2],
-           ("設置・入れ替え", "閉店後に設置。会期が終われば次の季節へ。")],
     faq=[("小さなウィンドウでも置けますか？", "台座にのせる小ぶりな作品もあります。寸法をお知らせください。")],
     contact_h2="次のシーズンのウィンドウに、<br>鉄の一点を。", contact_lead="ウィンドウの写真と寸法、会期を添えて、お気軽にご相談ください。",
-    cta="ウィンドウの展示を相談する",
     subj="ショーウィンドウでの作品レンタルの相談",
     body="パブリックアートレンタル アイエル 御中\n\nショーウィンドウでの作品の展示について相談したいです。\n\n【店舗名】\n【ウィンドウの場所・寸法（幅・奥行き・高さ）】\n【展示のテーマ・季節】\n【会期（希望の期間）】\n【ご連絡先】\n"),
 }
@@ -1536,14 +1466,11 @@ def ux_page(folder, c):
         scenes.append(f'<figure class="ux-scene"><div class="ux-img" data-lb="{src}" data-lb-cap="{e(place)}：{e(cap)}" data-lb-group="{folder}">'
                       f'<img src="{src}" alt="{e(place)}に置いたイメージ" loading="lazy"></div>'
                       f'<figcaption><span class="ux-place"><b>{n:02d}</b>{e(place)}</span><h3>{h3}</h3><p>{e(p)}</p></figcaption></figure>')
-    steps = "".join(f"<li><b>{i:02d}</b><h3>{e(t)}</h3><p>{e(s)}</p></li>" for i, (t, s) in enumerate(c.get("steps", UX_STEPS), 1))
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in c["faq"] + UX_FAQ)
     return UX_PAGE.format(
         title=e(c["title"]), dir=d, hero_alt=e(c["hero_alt"]), kick=c["kick"], h1=c["h1"], lead=e(c["lead"]),
         img_h2=c["img_h2"], img_lead=e(c["img_lead"]), scenes="".join(scenes),
-        merit_h2=c["merit_h2"],
-        merits="".join(f'<div class="ux-merit"><b>{i:02d}</b><h3>{e(t)}</h3><p>{e(s)}</p></div>' for i, (t, s) in enumerate(c["merits"], 1)),
-        steps=steps, faq=faq, contact_h2=c["contact_h2"], contact_lead=e(c["contact_lead"]), cta=e(c["cta"]),
+        faq=faq, contact_h2=c["contact_h2"], contact_lead=e(c["contact_lead"]),
         subj=urllib.parse.quote(c["subj"]), body=urllib.parse.quote(c["body"]), uses=uses_nav(folder))
 
 (W5 / "assets" / "css" / "use-pages.css").write_text(SW_CSS + USE_CSS + UX_CSS, encoding="utf-8", newline="\n")   # 下のリクエストオーダーのページで ORDER_CSS を足して書き直す
@@ -1604,8 +1531,8 @@ ORDER_PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270113">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270113">
+<link rel="stylesheet" href="../assets/css/use-pages.css?v=20270114">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
 </head>
 <body>
 <header class="sw-bar">
@@ -1797,7 +1724,7 @@ SPOT_HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../works/work.css">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=20270113">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=20270114">
 </head>
 <body>
 <header class="wk-bar"><a class="wk-logo" href="../01-entrance/index.html#aile-career">パブリックアートレンタル <span>アイエル</span></a><a class="wk-back" href="../01-entrance/index.html#aile-career" data-back>← トップへ戻る</a></header>

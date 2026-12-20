@@ -149,22 +149,7 @@ h1,h2,h3{font-family:'Shippori Mincho B1', serif; font-weight:700; letter-spacin
 .ux-place b{font-family:'Shippori Mincho B1', serif; font-size:34px; line-height:1; letter-spacing:0;}
 .ux-scene h3{font-size:clamp(21px,2.2vw,28px); line-height:1.5; margin:4px 0 2px;}
 .ux-scene p{margin:0; color:#BDB5A8; font-size:15px;}
-.ux-merits{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:30px;}
-.ux-merit{background:#1C1F26; border:1px solid #2A2D35; border-radius:20px; padding:22px 22px 20px;}
-.ux-merit b{display:block; font-family:'Shippori Mincho B1', serif; font-size:26px; color:#C9A45C; line-height:1.2;}
-.ux-merit h3{font-size:19px; margin:8px 0 4px;}
-.ux-merit p{margin:0; color:#BDB5A8; font-size:14.5px;}
-.ux-band{background:#EFE9DF; color:#1E2230;}
-.ux-band .sw-eyebrow{color:#9A7A3A;}
-.ux-steps{list-style:none; margin:30px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; counter-reset:ux;}
-.ux-steps li{background:#fff; border:1px solid #E2D9CB; border-radius:18px; padding:18px 18px 16px;}
-.ux-steps b{font-family:'Shippori Mincho B1', serif; color:#9A7A3A; font-size:24px; line-height:1;}
-.ux-steps h3{font-size:17px; margin:8px 0 4px;}
-.ux-steps p{margin:0; font-size:14px; color:#4a4e5c;}
-.ux-fee{margin:18px 0 0; font-size:14.5px; color:#4a4e5c;}
-.ux-fee a{color:#B5541F; font-weight:700;}
 .ux-sec .sw-faq{margin-top:20px;}
-@media (max-width:900px){ .ux-merits{grid-template-columns:minmax(0,1fr);} .ux-steps{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:760px){
   /* スマホ：写真を切らずに横いっぱい → 下に文字 */
   .ux-hero{min-height:0; display:block;}
@@ -184,14 +169,7 @@ h1,h2,h3{font-family:'Shippori Mincho B1', serif; font-weight:700; letter-spacin
   .ux-place{font-size:12px;} .ux-place b{font-size:26px;}
   .ux-scene h3{font-size:20px; margin:0;}
   .ux-scene p{font-size:14px;}
-  .ux-merits{gap:10px; margin-top:18px;}
-  .ux-merit{display:grid; grid-template-columns:44px 1fr; column-gap:10px; padding:14px 16px;}
-  .ux-merit b{grid-row:1 / span 2; font-size:24px;}
-  .ux-merit h3{margin:0; font-size:17px;} .ux-merit p{font-size:13.5px;}
-  .ux-steps{grid-template-columns:minmax(0,1fr); gap:8px; margin-top:18px;}
-  .ux-steps li{display:grid; grid-template-columns:40px 1fr; column-gap:8px; padding:12px 14px;}
-  .ux-steps b{grid-row:1 / span 2; font-size:22px;}
-  .ux-steps h3{margin:0; font-size:16px;} .ux-steps p{font-size:13.5px;}
+  body.ux{padding-bottom:0;}   /* USEのページは下の固定ボタンなし */
 }
 
 /* request order page */
