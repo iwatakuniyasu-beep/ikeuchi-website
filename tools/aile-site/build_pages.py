@@ -438,6 +438,7 @@ BASE_CSS = """
   .ai-winfo p{margin:0; font-size:13.5px; color:var(--ai-dim); line-height:1.6;}
   .ai-winfo .ai-btn{margin-top:6px;}
   .ai-allworks{display:none;}   /* スマホだけ表示（mobile.css）：作品リストのカードは出さず、作品リストのページへ */
+  a.logo{color:inherit; text-decoration:none; padding-block:8px;}   /* 左上のロゴ：押すとページの一番上へ */
   .ai-awgrid{display:none;}     /* 主な受賞のカード版：スマホだけ表示（mobile.css）。パソコンは3列の一覧 */
   @media (max-width:900px){ .ai-profile{grid-template-columns:minmax(0,1fr); gap:16px;} }
   @media (max-width:700px){ .ai-wgrid{grid-template-columns:minmax(0,1fr);} .ai-wcard{grid-template-columns:96px 1fr;} .ai-wthumb{width:96px; height:96px;} }
@@ -522,7 +523,7 @@ DESIGNS = {
 """,
     sub="鉄の作家・池内卓也の作品を、オフィスや百貨店・ブランド店のショーウィンドウにレンタルでお届け。季節ごとに入れ替えて、毎日の景色に新しい出会いを。",
     hero_re=r'<header class="hero">.*?</header>',
-    logo_re=(r'<span class="logo">IKEUCHI<span>\.</span> for OFFICE</span>', '<span class="logo" style="font-family:\'Kiwi Maru\',serif; font-weight:500">パブリックアートレンタル <span>アイエル</span></span>'),
+    logo_re=(r'<span class="logo">IKEUCHI<span>\.</span> for OFFICE</span>', '<a class="logo" href="#" aria-label="ページの一番上へ戻る" style="font-family:\'Kiwi Maru\',serif; font-weight:500">パブリックアートレンタル <span>アイエル</span></a>'),
     nav_re=('<nav><a href="#new">新着の作品</a>', '<nav><a href="#aile-top">四季の作品</a><a href="#aile-career">作家と作品</a><a href="#new">新着の作品</a>'),
     title=("<title>IKEUCHI for Offices</title>", "<title>パブリックアートレンタル アイエル｜オフィス向け 案A</title>"),
   ),
@@ -539,17 +540,20 @@ DESIGNS = {
   .ai-row:nth-child(1) .ai-tile:nth-child(odd){transform:rotate(-1.5deg);} .ai-row:nth-child(1) .ai-tile:nth-child(even){transform:rotate(1.5deg);}
   .ai-seasons button{border-radius:999px; flex-direction:row; gap:8px; align-items:baseline;}
   .ai-table-wrap{border-radius:22px; overflow:hidden;}
+  .nav{position:sticky; top:0; z-index:40; background:var(--bg); box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax);}   /* 上のバーは固定（ロゴを押すと一番上へ） */
+  html{scroll-padding-top:64px;}   /* 固定バーの下に見出しがかくれないように */
   .nav .logo, .nav nav a{white-space:nowrap;}
   @media (max-width:1440px){ .nav nav{display:none;} .nav{justify-content:space-between;} .nav .btn{margin-left:auto;} }
   .nav .btn{white-space:nowrap; flex:none;}
   .nav nav{flex-wrap:nowrap; min-width:0;}
+  @media (min-width:1441px){ .nav{max-width:1420px;} .nav nav{gap:2px;} .nav nav a{padding:8px 9px; font-size:13.5px;} }   /* メニューと「相談する」が重ならないように */
   @media (max-width:360px){ .nav .logo{font-size:12px !important;} }
   @media (max-width:560px){ .nav{padding:8px 8px 8px 14px; gap:8px;} .nav .logo{font-size:14px;} .nav .btn{padding:8px 12px !important; font-size:12px !important; white-space:nowrap; flex:none;} }
   .ai-top{--ai-radius:26px; --ai-acc2:#F2C14E;}
 """,
     sub="鉄の作家・池内卓也の作品を、オフィスやショーウィンドウにレンタル。季節のボタンを押すと、流れる作品が切り替わります。",
     hero_re=r'<section class="wrap hero">.*?</section>',
-    logo_re=(r'<span class="logo">IKEUCHI<span>鉄</span></span>', '<span class="logo">パブリックアートレンタル <span>アイエル</span></span>'),
+    logo_re=(r'<span class="logo">IKEUCHI<span>鉄</span></span>', '<a class="logo" href="#" aria-label="ページの一番上へ戻る">パブリックアートレンタル <span>アイエル</span></a>'),
     nav_re=('<nav><a href="#new">新着の作品</a>', '<nav><a href="#aile-top">四季の作品</a><a href="#aile-career">作家と作品</a><a href="#new">新着の作品</a>'),
     title=("<title>IKEUCHI Workplace</title>", "<title>パブリックアートレンタル アイエル｜オフィス向け 案B</title>"),
   ),

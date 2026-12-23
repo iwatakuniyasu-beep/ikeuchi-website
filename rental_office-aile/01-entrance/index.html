@@ -302,6 +302,7 @@
   .ai-winfo p{margin:0; font-size:13.5px; color:var(--ai-dim); line-height:1.6;}
   .ai-winfo .ai-btn{margin-top:6px;}
   .ai-allworks{display:none;}   /* スマホだけ表示（mobile.css）：作品リストのカードは出さず、作品リストのページへ */
+  a.logo{color:inherit; text-decoration:none; padding-block:8px;}   /* 左上のロゴ：押すとページの一番上へ */
   .ai-awgrid{display:none;}     /* 主な受賞のカード版：スマホだけ表示（mobile.css）。パソコンは3列の一覧 */
   @media (max-width:900px){ .ai-profile{grid-template-columns:minmax(0,1fr); gap:16px;} }
   @media (max-width:700px){ .ai-wgrid{grid-template-columns:minmax(0,1fr);} .ai-wcard{grid-template-columns:96px 1fr;} .ai-wthumb{width:96px; height:96px;} }
@@ -397,7 +398,7 @@
 <body class="plan-a">
 
 <div class="bar">
-  <span class="logo" style="font-family:'Kiwi Maru',serif; font-weight:500">パブリックアートレンタル <span>アイエル</span></span>
+  <a class="logo" href="#" aria-label="ページの一番上へ戻る" style="font-family:'Kiwi Maru',serif; font-weight:500">パブリックアートレンタル <span>アイエル</span></a>
   <nav><a href="#aile-top">四季の作品</a><a href="#aile-career">作家と作品</a><a href="#why">レンタルの理由</a><a href="#aile-order">リクエストオーダー</a><a href="#new">新着の作品</a><a href="#journey">来訪者の動線</a><a href="#works">作品</a><a href="#flow">導入の流れ</a><a href="#showwindow">ショーウィンドウ</a></nav>
   <a class="btn" href="#contact">相談する</a>
 </div>
