@@ -4,9 +4,10 @@
 
 ```
 rental_office-aile/
-├─ index.html          案A・案Bを選ぶページ（手で編集）
+├─ index.html          案A・案B・案Cを選ぶページ（手で編集）
 ├─ 01-entrance/        案A のトップ
 ├─ 02-workplace/       案B のトップ
+├─ 03-exhibition/      案C のトップ（展覧会のデザイン） ★自動生成（tools/aile-site/design_c.py）
 ├─ use01-entrance/     USE 01 本社エントランス        ★自動生成
 ├─ use02-event/        USE 02 周年・式典・採用イベント  ★自動生成
 ├─ use03-showroom/     USE 03 ショールーム            ★自動生成

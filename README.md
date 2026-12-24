@@ -25,9 +25,10 @@ Ikeuchi/
 ├─ _redirects                   ← 古いURL → 新しいURL への自動転送（Cloudflare Pages 用）
 │
 ├─ rental_office-aile/          ★本命：パブリックアートレンタル アイエル
-│   ├─ index.html               　案A・案Bを選ぶページ（手で編集）
+│   ├─ index.html               　案A・案B・案Cを選ぶページ（手で編集）
 │   ├─ 01-entrance/             　案A のトップ（紺×オレンジ）　※上部と下部は自動生成、間は手で編集（下の説明）
 │   ├─ 02-workplace/            　案B のトップ（グリーン×イエロー）　※同上
+│   ├─ 03-exhibition/           　案C のトップ（展覧会のデザイン）　★自動生成（tools/aile-site/design_c.py）
 │   ├─ use01-entrance/          　USE 01 本社エントランスの詳しいページ　★自動生成
 │   ├─ use02-event/             　USE 02 周年・式典・採用イベントの詳しいページ　★自動生成
 │   ├─ use03-showroom/          　USE 03 ショールームの詳しいページ　★自動生成
@@ -38,14 +39,15 @@ Ikeuchi/
 │   └─ assets/                  　この案で使う画像・動画・部品
 │       ├─ photo/               　　写真すべて（頭の文字＝出どころ：il_＝公式サイト il-teitetsu.com、wix_＝旧公式サイト、2026-10_＝10月20日撮影、2026-11_＝11月にいただいた写真、なし＝背景を整えたもの）
 │       │   └─ thumb/           　　　小さい写真（案A・Bの「作品リスト」欄のカード用・短い辺240px）★tools/make_thumbs.ps1 で自動生成
+│       ├─ cut/                 　　背景を消した作品（moyuru.webp＝案Cの入口に置く「燃ゆる思い」）
 │       ├─ office/              　　「オフィスに置いたら」の合成画像　★自動生成
 │       ├─ window/              　　「ショーウィンドウに飾ったら」の合成画像　★自動生成
 │       ├─ scene/               　　イベント会場・ショールームの合成画像　★自動生成
 │       ├─ use/                 　　USE 01〜04 のページの写真（use01-entrance/ など。hero.jpg＝いちばん上、01〜04.jpg＝「置くと、こう変わる」の場面）。差し替えは同じ名前で上書きするだけ
 │       ├─ video/               　　動画（artist-loop.mp4 は作家の15秒動画・いまは仮）
 │       ├─ poster/              　　映像のポスター画像
-│       ├─ css/                 　　new-works.css（新着の作品の欄）、mobile.css（スマホ表示の調整・手で編集）、use-pages.css（USE 01〜04 共通・★自動生成）
-│       └─ js/                  　　lightbox.js（写真の拡大表示）、back.js（戻ると元の場所へ・★自動生成）
+│       ├─ css/                 　　new-works.css（新着の作品の欄）、mobile.css（スマホ表示の調整・手で編集）、use-pages.css（USE 01〜04 共通・★自動生成）、design-c.css（案Cのデザイン・手で編集）
+│       └─ js/                  　　lightbox.js（写真の拡大表示）、back.js（戻ると元の場所へ・★自動生成）、design-c.js（案Cの四季の壁の動き・手で編集）
 │
 ├─ rental_hotel-2designs/        レンタル提案：ホテル・旅館向け（2案）
 ├─ rental_modelroom-2designs/    レンタル提案：モデルルーム・住宅展示場向け（2案）
@@ -67,7 +69,7 @@ Ikeuchi/
 │   ├─ requirements.txt         　必要なライブラリ
 │   ├─ check_links.py           　リンク切れチェック（公開前に実行）
 │   ├─ make_thumbs.ps1          　photo/ の写真から小さい写真（thumb/）を作る（PowerShell・追加インストール不要）
-│   ├─ aile-site/build_pages.py 　data/ を読んで rental_office-aile のページを全部作る
+│   ├─ aile-site/build_pages.py 　data/ を読んで rental_office-aile のページを全部作る（案Cは同じフォルダの design_c.py）
 │   ├─ composite-images/        　合成画像を作る
 │   │   ├─ 1_cutout.py          　　① 写真から作品を切り抜く → cutouts/
 │   │   ├─ 2_place_in_rooms.py  　　② オフィスのエントランスに置く → assets/office/
@@ -101,6 +103,8 @@ Ikeuchi/
 | 作家ページの紹介文・肩書き | `tools/aile-site/build_pages.py` の `ARTIST_PAGE` | build_pages.py |
 | 案A・Bの上部（紹介文・レンタルの流れ・リクエストオーダー） | `tools/aile-site/build_pages.py` の `DESIGNS`・`RENTAL_STEPS` | build_pages.py |
 | 案A・Bの真ん中（買うより借りる・来訪者の動線・新着・お問い合わせ など） | `rental_office-aile/01-entrance/index.html`・`02-workplace/index.html` を直接 | なし |
+| 案Cの文章・並び順 | `tools/aile-site/design_c.py`（作品・受賞・四季は案A・Bと同じ `data/`） | build_pages.py |
+| 案Cの色・文字の大きさ・スマホの見え方 | `rental_office-aile/assets/css/design-c.css` を直接 | なし |
 | USE 01〜04 のページの文章（見出し・場面の説明・質問） | `tools/aile-site/build_pages.py` の `UX_PAGES`（共通の質問は `UX_FAQ`） | build_pages.py |
 | USE 01〜04 のページの写真 | `rental_office-aile/assets/use/<ページ>/hero.jpg`・`01.jpg`〜`04.jpg` を同じ名前で上書き（横長 16:10 くらい） | build_pages.py（そのままでも反映） |
 | リクエストオーダーの専用ページ（制作の流れ・料金・よくある質問） | `tools/aile-site/build_pages.py` の `ORDER_PAGE`・`ORDER_STEPS`・`ORDER_POINTS`・`ORDER_IDEAS`・`ORDER_FAQ` | build_pages.py |

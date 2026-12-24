@@ -39,7 +39,8 @@
 <script>
   // go back to the design the visitor came from (A or B); fall back to design A
   var ref = document.referrer, back = document.querySelectorAll('[data-back], .wk-logo');
-  if (/\/02-workplace\//.test(ref)) back.forEach(function(a){ a.href = a.href.replace('01-entrance', '02-workplace'); });
+  var plan = ref.match(/\/(02-workplace|03-exhibition)\//);
+  if (plan) back.forEach(function(a){ a.href = a.href.replace('01-entrance', plan[1]); });
 </script>
 <script>
   // 「← 作品一覧へ戻る」：作品リスト（works/index.html）へ。作品リストから来たときは、ブラウザの「戻る」と同じ（見ていた場所に戻る）

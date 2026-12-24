@@ -292,13 +292,13 @@ BACK_JS = """// 「パブリックアートレンタル アイエル」のロゴ
   try {
     var u = new URL(document.referrer);
     if (u.origin === location.origin) {
-      var m = u.pathname.match(/\\/(01-entrance|02-workplace)\\//);
+      var m = u.pathname.match(/\\/(01-entrance|02-workplace|03-exhibition)\\//);
       if (m) { from = m[1]; direct = true; }
     }
   } catch (e) {}
   try { if (from) sessionStorage.setItem('aile-from', from); else from = sessionStorage.getItem('aile-from'); } catch (e) {}
   document.querySelectorAll('[data-back], .wk-logo, .sw-logo').forEach(function (a) {
-    if (from) a.href = a.href.replace(/01-entrance|02-workplace/, from);
+    if (from) a.href = a.href.replace(/01-entrance|02-workplace|03-exhibition/, from);
     a.addEventListener('click', function (ev) {
       if (direct && history.length > 1) { ev.preventDefault(); history.back(); }
     });
@@ -655,7 +655,8 @@ PAGE = """<!doctype html>
 <script>
   // go back to the design the visitor came from (A or B); fall back to design A
   var ref = document.referrer, back = document.querySelectorAll('[data-back], .wk-logo');
-  if (/\\/02-workplace\\//.test(ref)) back.forEach(function(a){{ a.href = a.href.replace('01-entrance', '02-workplace'); }});
+  var plan = ref.match(/\\/(02-workplace|03-exhibition)\\//);
+  if (plan) back.forEach(function(a){{ a.href = a.href.replace('01-entrance', plan[1]); }});
 </script>
 <script>
   // 「← 作品一覧へ戻る」：作品リスト（works/index.html）へ。作品リストから来たときは、ブラウザの「戻る」と同じ（見ていた場所に戻る）
@@ -936,7 +937,8 @@ ARTIST_PAGE = """<!doctype html>
 <script>
   // go back to the design the visitor came from (A or B); fall back to design A
   var ref = document.referrer, back = document.querySelectorAll('[data-back], .wk-logo');
-  if (/\\/02-workplace\\//.test(ref)) back.forEach(function(a){{ a.href = a.href.replace('01-entrance', '02-workplace'); }});
+  var plan = ref.match(/\\/(02-workplace|03-exhibition)\\//);
+  if (plan) back.forEach(function(a){{ a.href = a.href.replace('01-entrance', plan[1]); }});
 </script>
 <script src="../assets/js/back.js"></script>
 </body>
@@ -1079,7 +1081,8 @@ CATALOG_PAGE = """<!doctype html>
   }})();
   // go back to the design the visitor came from (A or B); fall back to design A
   var ref = document.referrer, back = document.querySelectorAll('[data-back], .wk-logo');
-  if (/\\/02-workplace\\//.test(ref)) back.forEach(function(a){{ a.href = a.href.replace('01-entrance', '02-workplace'); }});
+  var plan = ref.match(/\\/(02-workplace|03-exhibition)\\//);
+  if (plan) back.forEach(function(a){{ a.href = a.href.replace('01-entrance', plan[1]); }});
 </script>
 <script src="../assets/js/back.js"></script>
 </body>
@@ -1807,3 +1810,7 @@ print("spots ->", spdir, len(SPOTS))
 
 (W5 / "assets" / "js" / "back.js").write_text(BACK_JS, encoding="utf-8", newline="\n")
 print("back.js ->", W5 / "assets" / "js" / "back.js")
+
+# ---------------------------------------------------------------- 案C「Exhibition」（03-exhibition/。中身は design_c.py）
+import design_c
+design_c.build(globals())

@@ -19,6 +19,8 @@
   .why{margin-top:18px; background:#fff; border-left:4px solid #8a6a37; padding:12px 16px; font-size:14px; color:#5d5a53;}
   .grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:36px;}
   .card.sw{margin-top:22px;}
+  .card.c .top{min-height:380px; background:#D5D8D6 url(assets/cut/moyuru.webp) 78% 50% / auto 94% no-repeat; color:#17191A; justify-content:center;}
+  @media (max-width:800px){ .card.c .top{min-height:430px; justify-content:flex-start; padding-top:64px; background-position:50% 100%; background-size:auto 74%;} }
   .card{display:flex; flex-direction:column; border-radius:10px; overflow:hidden; background:#fff; transition:transform .25s, box-shadow .25s;}
   .card:hover{transform:translateY(-5px); box-shadow:0 20px 40px rgba(0,0,0,.14);}
   .top{position:relative; min-height:260px; padding:26px; display:flex; flex-direction:column; justify-content:flex-end; background-size:cover; background-position:center;}
@@ -36,9 +38,13 @@
 <body>
 <div class="wrap">
   <span class="k">RENTAL ── OFFICES</span>
-  <h1>パブリックアートレンタル アイエル　オフィス・企業向け　2案＋ショーウィンドウ</h1>
+  <h1>パブリックアートレンタル アイエル　オフィス・企業向け　3案＋ショーウィンドウ</h1>
   <p class="lead">池内の鉄の作品を「買う」のではなく「期間を決めて借りる」ことを提案するサイトです。期間・料金は記載せず、すべて「ご相談」としています。</p>
   <p class="why">この業種を選んだ理由：法人向けのアートレンタル（ClubFm、between the arts、ARTerrace RENT など）が国内でも広がっている業種です。</p>
+  <a class="card sw c" href="03-exhibition/index.html" style="margin-top:36px">
+    <div class="top"><span class="tag" style="background:#B50F1B; color:#fff">NEW ── 案C　Exhibition</span><h2>パブリックアートレンタル<br>アイエル</h2></div>
+    <div class="bottom"><b>案C「Exhibition」</b><p>展覧会のように、作品を一点ずつ大きく見せるデザイン。入口には「燃ゆる思い」だけを置き、四季の作品は横に歩くように見て、季節ごとに壁の色が変わります。内容は案Aと同じです。</p><span class="go">見てみる →</span></div>
+  </a>
   <div class="grid">
     <a class="card" href="01-entrance/index.html">
       <div class="top" style="background:linear-gradient(180deg, #0F1B3333 0%, #0F1B33F0 70%), url(assets/photo/tree-hanger-office.jpg); color:#FFFFFF">
@@ -60,7 +66,7 @@
       <span class="tag" style="background:#C9A45C; color:#14161B">NEW ── Show Window</span>
       <h2>百貨店・ブランド店のショーウィンドウ向け</h2>
     </div>
-    <div class="bottom"><b>ショーウィンドウ向けのページ</b><p>パブリックアートの延長として、店舗のショーウィンドウに作品をレンタルするご案内。全作品をウィンドウに飾った合成イメージ（季節別）、商品との組み合わせ、設置の条件、ご依頼の流れ、オーダー制作。案A・案Bの両方からリンクしています。</p><span class="go">見てみる →</span></div>
+    <div class="bottom"><b>ショーウィンドウ向けのページ</b><p>パブリックアートの延長として、店舗のショーウィンドウに作品をレンタルするご案内。全作品をウィンドウに飾った合成イメージ（季節別）、商品との組み合わせ、設置の条件、ご依頼の流れ、オーダー制作。案A・案B・案Cからリンクしています。</p><span class="go">見てみる →</span></div>
   </a>
   <p class="other">ほかの業種：<a href="../rental_hotel-2designs/index.html">ホテル・旅館</a> ／ <a href="../rental_modelroom-2designs/index.html">モデルルーム・住宅展示場</a> ／ <a href="../rental_bridal-event-2designs/index.html">ブライダル・イベント</a> ／ <a href="../rental_shop-2designs/index.html">商業施設・ショップ</a></p>
 </div>
